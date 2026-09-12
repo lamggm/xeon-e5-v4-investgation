@@ -1,0 +1,6 @@
+{"kind":"scalar","verified":true,"blocks":365634,"result":4142101520,"elapsed":3.000104124,"affinity":[2]}
+{"kind":"scalar","verified":true,"blocks":511160,"result":4142101520,"elapsed":5.000005989,"affinity":[2]}
+{"kind":"scalar","verified":true,"blocks":649269,"result":4142101520,"elapsed":5.000009959,"affinity":[2]}
+{"kind":"scalar","verified":true,"blocks":644203,"result":4142101520,"elapsed":5.000005425,"affinity":[2]}
+{"kind":"scalar","verified":true,"blocks":647411,"result":4142101520,"elapsed":5.000008264,"affinity":[2]}
+{"kind":"scalar","verified":true,"blocks":401510,"result":4142101520,"elapsed":3.000006754,"affinity":[2]}

@@ -60,11 +60,17 @@ python3 scripts/checks_controlled_safety.py
 python3 scripts/controlled_turbo.py --boundary --dry-run
 ```
 
-## Investigação mais recente — térmico, potência, políticas e instruções
+## Resultado mais recente — dois núcleos físicos online
+
+[Relatório da janela autorizada](runs/two-core-20260912/REPORT.md): com apenas os físicos0/2 online e um único worker, os degraus foram **30×→3000, 34×→3400, 35×→3500 e 36×→3500 MHz**. Stock antes/depois=3500MHz. Isso removeu a ambiguidade que mantinha as medições anteriores perto de3,3GHz; **não liberou bins acima de35×**.
+
+Pico57°C, candidato36× com22,71–25,83W, sem indicação atual dos limites térmicos/elétricos documentados. A janela levou37,86s; online0–27 e112 campos de políticas foram relidos e conferidos com os originais, além dos MSRs. Não há método acima de35× demonstrado; não foram alterados tensão, BCLK, limites de potência ou proteções.
+
+## Rodada anterior — térmico, potência, políticas e instruções
 
 [Relatório e dados completos](runs/limits-20260912/REPORT.md): quatro matrizes com inteiro escalar, SSE2, EPB=0 e governor performance; **24 fases com resultado computacional conferido**. Nenhum clock acima de35×. Pico56 °C, potência package máxima28,19 W nas janelas assentadas, contra PL1/PL2 de135/162 W. Sem indicação atual de PROCHOT, power-budget, VR thermal ou EDP; sem modulação de clock e sem incremento de throttling. EPB/governor e MSRs restaurados e conferidos.
 
-A única consulta mailbox tentada foi GET0x1C da CPU2, com fonte Linux validada: completion31/0x1f, sem ratio válido. Nenhum SET ou fallback. Próxima hipótese causal é reduzir temporariamente núcleos online para separar a contagem de núcleos ativos dos tetos internos, mas a janela com impacto nos serviços ainda precisa de autorização específica. BCLK segue condicionado à identificação do PLL.
+A única consulta mailbox tentada foi GET0x1C da CPU2, com fonte Linux validada: completion31/0x1f, sem ratio válido. Nenhum SET ou fallback. A hipótese seguinte de contagem de núcleos foi depois testada na janela autorizada descrita acima. BCLK segue condicionado à identificação do PLL.
 
 ## Reprodução sem hardware
 

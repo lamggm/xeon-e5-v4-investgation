@@ -1,0 +1,12 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/LLNL/variorum/dev/src/docs/sphinx/Intel.rst",
+    "path": "/home/lamggm/Projects/xeon-unlock-investigation/sources/variorum-perf-ctl.rst",
+    "sha256": "f92e63dac0af3bdc182e099f577e6c7ea9ae79b627a4adf3731e13320e6e466f"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/admin-guide/pm/intel_pstate.rst",
+    "path": "/home/lamggm/Projects/xeon-unlock-investigation/sources/linux-intel-pstate.rst",
+    "sha256": "303b99cef1f2679e57637068ca2ef69bbc40f1a6f64e82ceea8405774cec4554"
+  }
+]

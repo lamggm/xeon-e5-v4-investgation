@@ -1,0 +1,21 @@
+test_thermal_guard_boundaries_history_and_deadline (checks_stress38.GuardTests.test_thermal_guard_boundaries_history_and_deadline) ... ok
+test_decode_package_thermal_invalid_and_active (checks_stress38.GuardTests.test_decode_package_thermal_invalid_and_active) ... ok
+test_cpu_guard_exact_identity_and_topology (checks_stress38.GuardTests.test_cpu_guard_exact_identity_and_topology) ... ok
+test_real_benign_child_does_not_inherit_blocked_signals (checks_stress38.FinalSafetyTests.test_real_benign_child_does_not_inherit_blocked_signals) ... ok
+test_ignored_candidate_has_raw_readback_evidence (checks_stress38.FinalSafetyTests.test_ignored_candidate_has_raw_readback_evidence) ... ok
+test_sigalrm_during_restore_is_deferred_until_verified (checks_stress38.FinalSafetyTests.test_sigalrm_during_restore_is_deferred_until_verified) ... ok
+test_sampling_gap_and_sensor_failure_abort (checks_stress38.FinalSafetyTests.test_sampling_gap_and_sensor_failure_abort) ... ok
+test_worker_escalation_is_forbidden (checks_stress38.FinalSafetyTests.test_worker_escalation_is_forbidden) ... ok
+test_execute_as_nonroot_refuses_without_msr (checks_stress38.FinalSafetyTests.test_execute_as_nonroot_refuses_without_msr) ... ok
+test_initial_mismatch_or_guard_failure_never_writes (checks_stress38.TransactionTests.test_initial_mismatch_or_guard_failure_never_writes) ... ok
+test_journal_failure_before_mutation_never_writes (checks_stress38.TransactionTests.test_journal_failure_before_mutation_never_writes) ... ok
+test_restore_failure_loud (checks_stress38.TransactionTests.test_restore_failure_loud) ... ok
+test_disable_failure_prevents_table_restore_under_override (checks_stress38.TransactionTests.test_disable_failure_prevents_table_restore_under_override) ... ok
+test_real_msr_adapter_allowlist_and_short_io_synthetic (checks_stress38.IOTests.test_real_msr_adapter_allowlist_and_short_io_synthetic) ... ok
+test_cutoff_preserves_abort_sample_before_raising (checks_stress38.RuntimeTests.test_cutoff_preserves_abort_sample_before_raising) ... ok
+test_owned_process_pool_cleanup_never_targets_unowned_pid (checks_stress38.RuntimeTests.test_owned_process_pool_cleanup_never_targets_unowned_pid) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.080s
+
+OK
