@@ -1,0 +1,6 @@
+{"kind":"sse2","verified":true,"blocks":123501,"result":1,"elapsed":3.000017211,"affinity":[2]}
+{"kind":"sse2","verified":true,"blocks":201929,"result":1,"elapsed":5.000014928,"affinity":[2]}
+{"kind":"sse2","verified":true,"blocks":212125,"result":1,"elapsed":5.000005005,"affinity":[2]}
+{"kind":"sse2","verified":true,"blocks":213732,"result":1,"elapsed":5.000022813,"affinity":[2]}
+{"kind":"sse2","verified":true,"blocks":213148,"result":1,"elapsed":5.000009380,"affinity":[2]}
+{"kind":"sse2","verified":true,"blocks":128496,"result":1,"elapsed":3.000015144,"affinity":[2]}

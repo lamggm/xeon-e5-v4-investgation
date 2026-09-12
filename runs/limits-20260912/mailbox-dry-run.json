@@ -1,0 +1,11 @@
+{
+  "hardware_access": false,
+  "cpu": 2,
+  "request": "0x8000001c00000000",
+  "opcode": "0x1C only",
+  "max_submissions": 1,
+  "max_response_reads": 2,
+  "preflight_read": true,
+  "restore_mailbox": false,
+  "no_set_no_fallback": true
+}

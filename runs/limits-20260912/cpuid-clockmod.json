@@ -1,0 +1,136 @@
+{
+  "read_only": true,
+  "cpuid": {
+    "0x1": {
+      "eax": "0x406f1",
+      "ebx": "0x4200800",
+      "ecx": "0x7ffefbff",
+      "edx": "0xbfebfbff"
+    },
+    "0x6": {
+      "eax": "0x77",
+      "ebx": "0x2",
+      "ecx": "0x9",
+      "edx": "0x0"
+    }
+  },
+  "clock_modulation": {
+    "0": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "1": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "2": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "3": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "4": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "5": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "6": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "7": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "8": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "9": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "10": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "11": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "12": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "13": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "14": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "15": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "16": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "17": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "18": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "19": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "20": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "21": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "22": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "23": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "24": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "25": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "26": {
+      "raw": "0x0",
+      "enabled": false
+    },
+    "27": {
+      "raw": "0x0",
+      "enabled": false
+    }
+  },
+  "worker_control_msrs": {
+    "0x1a0": "0x850089",
+    "0x1fc": "0x29040059",
+    "0x194": "0x0"
+  }
+}

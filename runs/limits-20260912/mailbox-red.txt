@@ -1,0 +1,14 @@
+test_exact_request_bounded_reads_and_no_fallback_or_restore (__main__.MailboxTests.test_exact_request_bounded_reads_and_no_fallback_or_restore) ... FAIL
+
+======================================================================
+FAIL: test_exact_request_bounded_reads_and_no_fallback_or_restore (__main__.MailboxTests.test_exact_request_bounded_reads_and_no_fallback_or_restore)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_get1c.py", line 9, in test_exact_request_bounded_reads_and_no_fallback_or_restore
+    self.assertTrue((Path(__file__).parent/'mailbox_get1c.py').exists(), 'Missing allowlisted query')
+AssertionError: False is not true : Missing allowlisted query
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

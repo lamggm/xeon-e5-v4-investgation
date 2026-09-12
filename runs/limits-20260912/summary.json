@@ -1,0 +1,876 @@
+{
+  "runs": [
+    {
+      "name": "scalar-none",
+      "phases": [
+        {
+          "phase": "stock_before_1",
+          "mhz": {
+            "count": 4,
+            "min_mhz": 3201.0,
+            "median_mhz": 3236.5,
+            "max_mhz": 3314.0
+          },
+          "package_watt": {
+            "count": 4,
+            "min": 22.42,
+            "max": 26.8
+          },
+          "package_current_set_bits": {
+            "13": 4,
+            "15": 35,
+            "14": 2
+          },
+          "worker_thermal_current_set_bits": {},
+          "telemetry_count": 35
+        },
+        {
+          "phase": "control30_1",
+          "mhz": {
+            "count": 8,
+            "min_mhz": 2997.0,
+            "median_mhz": 2999.5,
+            "max_mhz": 3000.0
+          },
+          "package_watt": {
+            "count": 8,
+            "min": 22.2,
+            "max": 25.2
+          },
+          "package_current_set_bits": {
+            "14": 3,
+            "15": 71,
+            "13": 11
+          },
+          "worker_thermal_current_set_bits": {},
+          "telemetry_count": 71
+        },
+        {
+          "phase": "candidate34_1",
+          "mhz": {
+            "count": 8,
+            "min_mhz": 3208.0,
+            "median_mhz": 3253.0,
+            "max_mhz": 3264.0
+          },
+          "package_watt": {
+            "count": 8,
+            "min": 22.78,
+            "max": 25.33
+          },
+          "package_current_set_bits": {
+            "15": 71,
+            "13": 7,
+            "14": 3
+          },
+          "worker_thermal_current_set_bits": {},
+          "telemetry_count": 71
+        },
+        {
+          "phase": "candidate35_1",
+          "mhz": {
+            "count": 8,
+            "min_mhz": 3248.0,
+            "median_mhz": 3290.5,
+            "max_mhz": 3308.0
+          },
+          "package_watt": {
+            "count": 8,
+            "min": 22.05,
+            "max": 24.52
+          },
+          "package_current_set_bits": {
+            "15": 71,
+            "13": 21,
+            "14": 1
+          },
+          "worker_thermal_current_set_bits": {},
+          "telemetry_count": 71
+        },
+        {
+          "phase": "candidate36_1",
+          "mhz": {
+            "count": 8,
+            "min_mhz": 3200.0,
+            "median_mhz": 3294.5,
+            "max_mhz": 3309.0
+          },
+          "package_watt": {
+            "count": 8,
+            "min": 22.15,
+            "max": 27.35
+          },
+          "package_current_set_bits": {
+            "15": 71,
+            "13": 12
+          },
+          "worker_thermal_current_set_bits": {},
+          "telemetry_count": 71
+        },
+        {
+          "phase": "stock_after_1",
+          "mhz": {
+            "count": 4,
+            "min_mhz": 3214.0,
+            "median_mhz": 3223.0,
+            "max_mhz": 3257.0
+          },
+          "package_watt": {
+            "count": 4,
+            "min": 22.93,
+            "max": 25.14
+          },
+          "package_current_set_bits": {
+            "15": 35,
+            "13": 9
+          },
+          "worker_thermal_current_set_bits": {},
+          "telemetry_count": 35
+        }
+      ],
+      "peak_temp_c": 52,
+      "counters_unchanged": true,
+      "checked_workloads": [
+        {
+          "affinity": [
+            2
+          ],
+          "blocks": 377373,
+          "elapsed": 3.000009059,
+          "event": "verified_workload",
+          "kind": "scalar",
+          "monotonic": 32955.553698246,
+          "result": 4142101520,
+          "verified": true,
+          "wall_time": 1789250089.4177675
+        },
+        {
+          "affinity": [
+            2
+          ],
+          "blocks": 603653,
+          "elapsed": 5.000008317,
+          "event": "verified_workload",
+          "kind": "scalar",
+          "monotonic": 32960.666705041,
+          "result": 4142101520,
+          "verified": true,
+          "wall_time": 1789250094.5307744
+        },
+        {
+          "affinity": [
+            2
+          ],
+          "blocks": 632436,
+          "elapsed": 5.000005289,
+          "event": "verified_workload",
+          "kind": "scalar",
+          "monotonic": 32965.759634428,
+          "result": 4142101520,
+          "verified": true,
+          "wall_time": 1789250099.6237037
+        },
+        {
+          "affinity": [
+            2
+          ],
+          "blocks": 639590,
+          "elapsed": 5.000006267,
+          "event": "verified_workload",
+          "kind": "scalar",
+          "monotonic": 32970.827117976,
+          "result": 4142101520,
+          "verified": true,
+          "wall_time": 1789250104.6911874
+        },
+        {
+          "affinity": [
+            2
+          ],
+          "blocks": 641809,
+          "elapsed": 5.000004054,
+          "event": "verified_workload",
+          "kind": "scalar",
+          "monotonic": 32975.911563483,
+          "result": 4142101520,
+          "verified": true,
+          "wall_time": 1789250109.7756324
+        },
+        {
+          "affinity": [
+            2
+          ],
+          "blocks": 382443,
+          "elapsed": 3.000009493,
+          "event": "verified_workload",
+          "kind": "scalar",
+          "monotonic": 32978.974990675,
+          "result": 4142101520,
+          "verified": true,
+          "wall_time": 1789250112.83906
+        }
+      ],
+      "config_restored": true,
+      "start_epoch": 1789250085.7158167,
+      "end_epoch": 1789250112.8702857,
+      "journal_sha256": "7c5e2ba3deb63deefd3ebd7a109dacb99fa4444bb30526d8170c72e361068687"
+    },
+    {
+      "name": "sse2-none",
+      "phases": [
+        {
+          "phase": "stock_before_1",
+          "mhz": {
+            "count": 4,
+            "min_mhz": 3282.0,
+            "median_mhz": 3293.5,
+            "max_mhz": 3303.0
+          },
+          "package_watt": {
+            "count": 4,
+            "min": 22.29,
+            "max": 23.71
+          },
+          "package_current_set_bits": {
+            "15": 35,
+            "13": 7
+          },
+          "worker_thermal_current_set_bits": {},
+          "telemetry_count": 35
+        },
+        {
+          "phase": "control30_1",
+          "mhz": {
+            "count": 8,
+            "min_mhz": 3000.0,
+            "median_mhz": 3000.0,
+            "max_mhz": 3000.0
+          },
+          "package_watt": {
+            "count": 8,
+            "min": 21.81,
+            "max": 26.84
+          },
+          "package_current_set_bits": {
+            "15": 71,
+            "13": 11,
+            "14": 1
+          },
+          "worker_thermal_current_set_bits": {},
+          "telemetry_count": 71
+        },
+        {
+          "phase": "candidate34_1",
+          "mhz": {
+            "count": 8,
+            "min_mhz": 3226.0,
+            "median_mhz": 3261.5,
+            "max_mhz": 3281.0
+          },
+          "package_watt": {
+            "count": 8,
+            "min": 22.04,
+            "max": 25.11
+          },
+          "package_current_set_bits": {
+            "15": 70,
+            "13": 10
+          },
+          "worker_thermal_current_set_bits": {},
+          "telemetry_count": 70
+        },
+        {
+          "phase": "candidate35_1",
+          "mhz": {
+            "count": 8,
+            "min_mhz": 3209.0,
+            "median_mhz": 3229.0,
+            "max_mhz": 3306.0
+          },
+          "package_watt": {
+            "count": 8,
+            "min": 22.18,
+            "max": 25.48
+          },
+          "package_current_set_bits": {
+            "15": 70,
+            "13": 15
+          },
+          "worker_thermal_current_set_bits": {},
+          "telemetry_count": 70
+        },
+        {
+          "phase": "candidate36_1",
+          "mhz": {
+            "count": 8,
+            "min_mhz": 3239.0,
+            "median_mhz": 3263.5,
+            "max_mhz": 3276.0
+          },
+          "package_watt": {
+            "count": 8,
+            "min": 23.04,
+            "max": 24.16
+          },
+          "package_current_set_bits": {
+            "15": 70,
+            "13": 9
+          },
+          "worker_thermal_current_set_bits": {},
+          "telemetry_count": 70
+        },
+        {
+          "phase": "stock_after_1",
+          "mhz": {
+            "count": 4,
+            "min_mhz": 3251.0,
+            "median_mhz": 3289.0,
+            "max_mhz": 3308.0
+          },
+          "package_watt": {
+            "count": 4,
+            "min": 22.55,
+            "max": 24.95
+          },
+          "package_current_set_bits": {
+            "15": 35,
+            "13": 8
+          },
+          "worker_thermal_current_set_bits": {},
+          "telemetry_count": 35
+        }
+      ],
+      "peak_temp_c": 54,
+      "counters_unchanged": true,
+      "checked_workloads": [
+        {
+          "affinity": [
+            2
+          ],
+          "blocks": 123501,
+          "elapsed": 3.000017211,
+          "event": "verified_workload",
+          "kind": "sse2",
+          "monotonic": 33022.323303685,
+          "result": 1,
+          "verified": true,
+          "wall_time": 1789250156.1873727
+        },
+        {
+          "affinity": [
+            2
+          ],
+          "blocks": 201929,
+          "elapsed": 5.000014928,
+          "event": "verified_workload",
+          "kind": "sse2",
+          "monotonic": 33027.440552588,
+          "result": 1,
+          "verified": true,
+          "wall_time": 1789250161.304622
+        },
+        {
+          "affinity": [
+            2
+          ],
+          "blocks": 212125,
+          "elapsed": 5.000005005,
+          "event": "verified_workload",
+          "kind": "sse2",
+          "monotonic": 33032.511766262,
+          "result": 1,
+          "verified": true,
+          "wall_time": 1789250166.3758357
+        },
+        {
+          "affinity": [
+            2
+          ],
+          "blocks": 213732,
+          "elapsed": 5.000022813,
+          "event": "verified_workload",
+          "kind": "sse2",
+          "monotonic": 33037.582084368,
+          "result": 1,
+          "verified": true,
+          "wall_time": 1789250171.4461532
+        },
+        {
+          "affinity": [
+            2
+          ],
+          "blocks": 213148,
+          "elapsed": 5.00000938,
+          "event": "verified_workload",
+          "kind": "sse2",
+          "monotonic": 33042.65395244,
+          "result": 1,
+          "verified": true,
+          "wall_time": 1789250176.5180218
+        },
+        {
+          "affinity": [
+            2
+          ],
+          "blocks": 128496,
+          "elapsed": 3.000015144,
+          "event": "verified_workload",
+          "kind": "sse2",
+          "monotonic": 33045.708613695,
+          "result": 1,
+          "verified": true,
+          "wall_time": 1789250179.572683
+        }
+      ],
+      "config_restored": true,
+      "start_epoch": 1789250152.4764574,
+      "end_epoch": 1789250179.607276,
+      "journal_sha256": "3c11d2ce243a00bc1e34d251c6ec00bfa37c8877898a1274cb8cc0beda94d4f0"
+    },
+    {
+      "name": "scalar-epb",
+      "phases": [
+        {
+          "phase": "stock_before_1",
+          "mhz": {
+            "count": 4,
+            "min_mhz": 3286.0,
+            "median_mhz": 3300.0,
+            "max_mhz": 3309.0
+          },
+          "package_watt": {
+            "count": 4,
+            "min": 22.33,
+            "max": 22.79
+          },
+          "package_current_set_bits": {
+            "15": 34,
+            "13": 2
+          },
+          "worker_thermal_current_set_bits": {},
+          "telemetry_count": 34
+        },
+        {
+          "phase": "control30_1",
+          "mhz": {
+            "count": 8,
+            "min_mhz": 3000.0,
+            "median_mhz": 3000.0,
+            "max_mhz": 3000.0
+          },
+          "package_watt": {
+            "count": 8,
+            "min": 21.63,
+            "max": 24.89
+          },
+          "package_current_set_bits": {
+            "15": 64,
+            "13": 20,
+            "14": 2
+          },
+          "worker_thermal_current_set_bits": {},
+          "telemetry_count": 64
+        },
+        {
+          "phase": "candidate34_1",
+          "mhz": {
+            "count": 8,
+            "min_mhz": 3234.0,
+            "median_mhz": 3265.0,
+            "max_mhz": 3275.0
+          },
+          "package_watt": {
+            "count": 8,
+            "min": 22.24,
+            "max": 24.93
+          },
+          "package_current_set_bits": {
+            "15": 71,
+            "13": 11
+          },
+          "worker_thermal_current_set_bits": {},
+          "telemetry_count": 71
+        },
+        {
+          "phase": "candidate35_1",
+          "mhz": {
+            "count": 8,
+            "min_mhz": 3216.0,
+            "median_mhz": 3254.0,
+            "max_mhz": 3319.0
+          },
+          "package_watt": {
+            "count": 8,
+            "min": 22.43,
+            "max": 28.19
+          },
+          "package_current_set_bits": {
+            "15": 71,
+            "13": 19,
+            "14": 1
+          },
+          "worker_thermal_current_set_bits": {},
+          "telemetry_count": 71
+        },
+        {
+          "phase": "candidate36_1",
+          "mhz": {
+            "count": 8,
+            "min_mhz": 3218.0,
+            "median_mhz": 3276.5,
+            "max_mhz": 3290.0
+          },
+          "package_watt": {
+            "count": 8,
+            "min": 22.71,
+            "max": 25.76
+          },
+          "package_current_set_bits": {
+            "13": 13,
+            "15": 71
+          },
+          "worker_thermal_current_set_bits": {},
+          "telemetry_count": 71
+        },
+        {
+          "phase": "stock_after_1",
+          "mhz": {
+            "count": 4,
+            "min_mhz": 3212.0,
+            "median_mhz": 3223.0,
+            "max_mhz": 3231.0
+          },
+          "package_watt": {
+            "count": 4,
+            "min": 25.38,
+            "max": 26.74
+          },
+          "package_current_set_bits": {
+            "15": 35,
+            "13": 7
+          },
+          "worker_thermal_current_set_bits": {},
+          "telemetry_count": 35
+        }
+      ],
+      "peak_temp_c": 54,
+      "counters_unchanged": true,
+      "checked_workloads": [
+        {
+          "affinity": [
+            2
+          ],
+          "blocks": 382836,
+          "elapsed": 3.000004009,
+          "event": "verified_workload",
+          "kind": "scalar",
+          "monotonic": 33050.152303777,
+          "result": 4142101520,
+          "verified": true,
+          "wall_time": 1789250184.0163727
+        },
+        {
+          "affinity": [
+            2
+          ],
+          "blocks": 605658,
+          "elapsed": 5.000009041,
+          "event": "verified_workload",
+          "kind": "scalar",
+          "monotonic": 33055.335448068,
+          "result": 4142101520,
+          "verified": true,
+          "wall_time": 1789250189.1995175
+        },
+        {
+          "affinity": [
+            2
+          ],
+          "blocks": 635231,
+          "elapsed": 5.000003165,
+          "event": "verified_workload",
+          "kind": "scalar",
+          "monotonic": 33060.434649592,
+          "result": 4142101520,
+          "verified": true,
+          "wall_time": 1789250194.298719
+        },
+        {
+          "affinity": [
+            2
+          ],
+          "blocks": 635409,
+          "elapsed": 5.000003468,
+          "event": "verified_workload",
+          "kind": "scalar",
+          "monotonic": 33065.524197891,
+          "result": 4142101520,
+          "verified": true,
+          "wall_time": 1789250199.388267
+        },
+        {
+          "affinity": [
+            2
+          ],
+          "blocks": 639090,
+          "elapsed": 5.000005853,
+          "event": "verified_workload",
+          "kind": "scalar",
+          "monotonic": 33070.611255888,
+          "result": 4142101520,
+          "verified": true,
+          "wall_time": 1789250204.475325
+        },
+        {
+          "affinity": [
+            2
+          ],
+          "blocks": 383594,
+          "elapsed": 3.000010083,
+          "event": "verified_workload",
+          "kind": "scalar",
+          "monotonic": 33073.657905163,
+          "result": 4142101520,
+          "verified": true,
+          "wall_time": 1789250207.5219746
+        }
+      ],
+      "config_restored": true,
+      "start_epoch": 1789250180.2809093,
+      "end_epoch": 1789250207.5530412,
+      "journal_sha256": "b1f60f4b9a02868b0c626e95b9f5f906691227fd7f1ce56908ba07e5b2627a3d"
+    },
+    {
+      "name": "scalar-performance",
+      "phases": [
+        {
+          "phase": "stock_before_1",
+          "mhz": {
+            "count": 3,
+            "min_mhz": 3243.0,
+            "median_mhz": 3246.0,
+            "max_mhz": 3253.0
+          },
+          "package_watt": {
+            "count": 3,
+            "min": 24.29,
+            "max": 24.43
+          },
+          "package_current_set_bits": {
+            "15": 35,
+            "13": 6
+          },
+          "worker_thermal_current_set_bits": {},
+          "telemetry_count": 35
+        },
+        {
+          "phase": "control30_1",
+          "mhz": {
+            "count": 8,
+            "min_mhz": 3000.0,
+            "median_mhz": 3000.0,
+            "max_mhz": 3000.0
+          },
+          "package_watt": {
+            "count": 8,
+            "min": 21.89,
+            "max": 25.49
+          },
+          "package_current_set_bits": {
+            "15": 71,
+            "13": 10
+          },
+          "worker_thermal_current_set_bits": {},
+          "telemetry_count": 71
+        },
+        {
+          "phase": "candidate34_1",
+          "mhz": {
+            "count": 8,
+            "min_mhz": 3245.0,
+            "median_mhz": 3272.0,
+            "max_mhz": 3277.0
+          },
+          "package_watt": {
+            "count": 8,
+            "min": 22.14,
+            "max": 23.97
+          },
+          "package_current_set_bits": {
+            "15": 71,
+            "13": 8
+          },
+          "worker_thermal_current_set_bits": {},
+          "telemetry_count": 71
+        },
+        {
+          "phase": "candidate35_1",
+          "mhz": {
+            "count": 8,
+            "min_mhz": 3230.0,
+            "median_mhz": 3262.0,
+            "max_mhz": 3332.0
+          },
+          "package_watt": {
+            "count": 8,
+            "min": 22.14,
+            "max": 25.64
+          },
+          "package_current_set_bits": {
+            "15": 71,
+            "13": 10,
+            "14": 1
+          },
+          "worker_thermal_current_set_bits": {},
+          "telemetry_count": 71
+        },
+        {
+          "phase": "candidate36_1",
+          "mhz": {
+            "count": 8,
+            "min_mhz": 3223.0,
+            "median_mhz": 3232.5,
+            "max_mhz": 3311.0
+          },
+          "package_watt": {
+            "count": 8,
+            "min": 22.43,
+            "max": 24.55
+          },
+          "package_current_set_bits": {
+            "15": 71,
+            "13": 8
+          },
+          "worker_thermal_current_set_bits": {},
+          "telemetry_count": 71
+        },
+        {
+          "phase": "stock_after_1",
+          "mhz": {
+            "count": 4,
+            "min_mhz": 3235.0,
+            "median_mhz": 3251.0,
+            "max_mhz": 3286.0
+          },
+          "package_watt": {
+            "count": 4,
+            "min": 23.02,
+            "max": 24.55
+          },
+          "package_current_set_bits": {
+            "15": 35,
+            "13": 2
+          },
+          "worker_thermal_current_set_bits": {},
+          "telemetry_count": 35
+        }
+      ],
+      "peak_temp_c": 56,
+      "counters_unchanged": true,
+      "checked_workloads": [
+        {
+          "affinity": [
+            2
+          ],
+          "blocks": 384118,
+          "elapsed": 3.000003657,
+          "event": "verified_workload",
+          "kind": "scalar",
+          "monotonic": 33078.137128229,
+          "result": 4142101520,
+          "verified": true,
+          "wall_time": 1789250212.0011973
+        },
+        {
+          "affinity": [
+            2
+          ],
+          "blocks": 605817,
+          "elapsed": 5.000002641,
+          "event": "verified_workload",
+          "kind": "scalar",
+          "monotonic": 33083.225329695,
+          "result": 4142101520,
+          "verified": true,
+          "wall_time": 1789250217.0893989
+        },
+        {
+          "affinity": [
+            2
+          ],
+          "blocks": 638600,
+          "elapsed": 5.000005805,
+          "event": "verified_workload",
+          "kind": "scalar",
+          "monotonic": 33088.319877473,
+          "result": 4142101520,
+          "verified": true,
+          "wall_time": 1789250222.1839466
+        },
+        {
+          "affinity": [
+            2
+          ],
+          "blocks": 641750,
+          "elapsed": 5.000004062,
+          "event": "verified_workload",
+          "kind": "scalar",
+          "monotonic": 33093.401810461,
+          "result": 4142101520,
+          "verified": true,
+          "wall_time": 1789250227.2658799
+        },
+        {
+          "affinity": [
+            2
+          ],
+          "blocks": 638701,
+          "elapsed": 5.000002713,
+          "event": "verified_workload",
+          "kind": "scalar",
+          "monotonic": 33098.496528841,
+          "result": 4142101520,
+          "verified": true,
+          "wall_time": 1789250232.3605983
+        },
+        {
+          "affinity": [
+            2
+          ],
+          "blocks": 384481,
+          "elapsed": 3.000008242,
+          "event": "verified_workload",
+          "kind": "scalar",
+          "monotonic": 33101.549487392,
+          "result": 4142101520,
+          "verified": true,
+          "wall_time": 1789250235.4135566
+        }
+      ],
+      "config_restored": true,
+      "start_epoch": 1789250208.2946453,
+      "end_epoch": 1789250235.4458082,
+      "journal_sha256": "7980ae2575dde672f429b98600ada8746581bccdb180712fe463eb2b5f053584"
+    }
+  ],
+  "rapl_raw": {
+    "0x606": "0x00000000000a0e03",
+    "0x610": "0x0007851000158438",
+    "0x614": "0x002f087001b80438"
+  },
+  "decoded_power_limits": {
+    "PL1": {
+      "watt": 135.0,
+      "enable": true,
+      "clamp": true,
+      "seconds": 1.0
+    },
+    "PL2": {
+      "watt": 162.0,
+      "enable": true,
+      "clamp": true,
+      "seconds": 0.0078125
+    },
+    "locked": false
+  }
+}
