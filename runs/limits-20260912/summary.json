@@ -213,7 +213,26 @@
       "config_restored": true,
       "start_epoch": 1789250085.7158167,
       "end_epoch": 1789250112.8702857,
-      "journal_sha256": "7c5e2ba3deb63deefd3ebd7a109dacb99fa4444bb30526d8170c72e361068687"
+      "journal_sha256": "7c5e2ba3deb63deefd3ebd7a109dacb99fa4444bb30526d8170c72e361068687",
+      "sticky_history": {
+        "package_690_logs": {
+          "first": "0xe042",
+          "last": "0xe042",
+          "changed": false
+        },
+        "worker_19c_logs": {
+          "first": "0x280",
+          "last": "0x280",
+          "changed": false
+        },
+        "package_1b1_logs": {
+          "first": "0x0",
+          "last": "0x0",
+          "changed": false
+        }
+      },
+      "all_worker_current_set_bits": {},
+      "all_package_thermal_current_set_bits": {}
     },
     {
       "name": "sse2-none",
@@ -425,7 +444,26 @@
       "config_restored": true,
       "start_epoch": 1789250152.4764574,
       "end_epoch": 1789250179.607276,
-      "journal_sha256": "3c11d2ce243a00bc1e34d251c6ec00bfa37c8877898a1274cb8cc0beda94d4f0"
+      "journal_sha256": "3c11d2ce243a00bc1e34d251c6ec00bfa37c8877898a1274cb8cc0beda94d4f0",
+      "sticky_history": {
+        "package_690_logs": {
+          "first": "0xe042",
+          "last": "0xe042",
+          "changed": false
+        },
+        "worker_19c_logs": {
+          "first": "0x280",
+          "last": "0x280",
+          "changed": false
+        },
+        "package_1b1_logs": {
+          "first": "0x0",
+          "last": "0x0",
+          "changed": false
+        }
+      },
+      "all_worker_current_set_bits": {},
+      "all_package_thermal_current_set_bits": {}
     },
     {
       "name": "scalar-epb",
@@ -638,7 +676,26 @@
       "config_restored": true,
       "start_epoch": 1789250180.2809093,
       "end_epoch": 1789250207.5530412,
-      "journal_sha256": "b1f60f4b9a02868b0c626e95b9f5f906691227fd7f1ce56908ba07e5b2627a3d"
+      "journal_sha256": "b1f60f4b9a02868b0c626e95b9f5f906691227fd7f1ce56908ba07e5b2627a3d",
+      "sticky_history": {
+        "package_690_logs": {
+          "first": "0xe042",
+          "last": "0xe042",
+          "changed": false
+        },
+        "worker_19c_logs": {
+          "first": "0x280",
+          "last": "0x280",
+          "changed": false
+        },
+        "package_1b1_logs": {
+          "first": "0x0",
+          "last": "0x0",
+          "changed": false
+        }
+      },
+      "all_worker_current_set_bits": {},
+      "all_package_thermal_current_set_bits": {}
     },
     {
       "name": "scalar-performance",
@@ -850,7 +907,26 @@
       "config_restored": true,
       "start_epoch": 1789250208.2946453,
       "end_epoch": 1789250235.4458082,
-      "journal_sha256": "7980ae2575dde672f429b98600ada8746581bccdb180712fe463eb2b5f053584"
+      "journal_sha256": "7980ae2575dde672f429b98600ada8746581bccdb180712fe463eb2b5f053584",
+      "sticky_history": {
+        "package_690_logs": {
+          "first": "0xe042",
+          "last": "0xe042",
+          "changed": false
+        },
+        "worker_19c_logs": {
+          "first": "0x280",
+          "last": "0x280",
+          "changed": false
+        },
+        "package_1b1_logs": {
+          "first": "0x0",
+          "last": "0x0",
+          "changed": false
+        }
+      },
+      "all_worker_current_set_bits": {},
+      "all_package_thermal_current_set_bits": {}
     }
   ],
   "rapl_raw": {

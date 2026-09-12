@@ -1,0 +1,6 @@
+test_selfcheck_matches_independent_reference_and_rejects_errors (__main__.WorkerTests.test_selfcheck_matches_independent_reference_and_rejects_errors) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.137s
+
+OK

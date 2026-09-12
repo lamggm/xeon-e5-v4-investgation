@@ -189,8 +189,12 @@ def validate_cpu(records, online):
 
 
 def decode_package(status, tjmax):
+    # Conservative HOST-SPECIFIC observation check retained for this harness.
+    # SDM071 reserves package MSR0x1B1 bits63:23: bit31 is NOT an architectural
+    # Reading Valid flag here. The real valid bit31 belongs to core0x19C;
+    # diagnostic_probe additionally samples that register on the worker.
     if not status & (1 << 31) or tjmax != 103:
-        raise Abort('Package DTS invalid or Tjmax changed')
+        raise Abort('Package observation differs from reviewed host or Tjmax changed')
     temperature = tjmax - ((status >> 16) & 0x7f)
     if not 0 <= temperature <= tjmax:
         raise Abort('Package DTS out of range')

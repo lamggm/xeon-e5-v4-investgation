@@ -1,0 +1,106 @@
+URL: https://kib.kiev.ua/x86docs/Intel/SDMs/335592-071.pdf
+PDF_SHA256: a13b0e7e16c3db741838ee5e3518e44efd63ca1dcd35075f9f059b3213d91993
+Excerpt within PDF pages16-45, starting at1B1H
+1B1H         433       IA32_PACKAGE_THERM_STATUS             Package Thermal Status Information (RO)         If CPUID.06H: EAX[6] = 1
+                                                              Contains status information about the
+                                                              package’s thermal sensor.
+                                                              See Section 14.8, “Package Level Thermal
+                                                              Management.”
+                        0                                     Pkg Thermal Status (RO)
+                        1                                     Pkg Thermal Status Log (R/W)
+                        2                                     Pkg PROCHOT # event (RO)
+                        3                                     Pkg PROCHOT # log (R/WC0)
+                        4                                     Pkg Critical Temperature Status (RO)
+                        5                                     Pkg Critical Temperature Status Log
+                                                              (R/WC0)
+                        6                                     Pkg Thermal Threshold #1 Status (RO)
+                        7                                     Pkg Thermal Threshold #1 log (R/WC0)
+                        8                                     Pkg Thermal Threshold #2 Status (RO)
+                        9                                     Pkg Thermal Threshold #1 log (R/WC0)
+                        10                                    Pkg Power Limitation Status (RO)
+                        11                                    Pkg Power Limitation log (R/WC0)
+                        15:12                                 Reserved
+                        22:16                                 Pkg Digital Readout (RO)
+
+
+
+2-16 Vol. 4
+                                                                                              MODEL-SPECIFIC REGISTERS (MSRS)
+
+
+                                   Table 2-2. IA-32 Architectural MSRs (Contd.)
+   Register      Architectural MSR Name / Bit Fields
+   Address               (Former MSR Name)                        MSR/Bit Description                           Comment
+ Hex   Decimal
+                 63:23                                 Reserved
+1B2H   434       IA32_PACKAGE_THERM_INTERRUPT          Pkg Thermal Interrupt Control (R/W)             If CPUID.06H: EAX[6] = 1
+                                                       Enables and disables the generation of an
+                                                       interrupt on temperature transitions
+                                                       detected with the package’s thermal
+                                                       sensor.
+                                                       See Section 14.8, “Package Level Thermal
+                                                       Management.”
+                 0                                     Pkg High-Temperature Interrupt Enable
+                 1                                     Pkg Low-Temperature Interrupt Enable
+                 2                                     Pkg PROCHOT# Interrupt Enable
+                 3                                     Reserved
+                 4                                     Pkg Overheat Interrupt Enable
+                 7:5                                   Reserved
+                 14:8                                  Pkg Threshold #1 Value
+                 15                                    Pkg Threshold #1 Interrupt Enable
+                 22:16                                 Pkg Threshold #2 Value
+                 23                                    Pkg Threshold #2 Interrupt Enable
+                 24                                    Pkg Power Limit Notification Enable
+                 63:25                                 Reserved
+1D9H   473       IA32_DEBUGCTL                         Trace/Profile Resource Control (R/W)            06_0EH
+                 (MSR_DEBUGCTLA, MSR_DEBUGCTLB)
+                 0                                     LBR: Setting this bit to 1 enables the          06_01H
+                                                       processor to record a running trace of the
+                                                       most recent branches taken by the
+                                                       processor in the LBR stack.
+                 1                                     BTF: Setting this bit to 1 enables the          06_01H
+                                                       processor to treat EFLAGS.TF as single-step
+                                                       on branches instead of single-step on
+                                                       instructions.
+                 5:2                                   Reserved
+                 6                                     TR: Setting this bit to 1 enables branch        06_0EH
+                                                       trace messages to be sent.
+                 7                                     BTS: Setting this bit enables branch trace      06_0EH
+                                                       messages (BTMs) to be logged in a BTS
+                                                       buffer.
+                 8                                     BTINT: When clear, BTMs are logged in a         06_0EH
+                                                       BTS buffer in circular fashion. When this bit
+                                                       is set, an interrupt is generated by the BTS
+                                                       facility when the BTS buffer is full.
+                 9                                     1: BTS_OFF_OS: When set, BTS or BTM is          06_0FH
+                                                          skipped if CPL = 0.
+
+
+
+                                                                                                                       Vol. 4 2-17
+MODEL-SPECIFIC REGISTERS (MSRS)
+
+
+                                          Table 2-2. IA-32 Architectural MSRs (Contd.)
+     Register           Architectural MSR Name / Bit Fields
+     Address                    (Former MSR Name)                        MSR/Bit Description                        Comment
+  Hex         Decimal
+                        10                                    BTS_OFF_USR: When set, BTS or BTM is         06_0FH
+                                                              skipped if CPL > 0.
+                        11                                    FREEZE_LBRS_ON_PMI: When set, the LBR        If CPUID.01H: ECX[15] = 1
+                                                              stack is frozen on a PMI request.            && CPUID.0AH: EAX[7:0] >
+                                                                                                           1
+                        12                                    FREEZE_PERFMON_ON_PMI: When set,             If CPUID.01H: ECX[15] = 1
+                                                              each ENABLE bit of the global counter        && CPUID.0AH: EAX[7:0] >
+                                                              control MSR are frozen (address 38FH) on a   1
+                                                              PMI request.
+                        13                                    ENABLE_UNCORE_PMI: When set, enables         06_1AH
+                                                              the logical processor to receive and
+                                                              generate PMI on behalf of the uncore.
+                        14                                    FREEZE_WHILE_SMM: When set, freezes          If
+                                                              perfmon and trace messages while in SMM.     IA32_PERF_CAPABILITIES[
+                                                                                                           12] = 1
+                        15                                    RTM_DEBUG: When set, enables DR7 debug       If (CPUID.(EAX=07H,
+                                                              bit on XBEGIN.                               ECX=0):EBX[11] = 1)
+                        63:16                                 Reserved
+ 1F2H         498       IA32_SMRR_PHYSBASE              

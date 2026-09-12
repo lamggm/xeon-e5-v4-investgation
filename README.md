@@ -60,7 +60,11 @@ python3 scripts/checks_controlled_safety.py
 python3 scripts/controlled_turbo.py --boundary --dry-run
 ```
 
-A hipótese dos degraus próximos foi testada. A próxima trilha exige validar consultas específicas à mailbox `0x150`; BCLK continua bloqueado pela ausência de identificação do PLL. Não escalar workers nem emitir comandos mailbox não validados.
+## Investigação mais recente — térmico, potência, políticas e instruções
+
+[Relatório e dados completos](runs/limits-20260912/REPORT.md): quatro matrizes com inteiro escalar, SSE2, EPB=0 e governor performance; **24 fases com resultado computacional conferido**. Nenhum clock acima de35×. Pico56 °C, potência package máxima28,19 W nas janelas assentadas, contra PL1/PL2 de135/162 W. Sem indicação atual de PROCHOT, power-budget, VR thermal ou EDP; sem modulação de clock e sem incremento de throttling. EPB/governor e MSRs restaurados e conferidos.
+
+A única consulta mailbox tentada foi GET0x1C da CPU2, com fonte Linux validada: completion31/0x1f, sem ratio válido. Nenhum SET ou fallback. Próxima hipótese causal é reduzir temporariamente núcleos online para separar a contagem de núcleos ativos dos tetos internos, mas a janela com impacto nos serviços ainda precisa de autorização específica. BCLK segue condicionado à identificação do PLL.
 
 ## Reprodução sem hardware
 

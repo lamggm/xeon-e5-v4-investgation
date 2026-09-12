@@ -1,0 +1,30 @@
+{
+  "test_counts": {
+    "checks_stress38.py": 22,
+    "checks_controlled_turbo.py": 6,
+    "checks_boundary_turbo.py": 2,
+    "checks_controlled_safety.py": 16,
+    "checks_verified_worker.py": 1,
+    "checks_diagnostic_probe.py": 4,
+    "checks_mailbox_get1c.py": 1
+  },
+  "total_test_invocations_passed": 52,
+  "effective_clock_phases_recomputed": 24,
+  "raw_sha256": {
+    "scalar-none.jsonl": "7c5e2ba3deb63deefd3ebd7a109dacb99fa4444bb30526d8170c72e361068687",
+    "scalar-none.jsonl.worker.log": "ff01cef913edcf8810126d222360b92347e80d3f77f35e08e30fde5bf367c900",
+    "scalar-none.jsonl.turbostat.log": "1deae02ae4109874086c28701f593ad46895158f76d55af127d1e1af41d49eba",
+    "sse2-none.jsonl": "3c11d2ce243a00bc1e34d251c6ec00bfa37c8877898a1274cb8cc0beda94d4f0",
+    "sse2-none.jsonl.worker.log": "dfdffd01007a63c6e338f4d6ce0886803b44a372834fb34831fc68c066953a4d",
+    "sse2-none.jsonl.turbostat.log": "00b77f7b58507afa6fa2fb83a039b4dd763498e3537d36248c4326a6e2d14dfa",
+    "scalar-epb.jsonl": "b1f60f4b9a02868b0c626e95b9f5f906691227fd7f1ce56908ba07e5b2627a3d",
+    "scalar-epb.jsonl.worker.log": "2ad832919dd4f741e2337524c9f4f29463b7ad95e25674db63539961617ccb13",
+    "scalar-epb.jsonl.turbostat.log": "8619b0381a7df12eb2ed4f9651c7232d1886bf1ed29459f540a38b293815e310",
+    "scalar-performance.jsonl": "7980ae2575dde672f429b98600ada8746581bccdb180712fe463eb2b5f053584",
+    "scalar-performance.jsonl.worker.log": "0384bfef669701b625545fa8677a4bc2f3d8ebd97c46e033b63d3e1476a9ad6d",
+    "scalar-performance.jsonl.turbostat.log": "179cb0435078bebeef6e7819c7daf1ff5fec404f7b65f9fdd5ff19c7e159d702"
+  },
+  "matrices_controller_commit": "b9a52b8d5108f787a6f51d9b34cbd27a796b41a4",
+  "mailbox_controller_commit": "e66d65ce4e39cccb2d324a764498524892e784a6",
+  "independent_audits_equal": true
+}

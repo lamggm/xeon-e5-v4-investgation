@@ -1,0 +1,70 @@
+{
+  "identity": {
+    "vendor_id": "GenuineIntel",
+    "model name": "Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz",
+    "cpu family": "6",
+    "model": "79",
+    "stepping": "1",
+    "microcode": "0xb000040"
+  },
+  "access": "read-only",
+  "msrs": {
+    "MSR_PLATFORM_INFO": {
+      "address": "0xce",
+      "value": "0xa0080c3bf2811a00"
+    },
+    "MSR_FLEX_RATIO": {
+      "address": "0x194",
+      "value": "0x0000000000000000"
+    },
+    "MSR_TURBO_RATIO_LIMIT3": {
+      "address": "0x1ac",
+      "value": "0x0000000000000000"
+    },
+    "MSR_TURBO_RATIO_LIMIT": {
+      "address": "0x1ad",
+      "value": "0x2020202020212323"
+    },
+    "MSR_TURBO_RATIO_LIMIT1": {
+      "address": "0x1ae",
+      "value": "0x2020202020202020"
+    },
+    "MSR_TEMPERATURE_TARGET": {
+      "address": "0x1a2",
+      "value": "0x0000000000670a00"
+    },
+    "IA32_THERM_STATUS": {
+      "address": "0x19c",
+      "value": "0x00000000883d0280"
+    },
+    "MSR_CORE_PERF_LIMIT_REASONS": {
+      "address": "0x690",
+      "value": "0x00000000e0c2a000"
+    }
+  },
+  "capabilities": {
+    "programmable_turbo_ratio_bit28": 1,
+    "programmable_tdp_bit29": 1,
+    "max_non_turbo_ratio": 26,
+    "note": "Capability indicators are read-only, not writable unlock switches. A set bit alone does not prove unrestricted overclocking."
+  },
+  "ratio_table_by_active_core_count": {
+    "1": 35,
+    "2": 35,
+    "3": 33,
+    "4": 32,
+    "5": 32,
+    "6": 32,
+    "7": 32,
+    "8": 32,
+    "9": 32,
+    "10": 32,
+    "11": 32,
+    "12": 32,
+    "13": 32,
+    "14": 32,
+    "15": 32,
+    "16": 32
+  },
+  "note": "These are reported ratio limits, not measured effective clock or proof of sustained performance. CPU has 14 enabled physical cores; higher-count fields are not an operating target."
+}
