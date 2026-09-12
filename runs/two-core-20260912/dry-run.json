@@ -1,0 +1,1 @@
+{"keep_online": [0, 2, 14, 16], "physical_cores": 2, "worker_cpu": 2, "workers": 1, "deadline_seconds": 60, "ratios": [30, 34, 35, 36], "default": "dry_run"}

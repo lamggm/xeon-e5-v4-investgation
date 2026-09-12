@@ -1,0 +1,17 @@
+test_full_and_partial_windows_restore_every_cpu_and_setting (__main__.HotplugTests.test_full_and_partial_windows_restore_every_cpu_and_setting) ... FAIL
+
+======================================================================
+FAIL: test_full_and_partial_windows_restore_every_cpu_and_setting (__main__.HotplugTests.test_full_and_partial_windows_restore_every_cpu_and_setting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_two_core_probe.py", line 14, in test_full_and_partial_windows_restore_every_cpu_and_setting
+    m=self.load()
+      ^^^^^^^^^^^
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_two_core_probe.py", line 10, in load
+    self.assertTrue((Path(__file__).parent/'two_core_probe.py').exists(), 'Missing bounded hotplug controller')
+AssertionError: False is not true : Missing bounded hotplug controller
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
