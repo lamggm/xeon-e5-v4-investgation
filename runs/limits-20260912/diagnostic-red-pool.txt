@@ -1,0 +1,17 @@
+test_checked_pool_requires_matching_verified_result (__main__.DiagnosticTests.test_checked_pool_requires_matching_verified_result) ... FAIL
+
+======================================================================
+FAIL: test_checked_pool_requires_matching_verified_result (__main__.DiagnosticTests.test_checked_pool_requires_matching_verified_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_diagnostic_probe.py", line 18, in test_checked_pool_requires_matching_verified_result
+    d = self.load()
+        ^^^^^^^^^^^
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_diagnostic_probe.py", line 14, in load
+    self.assertTrue((Path(__file__).parent/'diagnostic_probe.py').exists(), 'Missing diagnostic probe')
+AssertionError: False is not true : Missing diagnostic probe
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

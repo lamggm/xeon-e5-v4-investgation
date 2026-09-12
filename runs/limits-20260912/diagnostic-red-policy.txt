@@ -1,0 +1,15 @@
+test_checked_pool_requires_matching_verified_result (__main__.DiagnosticTests.test_checked_pool_requires_matching_verified_result) ... ok
+test_policy_change_is_scoped_and_restored_after_failure (__main__.DiagnosticTests.test_policy_change_is_scoped_and_restored_after_failure) ... FAIL
+
+======================================================================
+FAIL: test_policy_change_is_scoped_and_restored_after_failure (__main__.DiagnosticTests.test_policy_change_is_scoped_and_restored_after_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_diagnostic_probe.py", line 41, in test_policy_change_is_scoped_and_restored_after_failure
+    self.assertTrue(hasattr(d, 'policy'), 'Missing journaled reversible policy context')
+AssertionError: False is not true : Missing journaled reversible policy context
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.004s
+
+FAILED (failures=1)

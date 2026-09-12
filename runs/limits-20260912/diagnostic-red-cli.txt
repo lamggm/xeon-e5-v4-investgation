@@ -1,0 +1,16 @@
+test_checked_pool_requires_matching_verified_result (__main__.DiagnosticTests.test_checked_pool_requires_matching_verified_result) ... ok
+test_cli_is_dry_by_default_and_worker_thermal_trip_is_observed (__main__.DiagnosticTests.test_cli_is_dry_by_default_and_worker_thermal_trip_is_observed) ... FAIL
+test_policy_change_is_scoped_and_restored_after_failure (__main__.DiagnosticTests.test_policy_change_is_scoped_and_restored_after_failure) ... ok
+
+======================================================================
+FAIL: test_cli_is_dry_by_default_and_worker_thermal_trip_is_observed (__main__.DiagnosticTests.test_cli_is_dry_by_default_and_worker_thermal_trip_is_observed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_diagnostic_probe.py", line 71, in test_cli_is_dry_by_default_and_worker_thermal_trip_is_observed
+    self.assertTrue(hasattr(d, 'main'), 'Missing safe diagnostic entry point')
+AssertionError: False is not true : Missing safe diagnostic entry point
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.010s
+
+FAILED (failures=1)

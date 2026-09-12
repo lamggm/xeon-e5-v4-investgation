@@ -1,0 +1,14 @@
+test_selfcheck_matches_independent_reference_and_rejects_errors (__main__.WorkerTests.test_selfcheck_matches_independent_reference_and_rejects_errors) ... FAIL
+
+======================================================================
+FAIL: test_selfcheck_matches_independent_reference_and_rejects_errors (__main__.WorkerTests.test_selfcheck_matches_independent_reference_and_rejects_errors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_verified_worker.py", line 12, in test_selfcheck_matches_independent_reference_and_rejects_errors
+    self.assertTrue(source.exists(), 'Missing correctness-checked worker')
+AssertionError: False is not true : Missing correctness-checked worker
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
