@@ -1,0 +1,237 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://raw.githubusercontent.com/torvalds/linux/master/drivers/platform/x86/intel/turbo_max_3.c",
+      "title": "",
+      "accessed": "2026-09-12",
+      "quotes": [
+        {
+          "text": "static const struct x86_cpu_id itmt_legacy_cpu_ids[] = {\n\tX86_MATCH_VFM(INTEL_BROADWELL_X,\tNULL),\n\tX86_MATCH_VFM(INTEL_SKYLAKE_X,\tNULL),",
+          "added": "2026-09-12"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://raw.githubusercontent.com/coreboot/coreboot/main/src/cpu/intel/haswell/haswell.h",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 3,
+      "url": "https://kib.kiev.ua/x86docs/Intel/SDMs/335592-071.pdf",
+      "title": "",
+      "accessed": "2026-09-12",
+      "quotes": [
+        {
+          "text": "An override configuration lower than the factory-set configuration is always supported.",
+          "added": "2026-09-12"
+        },
+        {
+          "text": "factory-set configuration is dependent on features specific to the processor and the platform.",
+          "added": "2026-09-12"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://plundervolt.com/doc/plundervolt.pdf",
+      "title": "",
+      "accessed": "2026-09-12",
+      "quotes": [
+        {
+          "text": "E5-1630V4), however, found that in this case the MSR 0x150",
+          "added": "2026-09-12"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://raw.githubusercontent.com/coreboot/coreboot/main/src/drivers/intel/oc_mailbox/oc_mailbox.c",
+      "title": "",
+      "accessed": "2026-09-12",
+      "quotes": [
+        {
+          "text": "#define OC_MBOX_CMD_VOLTAGE_FREQ_OVR_READ\t0x10",
+          "added": "2026-09-12"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://github.com/a1ive/nwinfo/issues/123",
+      "title": "",
+      "accessed": "2026-09-12",
+      "quotes": [
+        {
+          "text": "//  8    RatioOcSupported          ///< Ratio based overclocking support; 0: Not Supported, 1: Supported",
+          "added": "2026-09-12"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://raw.githubusercontent.com/remittor/pyhwinfo/master/msrbox.py",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 8,
+      "url": "https://docs.kernel.org/admin-guide/pm/intel_pstate.html",
+      "title": "",
+      "accessed": "2026-09-12",
+      "quotes": [
+        {
+          "text": "all of the later processor generations will take it as a license to use any P-states from the turbo range, even above the one set by software.",
+          "added": "2026-09-12"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://tu-dresden.de/zih/forschung/ressourcen/dateien/projekte/firestarter/2015_hackenberg_hppac.pdf?lang=en",
+      "title": "",
+      "accessed": "2026-09-12",
+      "quotes": [
+        {
+          "text": "EET monitors the number of stall cycles",
+          "added": "2026-09-12"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "url": "https://www.asrock.com/mb/Intel/Fatal1ty+E3V5+Performance+GamingOC",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 11,
+      "url": "https://www.asrock.com/news/events/E3V5",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 12,
+      "url": "https://www.tomshardware.com/reviews/asrock-fatal1ty-xeon-e3v5-performance-gaming-oc-atx-motherboard,4914-2.html",
+      "title": "",
+      "accessed": "2026-09-12",
+      "quotes": [
+        {
+          "text": "With BCLK set to 120 MHz (up 20% from spec) and adding 50 mV to the processor, we successfully set a stable 4078 MHz clock with all power saving options disabled through the UEFI.",
+          "added": "2026-09-12"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "url": "https://github.com/freecableguy/v3x4/issues/6",
+      "title": "",
+      "accessed": "2026-09-12",
+      "quotes": [
+        {
+          "text": "I have personally verified this does not work for v4 Xeon in _dual_ configuration.",
+          "added": "2026-09-12"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "url": "https://github.com/freecableguy/v3x4/issues/21",
+      "title": "",
+      "accessed": "2026-09-12",
+      "quotes": [
+        {
+          "text": "Support for Broadwell-E/EP (Xeon v4) is not possible under this method.",
+          "added": "2026-09-12"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "url": "https://github.com/freecableguy/v3x4",
+      "title": "",
+      "accessed": "2026-09-12",
+      "quotes": [
+        {
+          "text": "This driver programs the highest un-fused ratio",
+          "added": "2026-09-12"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "url": "https://github.com/freecableguy/v3x4/releases/download/v3x4-0.10b-i406f1-rc9/v3x4-0.10b-i306f2-rc9_no_ucode_lock_oc.efi",
+      "title": "",
+      "accessed": "2026-09-12",
+      "quotes": [
+        {
+          "text": "a5b:\t48 0f ba e8 14       \tbts    rax,0x14",
+          "added": "2026-09-12"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "url": "https://github.com/freecableguy/v3x4/releases/download/v3x4-0.10b-i406f1-rc9/v3x4-0.10b-i406f1-rc9.efi",
+      "title": "",
+      "accessed": "2026-09-12",
+      "quotes": [
+        {
+          "text": "b15:\tb9 af 01 00 00       \tmov    ecx,0x1af",
+          "added": "2026-09-12"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "url": "https://github.com/freecableguy/v3x4/releases/download/v3x4-0.10b-i406f1-rc9/v3x4-0.10b-i406f1-rc9_no_ucode_check.efi",
+      "title": "",
+      "accessed": "2026-09-12",
+      "quotes": [
+        {
+          "text": "b05:\tb9 af 01 00 00       \tmov    ecx,0x1af",
+          "added": "2026-09-12"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "url": "https://www.overclock.net/threads/support-question-on-a-xeon-e5-2696-v4.1595804",
+      "title": "",
+      "accessed": "2026-09-12",
+      "quotes": [
+        {
+          "text": "The highest that I can go is 103.50, she won't do 104 BCLK.",
+          "added": "2026-09-12"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "url": "https://review.coreboot.org/changes/42547/revisions/5/files/src%2Fcpu%2Fintel%2Fmodel_206ax%2Fmodel_206ax_init.c/content",
+      "title": "",
+      "accessed": "2026-09-12",
+      "quotes": [
+        {
+          "text": "const uint8_t oc_bins = (flex_ratio.lo >> 17) & 0x7;",
+          "added": "2026-09-12"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "url": "https://www.overclock.net/threads/xeon-e3-1230v2-3-7ghz.1400267",
+      "title": "",
+      "accessed": "2026-09-12",
+      "quotes": [
+        {
+          "text": "If you see the number 9 in that register, that shows the CPU supports up to +4 bins of multiplier overclocking.",
+          "added": "2026-09-12"
+        }
+      ]
+    }
+  ]
+}

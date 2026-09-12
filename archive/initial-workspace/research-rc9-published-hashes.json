@@ -1,0 +1,20 @@
+[
+  {
+    "name": "v3x4-0.10b-i306f2-rc9_no_ucode_lock_oc.efi",
+    "url": "https://github.com/freecableguy/v3x4/releases/download/v3x4-0.10b-i406f1-rc9/v3x4-0.10b-i306f2-rc9_no_ucode_lock_oc.efi",
+    "sha256": "7ca355824f4d945b63666d1b3c0e522b3362b926d5c21294f1d38fbf051f1869",
+    "bytes": 11424
+  },
+  {
+    "name": "v3x4-0.10b-i406f1-rc9.efi",
+    "url": "https://github.com/freecableguy/v3x4/releases/download/v3x4-0.10b-i406f1-rc9/v3x4-0.10b-i406f1-rc9.efi",
+    "sha256": "c9d3c0c3edb7e9123ae22b09f62feb299b25a29d9770429946de39bec0c98875",
+    "bytes": 11616
+  },
+  {
+    "name": "v3x4-0.10b-i406f1-rc9_no_ucode_check.efi",
+    "url": "https://github.com/freecableguy/v3x4/releases/download/v3x4-0.10b-i406f1-rc9/v3x4-0.10b-i406f1-rc9_no_ucode_check.efi",
+    "sha256": "e1126e9e5f4663b7e58d8a19a93d9d7f6b3620016e8ace4d4771f6973f16556a",
+    "bytes": 11168
+  }
+]

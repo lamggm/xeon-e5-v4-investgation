@@ -1,0 +1,726 @@
+MODEL-SPECIFIC REGISTERS (MSRS)
+
+
+     Table 2-36. Additional MSRs Common to Intel® Xeon® Processor D and Intel Xeon Processors E5 v4 Family
+                                   Based on the Broadwell Microarchitecture
+     Register
+     Address                 Register Name / Bit Fields      Scope                        Bit Description
+   Hex         Dec
+                     2                                               PROTCHOT # or FORCEPR# Status (RO)
+                                                                     See Table 2-2.
+                     3                                               PROTCHOT # or FORCEPR# Log (R/WC0)
+                                                                     See Table 2-2.
+                     4                                               Critical Temperature Status (RO)
+                                                                     See Table 2-2.
+                     5                                               Critical Temperature Status Log (R/WC0)
+                                                                     See Table 2-2.
+                     6                                               Thermal Threshold #1 Status (RO)
+                                                                     See Table 2-2.
+                     7                                               Thermal Threshold #1 Log (R/WC0)
+                                                                     See Table 2-2.
+                     8                                               Thermal Threshold #2 Status (RO)
+                                                                     See Table 2-2.
+                     9                                               Thermal Threshold #2 Log (R/WC0)
+                                                                     See Table 2-2.
+                     10                                              Power Limitation Status (RO)
+                                                                     See Table 2-2.
+                     11                                              Power Limitation Log (R/WC0)
+                                                                     See Table 2-2.
+                     12                                              Current Limit Status (RO)
+                                                                     See Table 2-2.
+                     13                                              Current Limit Log (R/WC0)
+                                                                     See Table 2-2.
+                     14                                              Cross Domain Limit Status (RO)
+                                                                     See Table 2-2.
+                     15                                              Cross Domain Limit Log (R/WC0)
+                                                                     See Table 2-2.
+                     22:16                                           Digital Readout (RO)
+                                                                     See Table 2-2.
+                     26:23                                           Reserved
+                     30:27                                           Resolution in Degrees Celsius (RO)
+                                                                     See Table 2-2.
+                     31                                              Reading Valid (RO)
+                                                                     See Table 2-2.
+                     63:32                                           Reserved
+  1A2H         418   MSR_TEMPERATURE_TARGET               Package    Temperature Target
+                     15:0                                            Reserved
+
+
+
+2-252 Vol. 4
+
+                                                                                    MODEL-SPECIFIC REGISTERS (MSRS)
+
+
+  Table 2-36. Additional MSRs Common to Intel® Xeon® Processor D and Intel Xeon Processors E5 v4 Family
+                                Based on the Broadwell Microarchitecture
+  Register
+  Address             Register Name / Bit Fields      Scope                         Bit Description
+Hex     Dec
+              23:16                                           Temperature Target (RO)
+                                                              See Table 2-26.
+              27:24                                           TCC Activation Offset (R/W)
+                                                              See Table 2-26.
+              63:28                                           Reserved.
+1ADH    429   MSR_TURBO_RATIO_LIMIT                Package    Maximum Ratio Limit of Turbo Mode
+                                                              RO if MSR_PLATFORM_INFO.[28] = 0.
+                                                              RW if MSR_PLATFORM_INFO.[28] = 1.
+              7:0                                  Package    Maximum Ratio Limit for 1C
+              15:8                                 Package    Maximum Ratio Limit for 2C
+              23:16                                Package    Maximum Ratio Limit for 3C
+              31:24                                Package    Maximum Ratio Limit for 4C
+              39:32                                Package    Maximum Ratio Limit for 5C
+              47:40                                Package    Maximum Ratio Limit for 6C
+              55:48                                Package    Maximum Ratio Limit for 7C
+              63:56                                Package    Maximum Ratio Limit for 8C
+1AEH    430   MSR_TURBO_RATIO_LIMIT1               Package    Maximum Ratio Limit of Turbo Mode
+                                                              RO if MSR_PLATFORM_INFO.[28] = 0.
+                                                              RW if MSR_PLATFORM_INFO.[28] = 1.
+              7:0                                  Package    Maximum Ratio Limit for 9C
+              15:8                                 Package    Maximum Ratio Limit for 10C
+              23:16                                Package    Maximum Ratio Limit for 11C
+              31:24                                Package    Maximum Ratio Limit for 12C
+              39:32                                Package    Maximum Ratio Limit for 13C
+              47:40                                Package    Maximum Ratio Limit for 14C
+              55:48                                Package    Maximum Ratio Limit for 15C
+              63:56                                Package    Maximum Ratio Limit for 16C
+606H   1542   MSR_RAPL_POWER_UNIT                  Package    Unit Multipliers Used in RAPL Interfaces (R/O)
+              3:0                                  Package    Power Units
+                                                              See Section 14.9.1, “RAPL Interfaces.”
+              7:4                                  Package    Reserved
+              12:8                                 Package    Energy Status Units
+                                                              Energy related information (in Joules) is based on the
+                                                              multiplier, 1/2^ESU; where ESU is an unsigned integer
+                                                              represented by bits 12:8. Default value is 0EH (or 61
+                                                              micro-joules).
+              15:13                                Package    Reserved
+
+
+
+
+                                                                                                          Vol. 4 2-253
+
+MODEL-SPECIFIC REGISTERS (MSRS)
+
+
+     Table 2-36. Additional MSRs Common to Intel® Xeon® Processor D and Intel Xeon Processors E5 v4 Family
+                                   Based on the Broadwell Microarchitecture
+     Register
+     Address                  Register Name / Bit Fields      Scope                        Bit Description
+   Hex         Dec
+                      19:16                                Package    Time Units
+                                                                      See Section 14.9.1, “RAPL Interfaces.”
+                      63:20                                           Reserved
+  618H         1560   MSR_DRAM_POWER_LIMIT                 Package    DRAM RAPL Power Limit Control (R/W)
+                                                                      See Section 14.9.5, “DRAM RAPL Domain.”
+  619H         1561   MSR_DRAM_ENERGY_STATUS               Package    DRAM Energy Status (R/O)
+                                                                      Energy consumed by DRAM devices.
+                      31:0                                            Energy in 15.3 micro-joules. Requires BIOS
+                                                                      configuration to enable DRAM RAPL mode 0 (Direct VR).
+                      63:32                                           Reserved
+  61BH         1563   MSR_DRAM_PERF_STATUS                 Package    DRAM Performance Throttling Status (R/O)
+                                                                      See Section 14.9.5, “DRAM RAPL Domain.”
+  61CH         1564   MSR_DRAM_POWER_INFO                  Package    DRAM RAPL Parameters (R/W)
+                                                                      See Section 14.9.5, “DRAM RAPL Domain.”
+  620H         1568   MSR UNCORE_RATIO_LIMIT               Package    Uncore Ratio Limit (R/W)
+                                                                      Out of reset, the min_ratio and max_ratio fields
+                                                                      represent the widest possible range of uncore
+                                                                      frequencies. Writing to these fields allows software to
+                                                                      control the minimum and the maximum frequency that
+                                                                      hardware will select.
+                      63:15                                           Reserved
+                      14:8                                            MIN_RATIO
+                                                                      Writing to this field controls the minimum possible ratio
+                                                                      of the LLC/Ring.
+                      7                                               Reserved
+                      6:0                                             MAX_RATIO
+                                                                      This field is used to limit the max ratio of the LLC/Ring.
+  639H         1593   MSR_PP0_ENERGY_STATUS                Package    Reserved (R/O)
+                                                                      Reads return 0.
+  690H         1680   MSR_CORE_PERF_LIMIT_REASONS          Package    Indicator of Frequency Clipping in Processor Cores
+                                                                      (R/W)
+                                                                      (Frequency refers to processor core frequency.)
+                      0                                               PROCHOT Status (R0)
+                                                                      When set, processor core frequency is reduced below
+                                                                      the operating system request due to assertion of
+                                                                      external PROCHOT.
+                      1                                               Thermal Status (R0)
+                                                                      When set, frequency is reduced below the operating
+                                                                      system request due to a thermal event.
+
+
+
+
+2-254 Vol. 4
+
+                                                                                 MODEL-SPECIFIC REGISTERS (MSRS)
+
+
+ Table 2-36. Additional MSRs Common to Intel® Xeon® Processor D and Intel Xeon Processors E5 v4 Family
+                               Based on the Broadwell Microarchitecture
+ Register
+ Address             Register Name / Bit Fields   Scope                         Bit Description
+Hex    Dec
+             2                                              Power Budget Management Status (R0)
+                                                            When set, frequency is reduced below the operating
+                                                            system request due to PBM limit.
+             3                                              Platform Configuration Services Status (R0)
+                                                            When set, frequency is reduced below the operating
+                                                            system request due to PCS limit.
+             4                                              Reserved
+             5                                              Autonomous Utilization-Based Frequency Control
+                                                            Status (R0)
+                                                            When set, frequency is reduced below the operating
+                                                            system request because the processor has detected
+                                                            that utilization is low.
+             6                                              VR Therm Alert Status (R0)
+                                                            When set, frequency is reduced below the operating
+                                                            system request due to a thermal alert from the Voltage
+                                                            Regulator.
+             7                                              Reserved
+             8                                              Electrical Design Point Status (R0)
+                                                            When set, frequency is reduced below the operating
+                                                            system request due to electrical design point
+                                                            constraints (e.g., maximum electrical current
+                                                            consumption).
+             9                                              Reserved
+             10                                             Multi-Core Turbo Status (R0)
+                                                            When set, frequency is reduced below the operating
+                                                            system request due to Multi-Core Turbo limits.
+             12:11                                          Reserved
+             13                                             Core Frequency P1 Status (R0)
+                                                            When set, frequency is reduced below max non-turbo
+                                                            P1.
+             14                                             Core Max N-Core Turbo Frequency Limiting Status (R0)
+                                                            When set, frequency is reduced below max n-core
+                                                            turbo frequency.
+             15                                             Core Frequency Limiting Status (R0)
+                                                            When set, frequency is reduced below the operating
+                                                            system request.
+             16                                             PROCHOT Log
+                                                            When set, indicates that the PROCHOT Status bit has
+                                                            asserted since the log bit was last cleared.
+                                                            This log bit will remain set until cleared by software
+                                                            writing 0.
+
+
+
+
+                                                                                                          Vol. 4 2-255
+
+MODEL-SPECIFIC REGISTERS (MSRS)
+
+
+     Table 2-36. Additional MSRs Common to Intel® Xeon® Processor D and Intel Xeon Processors E5 v4 Family
+                                   Based on the Broadwell Microarchitecture
+     Register
+     Address                 Register Name / Bit Fields   Scope                       Bit Description
+   Hex         Dec
+                     17                                           Thermal Log
+                                                                  When set, indicates that the Thermal Status bit has
+                                                                  asserted since the log bit was last cleared.
+                                                                  This log bit will remain set until cleared by software
+                                                                  writing 0.
+                     18                                           Power Budget Management Log
+                                                                  When set, indicates that the PBM Status bit has
+                                                                  asserted since the log bit was last cleared.
+                                                                  This log bit will remain set until cleared by software
+                                                                  writing 0.
+                     19                                           Platform Configuration Services Log
+                                                                  When set, indicates that the PCS Status bit has
+                                                                  asserted since the log bit was last cleared.
+                                                                  This log bit will remain set until cleared by software
+                                                                  writing 0.
+                     20                                           Reserved
+                     21                                           Autonomous Utilization-Based Frequency Control Log
+                                                                  When set, indicates that the AUBFC Status bit has
+                                                                  asserted since the log bit was last cleared.
+                                                                  This log bit will remain set until cleared by software
+                                                                  writing 0.
+                     22                                           VR Therm Alert Log
+                                                                  When set, indicates that the VR Therm Alert Status bit
+                                                                  has asserted since the log bit was last cleared.
+                                                                  This log bit will remain set until cleared by software
+                                                                  writing 0.
+                     23                                           Reserved
+                     24                                           Electrical Design Point Log
+                                                                  When set, indicates that the EDP Status bit has
+                                                                  asserted since the log bit was last cleared.
+                                                                  This log bit will remain set until cleared by software
+                                                                  writing 0.
+                     25                                           Reserved
+                     26                                           Multi-Core Turbo Log
+                                                                  When set, indicates that the Multi-Core Turbo Status bit
+                                                                  has asserted since the log bit was last cleared.
+                                                                  This log bit will remain set until cleared by software
+                                                                  writing 0.
+                     28:27                                        Reserved
+
+
+
+
+2-256 Vol. 4
+
+                                                                                   MODEL-SPECIFIC REGISTERS (MSRS)
+
+
+  Table 2-36. Additional MSRs Common to Intel® Xeon® Processor D and Intel Xeon Processors E5 v4 Family
+                                Based on the Broadwell Microarchitecture
+  Register
+  Address             Register Name / Bit Fields      Scope                       Bit Description
+Hex     Dec
+              29                                              Core Frequency P1 Log
+                                                              When set, indicates that the Core Frequency P1 Status
+                                                              bit has asserted since the log bit was last cleared.
+                                                              This log bit will remain set until cleared by software
+                                                              writing 0.
+              30                                              Core Max N-Core Turbo Frequency Limiting Log
+                                                              When set, indicates that the Core Max n-core Turbo
+                                                              Frequency Limiting Status bit has asserted since the
+                                                              log bit was last cleared.
+                                                              This log bit will remain set until cleared by software
+                                                              writing 0.
+              31                                              Core Frequency Limiting Log
+                                                              When set, indicates that the Core Frequency Limiting
+                                                              Status bit has asserted since the log bit was last
+                                                              cleared.
+                                                              This log bit will remain set until cleared by software
+                                                              writing 0.
+              63:32                                           Reserved
+770H   1904   IA32_PM_ENABLE                       Package    See Section 14.4.2, “Enabling HWP”.
+771H   1905   IA32_HWP_CAPABILITIES                Thread     See Section 14.4.3, “HWP Performance Range and
+                                                              Dynamic Capabilities”.
+774H   1908   IA32_HWP_REQUEST                     Thread     See Section 14.4.4, “Managing HWP”.
+              7:0                                             Minimum Performance (R/W)
+              15:8                                            Maximum Performance (R/W)
+              23:16                                           Desired Performance (R/W)
+              63:24                                           Reserved
+777H   1911   IA32_HWP_STATUS                      Thread     See Section 14.4.5, “HWP Feedback”.
+              1:0                                             Reserved
+              2                                               Excursion to Minimum (RO)
+              63:3                                            Reserved
+C8DH   3213   IA32_QM_EVTSEL                       THREAD     Monitoring Event Select Register (R/W)
+                                                              If CPUID.(EAX=07H, ECX=0):EBX.RDT-M[bit 12] = 1.
+              7:0                                             EventID (RW)
+                                                              Event encoding:
+                                                              0x00: No monitoring.
+                                                              0x01: L3 occupancy monitoring.
+                                                              0x02: Total memory bandwidth monitoring.
+                                                              0x03: Local memory bandwidth monitoring.
+                                                              All other encoding reserved.
+              31:8                                            Reserved
+
+
+
+                                                                                                           Vol. 4 2-257
+
+MODEL-SPECIFIC REGISTERS (MSRS)
+
+
+     Table 2-36. Additional MSRs Common to Intel® Xeon® Processor D and Intel Xeon Processors E5 v4 Family
+                                   Based on the Broadwell Microarchitecture
+     Register
+     Address                  Register Name / Bit Fields      Scope                      Bit Description
+   Hex         Dec
+                      41:32                                           RMID (RW)
+                      63:42                                           Reserved
+  C8FH         3215   IA32_PQR_ASSOC                       THREAD     Resource Association Register (R/W)
+                      9:0                                             RMID
+                      31:10                                           Reserved
+                      51:32                                           COS (R/W)
+                      63: 52                                          Reserved
+  C90H         3216   IA32_L3_QOS_MASK_0                   Package    L3 Class Of Service Mask - COS 0 (R/W)
+                                                                      If CPUID.(EAX=10H, ECX=1):EDX.COS_MAX[15:0] >=0.
+                      0:19                                            CBM: Bit vector of available L3 ways for COS 0
+                                                                      enforcement.
+                      63:20                                           Reserved
+  C91H         3217   IA32_L3_QOS_MASK_1                   Package    L3 Class Of Service Mask - COS 1 (R/W)
+                                                                      If CPUID.(EAX=10H, ECX=1):EDX.COS_MAX[15:0] >=1.
+                      0:19                                            CBM: Bit vector of available L3 ways for COS 1
+                                                                      enforcement.
+                      63:20                                           Reserved
+  C92H         3218   IA32_L3_QOS_MASK_2                   Package    L3 Class Of Service Mask - COS 2 (R/W)
+                                                                      If CPUID.(EAX=10H, ECX=1):EDX.COS_MAX[15:0] >=2.
+                      0:19                                            CBM: Bit vector of available L3 ways for COS 2
+                                                                      enforcement.
+                      63:20                                           Reserved
+  C93H         3219   IA32_L3_QOS_MASK_3                   Package    L3 Class Of Service Mask - COS 3 (R/W)
+                                                                      If CPUID.(EAX=10H, ECX=1):EDX.COS_MAX[15:0] >=3.
+                      0:19                                            CBM: Bit vector of available L3 ways for COS 3
+                                                                      enforcement.
+                      63:20                                           Reserved
+  C94H         3220   IA32_L3_QOS_MASK_4                   Package    L3 Class Of Service Mask - COS 4 (R/W)
+                                                                      If CPUID.(EAX=10H, ECX=1):EDX.COS_MAX[15:0] >=4.
+                      0:19                                            CBM: Bit vector of available L3 ways for COS 4
+                                                                      enforcement.
+                      63:20                                           Reserved
+  C95H         3221   IA32_L3_QOS_MASK_5                   Package    L3 Class Of Service Mask - COS 5 (R/W)
+                                                                      If CPUID.(EAX=10H, ECX=1):EDX.COS_MAX[15:0] >=5.
+                      0:19                                            CBM: Bit vector of available L3 ways for COS 5
+                                                                      enforcement.
+                      63:20                                           Reserved
+  C96H         3222   IA32_L3_QOS_MASK_6                   Package    L3 Class Of Service Mask - COS 6 (R/W)
+                                                                      If CPUID.(EAX=10H, ECX=1):EDX.COS_MAX[15:0] >=6.
+
+
+2-258 Vol. 4
+
+                                                                                  MODEL-SPECIFIC REGISTERS (MSRS)
+
+
+  Table 2-36. Additional MSRs Common to Intel® Xeon® Processor D and Intel Xeon Processors E5 v4 Family
+                                Based on the Broadwell Microarchitecture
+  Register
+  Address             Register Name / Bit Fields      Scope                      Bit Description
+Hex     Dec
+              0:19                                            CBM: Bit vector of available L3 ways for COS 6
+                                                              enforcement.
+              63:20                                           Reserved
+C97H   3223   IA32_L3_QOS_MASK_7                   Package    L3 Class Of Service Mask - COS 7 (R/W)
+                                                              If CPUID.(EAX=10H, ECX=1):EDX.COS_MAX[15:0] >=7.
+              0:19                                            CBM: Bit vector of available L3 ways for COS 7
+                                                              enforcement.
+              63:20                                           Reserved
+C98H   3224   IA32_L3_QOS_MASK_8                   Package    L3 Class Of Service Mask - COS 8 (R/W)
+                                                              If CPUID.(EAX=10H, ECX=1):EDX.COS_MAX[15:0] >=8.
+              0:19                                            CBM: Bit vector of available L3 ways for COS 8
+                                                              enforcement.
+              63:20                                           Reserved
+C99H   3225   IA32_L3_QOS_MASK_9                   Package    L3 Class Of Service Mask - COS 9 (R/W)
+                                                              If CPUID.(EAX=10H, ECX=1):EDX.COS_MAX[15:0] >=9.
+              0:19                                            CBM: Bit vector of available L3 ways for COS 9
+                                                              enforcement.
+              63:20                                           Reserved
+C9AH   3226   IA32_L3_QOS_MASK_10                  Package    L3 Class Of Service Mask - COS 10 (R/W)
+                                                              If CPUID.(EAX=10H, ECX=1):EDX.COS_MAX[15:0] >=10.
+              0:19                                            CBM: Bit vector of available L3 ways for COS 10
+                                                              enforcement.
+              63:20                                           Reserved
+C9BH   3227   IA32_L3_QOS_MASK_11                  Package    L3 Class Of Service Mask - COS 11 (R/W)
+                                                              If CPUID.(EAX=10H, ECX=1):EDX.COS_MAX[15:0] >=11.
+              0:19                                            CBM: Bit vector of available L3 ways for COS 11
+                                                              enforcement.
+              63:20                                           Reserved
+C9CH   3228   IA32_L3_QOS_MASK_12                  Package    L3 Class Of Service Mask - COS 12 (R/W)
+                                                              If CPUID.(EAX=10H, ECX=1):EDX.COS_MAX[15:0] >=12.
+              0:19                                            CBM: Bit vector of available L3 ways for COS 12
+                                                              enforcement.
+              63:20                                           Reserved
+C9DH   3229   IA32_L3_QOS_MASK_13                  Package    L3 Class Of Service Mask - COS 13 (R/W)
+                                                              If CPUID.(EAX=10H, ECX=1):EDX.COS_MAX[15:0] >=13.
+              0:19                                            CBM: Bit vector of available L3 ways for COS 13
+                                                              enforcement.
+              63:20                                           Reserved
+C9EH   3230   IA32_L3_QOS_MASK_14                  Package    L3 Class Of Service Mask - COS 14 (R/W)
+                                                              If CPUID.(EAX=10H, ECX=1):EDX.COS_MAX[15:0] >=14.
+
+
+                                                                                                         Vol. 4 2-259
+
+MODEL-SPECIFIC REGISTERS (MSRS)
+
+
+     Table 2-36. Additional MSRs Common to Intel® Xeon® Processor D and Intel Xeon Processors E5 v4 Family
+                                   Based on the Broadwell Microarchitecture
+     Register
+     Address                  Register Name / Bit Fields      Scope                       Bit Description
+   Hex         Dec
+                      0:19                                            CBM: Bit vector of available L3 ways for COS 14
+                                                                      enforcement.
+                      63:20                                           Reserved
+  C9FH         3231   IA32_L3_QOS_MASK_15                  Package    L3 Class Of Service Mask - COS 15 (R/W)
+                                                                      If CPUID.(EAX=10H, ECX=1):EDX.COS_MAX[15:0] >=15.
+                      0:19                                            CBM: Bit vector of available L3 ways for COS 15
+                                                                      enforcement.
+                      63:20                                           Reserved
+
+
+
+2.16.1          Additional MSRs Supported in the Intel® Xeon® Processor D Product Family
+The MSRs listed in Table 2-37 are available to Intel® Xeon® Processor D Product Family (CPUID
+DisplayFamily_DisplayModel = 06_56H). The Intel® Xeon® processor D product family is based on the Broadwell
+microarchitecture and supports the MSR interfaces listed in Table 2-20, Table 2-29, Table 2-34, Table 2-36, and
+Table 2-37.
+
+
+  Table 2-37. Additional MSRs Supported by Intel® Xeon® Processor D with DisplayFamily_DisplayModel 06_56H
+     Register
+     Address                 Register Name / Bit Fields       Scope                       Bit Description
+   Hex         Dec
+  1ACH         428    MSR_TURBO_RATIO_LIMIT3               Package    Config Ratio Limit of Turbo Mode
+                                                                      RO if MSR_PLATFORM_INFO.[28] = 0.
+                                                                      RW if MSR_PLATFORM_INFO.[28] = 1.
+                      62:0                                 Package    Reserved
+                      63                                   Package    Semaphore for Turbo Ratio Limit Configuration
+                                                                      If 1, the processor uses override configuration1
+                                                                      specified in MSR_TURBO_RATIO_LIMIT,
+                                                                      MSR_TURBO_RATIO_LIMIT1.
+                                                                      If 0, the processor uses factory-set configuration
+                                                                      (Default).
+  286H         646    IA32_MC6_CTL2                        Package    See Table 2-2.
+  287H         647    IA32_MC7_CTL2                        Package    See Table 2-2.
+  289H         649    IA32_MC9_CTL2                        Package    See Table 2-2.
+  28AH         650    IA32_MC10_CTL2                       Package    See Table 2-2.
+  291H         657    IA32_MC17_CTL2                       Package    See Table 2-2.
+  292H         658    IA32_MC18_CTL2                       Package    See Table 2-2.
+  293H         659    IA32_MC19_CTL2                       Package    See Table 2-2.
+
+
+
+
+2-260 Vol. 4
+
+                                                                                                   MODEL-SPECIFIC REGISTERS (MSRS)
+
+
+  Table 2-37. Additional MSRs Supported by Intel® Xeon® Processor D with DisplayFamily_DisplayModel 06_56H
+     Register
+     Address              Register Name / Bit Fields              Scope                           Bit Description
+   Hex      Dec
+  418H     1048     IA32_MC6_CTL                              Package         See Section 15.3.2.1, “IA32_MCi_CTL MSRs” through
+                                                                              Section 15.3.2.4, “IA32_MCi_MISC MSRs.”.
+  419H     1049     IA32_MC6_STATUS                           Package
+                                                                              Bank MC6 reports MC errors from the integrated I/O
+ 41AH      1050     IA32_MC6_ADDR                             Package         module.
+  41BH     1051     IA32_MC6_MISC                             Package
+
+  41CH     1052     IA32_MC7_CTL                              Package         See Section 15.3.2.1, “IA32_MCi_CTL MSRs” through
+                                                                              Section 15.3.2.4, “IA32_MCi_MISC MSRs.”.
+  41DH     1053     IA32_MC7_STATUS                           Package
+                                                                              Bank MC7 reports MC errors from the home agent HA 0.
+  41EH     1054     IA32_MC7_ADDR                             Package
+  41FH     1055     IA32_MC7_MISC                             Package
+  424H     1060     IA32_MC9_CTL                              Package         See Section 15.3.2.1, “IA32_MCi_CTL MSRs” through
+                                                                              Section 15.3.2.4, “IA32_MCi_MISC MSRs.”.
+  425H     1061     IA32_MC9_STATUS                           Package
+                                                                              Banks MC9 through MC 10 report MC errors from each
+  426H     1062     IA32_MC9_ADDR                             Package         channel of the integrated memory controllers.
+  427H     1063     IA32_MC9_MISC                             Package
+
+  428H     1064     IA32_MC10_CTL                             Package         See Section 15.3.2.1, “IA32_MCi_CTL MSRs” through
+                                                                              Section 15.3.2.4, “IA32_MCi_MISC MSRs.”.
+  429H     1065     IA32_MC10_STATUS                          Package
+                                                                              Banks MC9 through MC 10 report MC errors from each
+ 42AH      1066     IA32_MC10_ADDR                            Package         channel of the integrated memory controllers.
+  42BH     1067     IA32_MC10_MISC                            Package
+
+  444H     1092     IA32_MC17_CTL                             Package         See Section 15.3.2.1, “IA32_MCi_CTL MSRs” through
+                                                                              Section 15.3.2.4, “IA32_MCi_MISC MSRs.”.
+  445H     1093     IA32_MC17_STATUS                          Package
+                                                                              Bank MC17 reports MC errors from the following pair of
+  446H     1094     IA32_MC17_ADDR                            Package         CBo/L3 Slices (if the pair is present): CBo0, CBo3, CBo6,
+  447H     1095     IA32_MC17_MISC                            Package         CBo9, CBo12, CBo15.
+  448H     1096     IA32_MC18_CTL                             Package         See Section 15.3.2.1, “IA32_MCi_CTL MSRs” through
+                                                                              Section 15.3.2.4, “IA32_MCi_MISC MSRs.”.
+  449H     1097     IA32_MC18_STATUS                          Package
+                                                                              Bank MC18 reports MC errors from the following pair of
+ 44AH      1098     IA32_MC18_ADDR                            Package         CBo/L3 Slices (if the pair is present): CBo1, CBo4, CBo7,
+  44BH     1099     IA32_MC18_MISC                            Package         CBo10, CBo13, CBo16.
+  44CH     1100     IA32_MC19_CTL                             Package         See Section 15.3.2.1, “IA32_MCi_CTL MSRs” through
+                                                                              Section 15.3.2.4, “IA32_MCi_MISC MSRs.”.
+  44DH     1101     IA32_MC19_STATUS                          Package
+                                                                              Bank MC19 reports MC errors from the following pair of
+  44EH     1102     IA32_MC19_ADDR                            Package         CBo/L3 Slices (if the pair is present): CBo2, CBo5, CBo8,
+  44FH     1103     IA32_MC19_MISC                            Package         CBo11, CBo14, CBo17.
+ See Table 2-20, Table 2-29, Table 2-34, and Table 2-36 for other MSR definitions applicable to processors with CPUID signature
+ 06_56H.
+NOTES:
+1. An override configuration lower than the factory-set configuration is always supported. An override configuration higher than the
+   factory-set configuration is dependent on features specific to the processor and the platform.
+
+
+
+2.16.2        Additional MSRs Supported in Intel® Xeon® Processors E5 v4 and E7 v4 Families
+The MSRs listed in Table 2-37 are available to Intel® Xeon® Processor E5 v4 and E7 v4 Families (CPUID
+DisplayFamily_DisplayModel = 06_4FH). The Intel® Xeon® processor E5 v4 family is based on the Broadwell
+
+
+                                                                                                                            Vol. 4 2-261
+
+MODEL-SPECIFIC REGISTERS (MSRS)
+
+
+microarchitecture and supports the MSR interfaces listed in Table 2-20, Table 2-21, Table 2-29, Table 2-34, Table
+2-36, and Table 2-38.
+
+
+  Table 2-38. Additional MSRs Supported by Intel® Xeon® Processors with DisplayFamily_DisplayModel 06_4FH
+     Register
+     Address                 Register Name / Bit Fields      Scope                       Bit Description
+   Hex         Dec
+  1ACH         428    MSR_TURBO_RATIO_LIMIT3              Package    Config Ratio Limit of Turbo Mode
+                                                                     RO if MSR_PLATFORM_INFO.[28] = 0.
+                                                                     RW if MSR_PLATFORM_INFO.[28] = 1.
+                      62:0                                Package    Reserved
+                      63                                  Package    Semaphore for Turbo Ratio Limit Configuration
+                                                                     If 1, the processor uses override configuration1
+                                                                     specified in MSR_TURBO_RATIO_LIMIT,
+                                                                     MSR_TURBO_RATIO_LIMIT1 and
+                                                                     MSR_TURBO_RATIO_LIMIT2.
+                                                                     If 0, the processor uses factory-set configuration
+                                                                     (Default).
+  285H         645    IA32_MC5_CTL2                       Package    See Table 2-2.
+  286H         646    IA32_MC6_CTL2                       Package    See Table 2-2.
+  287H         647    IA32_MC7_CTL2                       Package    See Table 2-2.
+  288H         648    IA32_MC8_CTL2                       Package    See Table 2-2.
+  289H         649    IA32_MC9_CTL2                       Package    See Table 2-2.
+  28AH         650    IA32_MC10_CTL2                      Package    See Table 2-2.
+  28BH         651    IA32_MC11_CTL2                      Package    See Table 2-2.
+  28CH         652    IA32_MC12_CTL2                      Package    See Table 2-2.
+  28DH         653    IA32_MC13_CTL2                      Package    See Table 2-2.
+  28EH         654    IA32_MC14_CTL2                      Package    See Table 2-2.
+  28FH         655    IA32_MC15_CTL2                      Package    See Table 2-2.
+  290H         656    IA32_MC16_CTL2                      Package    See Table 2-2.
+  291H         657    IA32_MC17_CTL2                      Package    See Table 2-2.
+  292H         658    IA32_MC18_CTL2                      Package    See Table 2-2.
+  293H         659    IA32_MC19_CTL2                      Package    See Table 2-2.
+  294H         660    IA32_MC20_CTL2                      Package    See Table 2-2.
+  295H         661    IA32_MC21_CTL2                      Package    See Table 2-2.
+  414H         1044   IA32_MC5_CTL                        Package    See Section 15.3.2.1, “IA32_MCi_CTL MSRs” through
+                                                                     Section 15.3.2.4, “IA32_MCi_MISC MSRs.”.
+  415H         1045   IA32_MC5_STATUS                     Package
+                                                                     Bank MC5 reports MC errors from the Intel QPI 0
+  416H         1046   IA32_MC5_ADDR                       Package    module.
+  417H         1047   IA32_MC5_MISC                       Package
+  418H         1048   IA32_MC6_CTL                        Package    See Section 15.3.2.1, “IA32_MCi_CTL MSRs” through
+                                                                     Section 15.3.2.4, “IA32_MCi_MISC MSRs.”.
+  419H         1049   IA32_MC6_STATUS                     Package
+                                                                     Bank MC6 reports MC errors from the integrated I/O
+  41AH         1050   IA32_MC6_ADDR                       Package    module.
+  41BH         1051   IA32_MC6_MISC                       Package
+
+
+
+2-262 Vol. 4
+
+                                                                               MODEL-SPECIFIC REGISTERS (MSRS)
+
+
+Table 2-38. Additional MSRs Supported by Intel® Xeon® Processors with DisplayFamily_DisplayModel 06_4FH
+  Register
+  Address         Register Name / Bit Fields      Scope                       Bit Description
+Hex     Dec
+41CH   1052   IA32_MC7_CTL                     Package      See Section 15.3.2.1, “IA32_MCi_CTL MSRs” through
+                                                            Section 15.3.2.4, “IA32_MCi_MISC MSRs.”.
+41DH   1053   IA32_MC7_STATUS                  Package
+                                                            Bank MC7 reports MC errors from the home agent HA
+41EH   1054   IA32_MC7_ADDR                    Package      0.
+41FH   1055   IA32_MC7_MISC                    Package
+
+420H   1056   IA32_MC8_CTL                     Package      See Section 15.3.2.1, “IA32_MCi_CTL MSRs” through
+                                                            Section 15.3.2.4, “IA32_MCi_MISC MSRs.”.
+421H   1057   IA32_MC8_STATUS                  Package
+                                                            Bank MC8 reports MC errors from the home agent HA
+422H   1058   IA32_MC8_ADDR                    Package      1.
+423H   1059   IA32_MC8_MISC                    Package
+
+424H   1060   IA32_MC9_CTL                     Package      See Section 15.3.2.1, “IA32_MCi_CTL MSRs” through
+                                                            Section 15.3.2.4, “IA32_MCi_MISC MSRs.”.
+425H   1061   IA32_MC9_STATUS                  Package
+                                                            Banks MC9 through MC 16 report MC errors from each
+426H   1062   IA32_MC9_ADDR                    Package      channel of the integrated memory controllers.
+427H   1063   IA32_MC9_MISC                    Package
+
+428H   1064   IA32_MC10_CTL                    Package      See Section 15.3.2.1, “IA32_MCi_CTL MSRs” through
+                                                            Section 15.3.2.4, “IA32_MCi_MISC MSRs.”.
+429H   1065   IA32_MC10_STATUS                 Package
+                                                            Banks MC9 through MC 16 report MC errors from each
+42AH   1066   IA32_MC10_ADDR                   Package      channel of the integrated memory controllers.
+42BH   1067   IA32_MC10_MISC                   Package
+
+42CH   1068   IA32_MC11_CTL                    Package      See Section 15.3.2.1, “IA32_MCi_CTL MSRs” through
+                                                            Section 15.3.2.4, “IA32_MCi_MISC MSRs.”.
+42DH   1069   IA32_MC11_STATUS                 Package
+                                                            Banks MC9 through MC 16 report MC errors from each
+42EH   1070   IA32_MC11_ADDR                   Package      channel of the integrated memory controllers.
+42FH   1071   IA32_MC11_MISC                   Package
+
+430H   1072   IA32_MC12_CTL                    Package      See Section 15.3.2.1, “IA32_MCi_CTL MSRs” through
+                                                            Section 15.3.2.4, “IA32_MCi_MISC MSRs.”.
+431H   1073   IA32_MC12_STATUS                 Package
+                                                            Banks MC9 through MC 16 report MC errors from each
+432H   1074   IA32_MC12_ADDR                   Package      channel of the integrated memory controllers.
+433H   1075   IA32_MC12_MISC                   Package
+
+434H   1076   IA32_MC13_CTL                    Package      See Section 15.3.2.1, “IA32_MCi_CTL MSRs” through
+                                                            Section 15.3.2.4, “IA32_MCi_MISC MSRs.”.
+435H   1077   IA32_MC13_STATUS                 Package
+                                                            Banks MC9 through MC 16 report MC errors from each
+436H   1078   IA32_MC13_ADDR                   Package      channel of the integrated memory controllers.
+437H   1079   IA32_MC13_MISC                   Package
+
+438H   1080   IA32_MC14_CTL                    Package      See Section 15.3.2.1, “IA32_MCi_CTL MSRs” through
+                                                            Section 15.3.2.4, “IA32_MCi_MISC MSRs.”.
+439H   1081   IA32_MC14_STATUS                 Package
+                                                            Banks MC9 through MC 16 report MC errors from each
+43AH   1082   IA32_MC14_ADDR                   Package      channel of the integrated memory controllers.
+43BH   1083   IA32_MC14_MISC                   Package
+
+43CH   1084   IA32_MC15_CTL                    Package      See Section 15.3.2.1, “IA32_MCi_CTL MSRs” through
+                                                            Section 15.3.2.4, “IA32_MCi_MISC MSRs.”.
+43DH   1085   IA32_MC15_STATUS                 Package
+                                                            Banks MC9 through MC 16 report MC errors from each
+43EH   1086   IA32_MC15_ADDR                   Package      channel of the integrated memory controllers.
+43FH   1087   IA32_MC15_MISC                   Package
+
+
+                                                                                                     Vol. 4 2-263
+
+MODEL-SPECIFIC REGISTERS (MSRS)
+
+
+  Table 2-38. Additional MSRs Supported by Intel® Xeon® Processors with DisplayFamily_DisplayModel 06_4FH
+     Register
+     Address                 Register Name / Bit Fields           Scope                           Bit Description
+   Hex         Dec
+  440H         1088   IA32_MC16_CTL                           Package         See Section 15.3.2.1, “IA32_MCi_CTL MSRs” through
+                                                                              Section 15.3.2.4, “IA32_MCi_MISC MSRs.”.
+  441H         1089   IA32_MC16_STATUS                        Package
+                                                                              Banks MC9 through MC 16 report MC errors from each
+  442H         1090   IA32_MC16_ADDR                          Package         channel of the integrated memory controllers.
+  443H         1091   IA32_MC16_MISC                          Package
+
+  444H         1092   IA32_MC17_CTL                           Package         See Section 15.3.2.1, “IA32_MCi_CTL MSRs” through
+                                                                              Section 15.3.2.4, “IA32_MCi_MISC MSRs.”.
+  445H         1093   IA32_MC17_STATUS                        Package
+                                                                              Bank MC17 reports MC errors from the following pair of
+  446H         1094   IA32_MC17_ADDR                          Package         CBo/L3 Slices (if the pair is present): CBo0, CBo3, CBo6,
+  447H         1095   IA32_MC17_MISC                          Package         CBo9, CBo12, CBo15.
+  448H         1096   IA32_MC18_CTL                           Package         See Section 15.3.2.1, “IA32_MCi_CTL MSRs” through
+                                                                              Section 15.3.2.4, “IA32_MCi_MISC MSRs.”.
+  449H         1097   IA32_MC18_STATUS                        Package
+                                                                              Bank MC18 reports MC errors from the following pair of
+  44AH         1098   IA32_MC18_ADDR                          Package         CBo/L3 Slices (if the pair is present): CBo1, CBo4, CBo7,
+  44BH         1099   IA32_MC18_MISC                          Package         CBo10, CBo13, CBo16.
+  44CH         1100   IA32_MC19_CTL                           Package         See Section 15.3.2.1, “IA32_MCi_CTL MSRs” through
+                                                                              Section 15.3.2.4, “IA32_MCi_MISC MSRs.”.
+  44DH         1101   IA32_MC19_STATUS                        Package
+                                                                              Bank MC19 reports MC errors from the following pair of
+  44EH         1102   IA32_MC19_ADDR                          Package         CBo/L3 Slices (if the pair is present): CBo2, CBo5, CBo8,
+  44FH         1103   IA32_MC19_MISC                          Package         CBo11, CBo14, CBo17.
+  450H         1104   IA32_MC20_CTL                           Package         See Section 15.3.2.1, “IA32_MCi_CTL MSRs” through
+                                                                              Section 15.3.2.4, “IA32_MCi_MISC MSRs.”.
+  451H         1105   IA32_MC20_STATUS                        Package
+                                                                              Bank MC20 reports MC errors from the Intel QPI 1
+  452H         1106   IA32_MC20_ADDR                          Package         module.
+  453H         1107   IA32_MC20_MISC                          Package
+  454H         1108   IA32_MC21_CTL                           Package         See Section 15.3.2.1, “IA32_MCi_CTL MSRs” through
+                                                                              Section 15.3.2.4, “IA32_MCi_MISC MSRs.”.
+  455H         1109   IA32_MC21_STATUS                        Package
+                                                                              Bank MC21 reports MC errors from the Intel QPI 2
+  456H         1110   IA32_MC21_ADDR                          Package         module.
+  457H         1111   IA32_MC21_MISC                          Package
+  C81H         3201   IA32_L3_QOS_CFG                         Package         Cache Allocation Technology Configuration (R/W)
+                      0                                                       CAT Enable. Set 1 to enable Cache Allocation
+                                                                              Technology.
+                      63:1                                                    Reserved
+ See Table 2-20, Table 2-21, Table 2-29, and Table 2-30 for other MSR definitions applicable to processors with CPUID signature
+ 06_45H.
+NOTES:
+1. An override configuration lower than the factory-set configuration is always supported. An override configuration higher than the
+   factory-set configuration is dependent on features specific to the processor and the platform.
+
+
+
+
+2-264 Vol. 4

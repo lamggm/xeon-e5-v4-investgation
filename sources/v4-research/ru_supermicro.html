@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr" prefix="og: https://ogp.me/ns#">
+  <head>
+    <meta charset="utf-8" />
+<meta name="description" content="А у нас новый заказ на разгон CPU Intel Xeon CPU E5-2620 v4 2.10GHz на двух стареньких двухпроцессорных серверах Supermicro SYS-6018R-MT с материнской платой Super X10DRL-i. " />
+<meta name="keywords" content="Supermicro,Intel,special" />
+<link rel="canonical" href="https://internet-lab.ru/supermicro_SYS-6018R-MT_cpu" />
+<link rel="image_src" href="https://internet-lab.ru/sites/internet-lab.ru/files/2022-05/cpu.png" />
+<meta property="og:site_name" content="internet-lab.ru" />
+<meta property="og:url" content="https://internet-lab.ru/supermicro_SYS-6018R-MT_cpu" />
+<meta property="og:title" content="Разгоняем CPU Intel Xeon CPU E5-2620 v4 на сервере Supermicro | internet-lab.ru" />
+<meta property="og:description" content="А у нас новый заказ на разгон CPU Intel Xeon CPU E5-2620 v4 2.10GHz на двух стареньких двухпроцессорных серверах Supermicro SYS-6018R-MT с материнской платой Super X10DRL-i. " />
+<meta property="og:image" content="https://internet-lab.ru/sites/internet-lab.ru/files/2022-05/cpu.png" />
+<meta property="og:email" content="info@internet-lab.ru" />
+<meta name="Generator" content="Drupal 9 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/sites/internet-lab.ru/files/internetlab_logo_svg_5bbad5.svg" type="image/svg+xml" />
+
+    <title>Разгоняем CPU Intel Xeon CPU E5-2620 v4 на сервере Supermicro | internet-lab.ru</title>
+    <link rel="stylesheet" media="all" href="/sites/internet-lab.ru/files/css/css_7LxfYWKPp_IB0CmepY0wB-cKCqsOC0AWFmFKMNfx-SA.css" />
+<link rel="stylesheet" media="all" href="https://cdn.jsdelivr.net/npm/uikit@3.6.22/dist/css/uikit.min.css" />
+<link rel="stylesheet" media="all" href="/sites/internet-lab.ru/files/css/css_qGn30VykYpXXuWP7cV7LyTZxT9v6BJJHrdSS0xhubIk.css" />
+<link rel="stylesheet" media="all" href="//fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i" />
+<link rel="stylesheet" media="all" href="/sites/internet-lab.ru/files/css/css_E5Sp8UAFHhcmPXJCgtsQvQYJtpsQ5jI-45pkI797j7U.css" />
+
+    
+  </head>
+  <body>
+        <a href="#main-content" class="visually-hidden focusable">
+      Перейти к основному содержанию
+    </a>
+    
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    <div id="page-wrapper" class="uk-offcanvas-content">
+  <header id="page--header" class="uk-margin-bottom" uk-sticky="" media="(min-width: 960px)">
+          <nav id="page--navbar" class="uk-navbar-container" uk-navbar="">
+                  <a href="#offcanvas" class="uk-navbar-toggle uk-hidden@m" uk-toggle uk-navbar-toggle-icon></a>
+        
+          <div class="uk-navbar-left">
+      <div id="uikit-blog-branding" class="uk-navbar-item">
+      <a href="/" title="Главная" rel="home" class="uk-logo">
+      <img src="/sites/internet-lab.ru/files/ilab_logo_40.png" alt="Главная" class="uk-margin-small-right" /> internet-lab.ru
+    </a>
+  
+  </div>
+  <div id="vkhead" class="block block-block-content block-block-contentaf972427-7485-4d42-bf64-f6f2802bc874 uk-navbar-item">
+    
+        
+
+          
+            <div class="uk-margin"><script type="text/javascript" src="https://vk.ru/js/api/openapi.js?169"></script><script>
+<!--//--><![CDATA[// ><!--
+
+<!--//--><![CDATA[// ><!--
+window.yaContextCb=window.yaContextCb||[]
+//--><!]]]]><![CDATA[>
+
+//--><!]]>
+</script><script src="https://yandex.ru/ads/system/context.js" async=""></script></div>
+      
+      </div>
+  <div id="uikit-blog-main-menu" class="uk-visible@m">
+                          
+    <h2 class="visually-hidden" id="uikit-blog-main-menu-menu">Основная навигация</h2>
+    
+
+              
+        
+    
+    <ul class="uk-navbar-nav">
+          <li>
+                  <a href="/windows" class="uk-button-text" data-drupal-link-system-path="taxonomy/term/6">Windows</a>
+                      </li>
+          <li>
+                  <a href="/linux" class="uk-button-text" data-drupal-link-system-path="taxonomy/term/11">Linux</a>
+                      </li>
+          <li>
+                  <a href="/virtual" class="uk-button-text" data-drupal-link-system-path="taxonomy/term/104">Virt</a>
+                      </li>
+          <li>
+                  <a href="/soft" class="uk-button-text" data-drupal-link-system-path="taxonomy/term/26">Soft</a>
+                      </li>
+          <li>
+                  <a href="/hard" class="uk-button-text" data-drupal-link-system-path="taxonomy/term/52">Hard</a>
+                      </li>
+          <li>
+                  <a href="/firmware" class="uk-button-text" data-drupal-link-system-path="taxonomy/term/28">FW</a>
+                      </li>
+          <li>
+                  <a href="/tools" class="uk-button-text" data-drupal-link-system-path="node/221">Tools</a>
+                      </li>
+          <li>
+                  <a href="/rubric" class="uk-button-text" data-drupal-link-system-path="rubric">Ещё…</a>
+                      </li>
+        </ul>
+
+      
+
+
+      </div>
+  <div class="search-api-page-block-form-poisk search-api-page-block-form search-form search-block-form container-inline block block-search-api-page block-search-api-page-form-block uk-navbar-item" data-drupal-selector="search-api-page-block-form-poisk" id="searchapipagesearchblockform">
+    
+        
+
+          <form action="/search" method="get" id="search-api-page-block-form-poisk" accept-charset="UTF-8" class="uk-form-stacked">
+  <input title="Введите ключевые слова для поиска." class="uk-form-width-medium form-search uk-input uk-width-1-1" data-drupal-selector="edit-keys" type="search" id="edit-keys" name="keys" value="" size="15" maxlength="128" /><button data-drupal-selector="edit-submit" type="submit" id="edit-submit" value="Поиск" class="uk-button uk-button-text">
+  <a class="uk-form-icon uk-form-icon-flip uk-margin-small-right" uk-icon="icon: search"></a>
+</button>
+
+</form>
+
+      </div>
+
+  </div>
+
+
+
+      </nav>
+      </header>
+
+  <div id="page" class="uk-container">
+    <div id="page--wrapper" class="uk-grid" uk-grid>
+      <main id="page--content" class="uk-width-3-4@l uk-push-pull-@l uk-width-1-1@m uk-push-pull-@m">
+        <a id="main-content" tabindex="-1"></a>
+          <div id="region--content" class="uk-card uk-card-body uk-card-default region region-content">
+      <div id="uikit-blog-breadcrumbs" class="block block-system block-system-breadcrumb-block">
+    
+        
+
+          
+      </div>
+  <div id="uikit-blog-page-title" class="block block-core block-page-title-block">
+    
+        
+
+            
+  <h1 class="uk-text-center uk-article-title uk-margin-remove-top"><span>Разгоняем CPU Intel Xeon CPU E5-2620 v4 на сервере Supermicro </span>
+</h1>
+  
+
+      </div>
+  <div id="uikit-blog-messages">
+    <div data-drupal-messages-fallback class="hidden"></div>
+  </div>
+  <div id="servergaterutop" class="block block-block-content block-block-content02fef166-6cc7-4f2f-8b61-1b2b9d6c755b">
+    
+        
+
+          
+            <div class="uk-margin"><div id="iadv2" style="display: none;">
+    <div class="uk-padding-small">
+<a href="https://servergate.ru/?utm_source=ad&utm_medium=internet_lab5&erid=2VtzqwmADUo" target="_blank"><img src="https://internet-lab.ru/sites/internet-lab.ru/files/2026-06/INT_LAB2.png" /></a>
+    <p class="uk-text-muted uk-text-small" style="margin: 10px 0 0 0;">Реклама ООО "Сервер Гейт" ИНН 7728456472</p>
+</div>
+<script>
+    if (document.readyState !== 'loading') {
+        iAdvTop1();
+    } else {
+        document.addEventListener('DOMContentLoaded', function () {
+            iAdvTop1();
+        });
+    }
+    function iAdvTop1() {
+        if (jQuery('.block-system-main-block .uk-article p:nth-child(5)').length){
+            jQuery('#iadv2').insertAfter(jQuery('.block-system-main-block .uk-article p:nth-child(5)'));
+        }else{
+            if (jQuery('.block-system-main-block .uk-article p:nth-child(4)').length){
+                jQuery('#iadv2').insertAfter(jQuery('.block-system-main-block .uk-article p:nth-child(4)'));
+            }else{
+                if (jQuery('.block-system-main-block .uk-article p:nth-child(3)').length){
+                    jQuery('#iadv2').insertAfter(jQuery('.block-system-main-block .uk-article p:nth-child(3)'));
+                }else{
+                    if (jQuery('.block-system-main-block .uk-article p:nth-child(2)').length){
+                        jQuery('#iadv2').insertAfter(jQuery('.block-system-main-block .uk-article p:nth-child(2)'));
+                    }else{
+                        if (jQuery('.block-system-main-block .uk-article p:first-child').length){
+                            jQuery('#iadv2').insertAfter(jQuery('.block-system-main-block .uk-article p:first-child'));
+                        }
+                    }
+                }
+            }
+        }  
+        jQuery('#iadv2').show();
+    }
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=109746361', 'ym');
+
+    ym(109746361, 'init', {ssr:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/109746361" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</div>
+      
+      </div>
+  <div id="uikit-blog-content" class="block block-system block-system-main-block">
+    
+        
+
+          <article data-history-node-id="2373" role="article" class="uk-article">
+  
+  
+
+      <header class="uk-grid-medium uk-flex-middle uk-margin-bottom" uk-grid>
+              <div class="uk-width-auto">
+            <article>
+    
+            <div>  <a href="/user/6" hreflang="ru"><img class="uk-border-circle" src="/sites/internet-lab.ru/files/styles/thumbnail/public/pictures/2021-06/me2.png?itok=nAjy00kR" width="100" height="100" alt="Profile picture for user Олег" loading="lazy" />
+
+</a>
+</div>
+        </article>
+
+        </div>
+      
+      <div class="uk-width-expand">
+        
+                  <h2 class="uk-h4 uk-link-reset uk-margin-remove-bottom">
+            <span><a title="Просмотр профиля пользователя." href="/user/6">Олег</a></span>
+
+          </h2>
+        
+        <ul class="uk-article-meta uk-subnav uk-subnav-divider uk-margin-remove-top">
+                      <li><span>20 июля 2023</span></li>
+
+                          
+                              </ul>
+      </div>
+
+      
+    </header>
+  
+  <div>
+          
+  
+            <div class="uk-align-center uk-margin uk-text-center"><article>
+  
+      
+            <div class="uk-margin">  <img src="/sites/internet-lab.ru/files/styles/shirokiy/public/2022-05/cpu.png?itok=OSkmdAnU" width="810" height="217" alt="CPU процессор" loading="lazy" />
+
+
+</div>
+      
+  </article>
+</div>
+      
+            <div class="uk-margin"><p>А у нас новый заказ на разгон CPU Intel Xeon CPU E5-2620 v4 2.10GHz на двух стареньких двухпроцессорных серверах Supermicro SYS-6018R-MT с материнской платой <a href="https://www.supermicro.com/products/motherboard/Xeon/C600/X10DRL-i.cfm" target="_blank">Super X10DRL-i</a>. Задача — выдать максимально возможную частоту двух процессоров.</p>
+
+<p>Аппаратная начинка серверов одинаковая, так что сначала разберёмся с одним, потом то же самое сделаем с другим.</p>
+
+<h3>Сбор информации</h3>
+
+<p>Сначала этап сбора информации. Посмотрим на какой частоте работают процессоры сейчас. У нас имеется сервер Supermicro:</p>
+
+<ul><li>модель <a href="https://www.supermicro.com/en/products/system/1U/6018/SYS-6018R-MT.cfm" rel=" noopener" target="_blank">SYS-6018R-MT</a></li>
+	<li>материнская плата <a href="https://www.supermicro.com/products/motherboard/Xeon/C600/X10DRL-i.cfm" target="_blank">Super X10DRL-i</a></li>
+</ul><p>Два процессора:</p>
+
+<ul><li>Processor: Intel Xeon CPU E5-2620 v4 @ 2.10GHz</li>
+	<li>Speed: 2100 MHz</li>
+	<li>Core: 8</li>
+</ul><p><a href="/sites/internet-lab.ru/files/inline-images/r1_5.png" class="colorbox" data-colorbox-gallery="ckeditor-colorbox-inline"><img alt="cpu" data-entity-type="file" data-entity-uuid="8273c25b-008a-4d73-9a25-a1a5b6361d74" src="/sites/internet-lab.ru/files/inline-images/r1_5.png" width="659" height="593" loading="lazy" /></a></p>
+
+<p>Диски не трогаем.</p>
+
+<p>Память работает на частоте 2133 МГц.</p>
+
+<p><a href="/sites/internet-lab.ru/files/inline-images/r1_6.png" class="colorbox" data-colorbox-gallery="ckeditor-colorbox-inline"><img alt="cpu" data-entity-type="file" data-entity-uuid="fa8777b5-6a0b-4201-95d8-1e9e2a14c72a" src="/sites/internet-lab.ru/files/inline-images/r1_6.png" width="401" height="700" loading="lazy" /></a></p>
+
+<p>Загружаемся с Hiren’s BootCD.</p>
+
+<p><a href="https://internet-lab.ru/hbcd_pe_1_0_2" rel=" noopener" target="_blank">Hiren’s BootCD PE x64 (v1.0.2)</a></p>
+
+<p>Загружаюсь с диска и смотрю что показывает CPU-Z. А там у нас всего 1200 МГц. Это даже не базовая частота.</p>
+
+<p><a href="/sites/internet-lab.ru/files/inline-images/2.jpg" class="colorbox" data-colorbox-gallery="ckeditor-colorbox-inline"><img alt="cpu" data-entity-type="file" data-entity-uuid="ac867a98-e424-44db-88cb-0665d0b3f08b" src="/sites/internet-lab.ru/files/inline-images/2.jpg" width="1024" height="768" loading="lazy" /></a></p>
+
+<h3>Возможности разгона</h3>
+
+<p>Память работает на частоте 2133 МГц. Это максимальная частота для данной модели процессора. Хотя и материнская плата и планки памяти могут работать на 2400 МГц. Но в нашем случае мы ничего с этим не поделаем.</p>
+
+<p>BIOS на материнской плате стоит старый, нужно будет обновить.</p>
+
+<p>Материнская плата позволяет настраивать параметры процессора, так что разгон возможен.</p>
+
+<p>Смотрим спецификацию процессора:</p>
+
+<p><a href="/sites/internet-lab.ru/files/inline-images/r1_1.png" class="colorbox" data-colorbox-gallery="ckeditor-colorbox-inline"><img alt="cpu" data-entity-type="file" data-entity-uuid="9100bfb7-4ea3-4848-9cbe-b04d5ef6ce7d" src="/sites/internet-lab.ru/files/inline-images/r1_1.png" width="936" height="684" loading="lazy" /></a></p>
+
+<p>И находим ошибку в спецификации. По какой-то причине Intel пишет, что у процессора 10 ядер, хотя их на самом деле 8. Или я какую-то не ту спецификацию нашёл. В общем, веры циферкам нет, однако на сайте Intel сказано, что в режиме Turbo процессор Intel Xeon CPU E5-2620 v4 способен выдать 3 ГГц. Понятно, что придётся уменьшить количество ядер процессора, думаем, оставим по 2 ядра на сокет.</p>
+
+<p><a href="/intel_cpu_core_freq">Разгон процессора Intel Xeon уменьшением количества ядер</a></p>
+
+<p>Ориентируемся на отключение гипертрейдинга и разгон процессора до 3 ГГц на 2 ядрах, будем стремиться к этому. В итоге на сервер получится 4 физических ядра.</p>
+
+<h3>Разгон железа</h3>
+
+<p>Сбрасываю настройки BIOS по умолчанию. Выполняю обновление BIOS и IPMI до последней версии.</p>
+
+<p><a href="/sites/internet-lab.ru/files/inline-images/iKVM_capture%20%282%29.jpg" class="colorbox" data-colorbox-gallery="ckeditor-colorbox-inline"><img alt="cpu" data-entity-type="file" data-entity-uuid="f93df916-8259-433c-9b7d-ade807efe4d4" src="/sites/internet-lab.ru/files/inline-images/iKVM_capture%20%282%29.jpg" width="800" height="600" loading="lazy" /></a></p>
+
+<p>Настраиваем BIOS, в разделе Advanced отключаем гипертрейдинг.</p>
+
+<p><a href="/sites/internet-lab.ru/files/inline-images/15.jpg" class="colorbox" data-colorbox-gallery="ckeditor-colorbox-inline"><img alt="cpu" data-entity-type="file" data-entity-uuid="f6115375-4397-44e7-8f74-f57b36e60392" src="/sites/internet-lab.ru/files/inline-images/15.jpg" width="800" height="600" loading="lazy" /></a></p>
+
+<p>Выполняем тонкие настройки в Advanced Power Management Configuration.</p>
+
+<p><a href="/sites/internet-lab.ru/files/inline-images/5.jpg" class="colorbox" data-colorbox-gallery="ckeditor-colorbox-inline"><img alt="cpu" data-entity-type="file" data-entity-uuid="6a0a2d47-fd3d-4b05-b87d-13927f362d07" src="/sites/internet-lab.ru/files/inline-images/5.jpg" width="800" height="600" loading="lazy" /></a></p>
+
+<p>Я уже ранее что-то подобное проделывал с Intel Silver на SYS-1029P-WTRT, так что действовать будем по похожему сценарию.</p>
+
+<p><a href="/supermicro_SYS-1029P-WTRT_cpu" rel=" noopener" target="_blank">Разгоняем CPU на сервере Supermicro SYS-1029P-WTRT</a></p>
+
+<p>Оставляем 2 ядра на сокет.</p>
+
+<p><a href="/sites/internet-lab.ru/files/inline-images/16.jpg" class="colorbox" data-colorbox-gallery="ckeditor-colorbox-inline"><img alt="cpu" data-entity-type="file" data-entity-uuid="b8c47fd2-8d9f-4a81-a555-eca4502c525b" src="/sites/internet-lab.ru/files/inline-images/16.jpg" width="800" height="600" loading="lazy" /></a></p>
+
+<h3>Проверка результатов</h3>
+
+<p>Загружаемся с диска и смотрим CPU-Z. Запускаю стресс-тест, у нас 3000 МГц.</p>
+
+<p><a href="/sites/internet-lab.ru/files/inline-images/19.jpg" class="colorbox" data-colorbox-gallery="ckeditor-colorbox-inline"><img alt="cpu" data-entity-type="file" data-entity-uuid="ccf82e63-9c06-4409-b665-4f7132515805" src="/sites/internet-lab.ru/files/inline-images/19.jpg" width="1024" height="768" loading="lazy" /></a></p>
+
+<p>Была такая картина с гипертрейдингом:</p>
+
+<p><a href="/sites/internet-lab.ru/files/inline-images/1_0.jpg" class="colorbox" data-colorbox-gallery="ckeditor-colorbox-inline"><img alt="cpu" data-entity-type="file" data-entity-uuid="8e78a64f-03ac-487d-ba5a-28b082064746" src="/sites/internet-lab.ru/files/inline-images/1_0.jpg" width="1024" height="768" loading="lazy" /></a></p>
+
+<p>А стала такая:</p>
+
+<p><a href="/sites/internet-lab.ru/files/inline-images/18_0.jpg" class="colorbox" data-colorbox-gallery="ckeditor-colorbox-inline"><img alt="cpu" data-entity-type="file" data-entity-uuid="be63caa1-d803-4108-b257-40c33f9776cf" src="/sites/internet-lab.ru/files/inline-images/18_0.jpg" width="1024" height="768" loading="lazy" /></a></p>
+
+<p>Да, мы конечно потеряли в количестве ядер, но выиграли в частоте, подняв её больше чем в два раза.</p>
+
+<p>Про второй сервер тоже не забыли:</p>
+
+<p><a href="/sites/internet-lab.ru/files/inline-images/rarscr.jpg" class="colorbox" data-colorbox-gallery="ckeditor-colorbox-inline"><img alt="cpu" data-entity-type="file" data-entity-uuid="ceeb48b1-5a30-41c3-93a4-4efb8c872322" src="/sites/internet-lab.ru/files/inline-images/rarscr.jpg" width="1024" height="768" loading="lazy" /></a></p>
+</div>
+        <div class="uk-margin field-tags" style="clear: left">
+    <h3>Теги</h3>
+      <ul class="uk-subnav">
+        <li><span class="uk-margin-small-right" uk-icon="tag"></span></li>
+                  <li><a href="/supermicro" hreflang="ru">Supermicro</a></li>
+                  <li><a href="/intel" hreflang="ru">Intel</a></li>
+                  <li><a href="/special" hreflang="ru">special</a></li>
+              </ul>
+  </div>
+  <div class="uk-margin field-distribution" style="clear: left">
+    <h3>Цены</h3>
+          <!-- Yandex.Market Widget -->
+      <script async src="https://aflt.market.yandex.ru/widget/script/api" type="text/javascript"></script>
+      <script type="text/javascript">
+          (function (w) {
+              function start() {
+                  w.removeEventListener("YaMarketAffiliateLoad", start);
+                  w.YaMarketAffiliate.createWidget({type:"offers",
+        containerId:"marketWidget",
+        fallback:true,
+        params:{clid:2742970,
+		  erid:"F7NfYUJRWv19YrKLpwPS",
+          searchText:"Сервер Supermicro",
+          themeId:2 } });
+              }
+              w.YaMarketAffiliate
+                  ? start()
+                  : w.addEventListener("YaMarketAffiliateLoad", start);
+          })(window);
+      </script>
+      <!-- End Yandex.Market Widget -->
+      <div id="marketWidget"></div>
+      </div>
+
+      </div>
+</article>
+
+      </div>
+  <div id="podderzhatproekt" class="block block-block-content block-block-contentdb9c5c5c-16bb-462d-935c-568a9d3e83f5">
+    
+        
+
+          
+            <div class="uk-margin"><p>💰 <a href="/donate" rel=" noopener" target="_blank">Поддержать проект</a></p>
+</div>
+      
+      </div>
+  <div id="vkkommentarii" class="block block-block-content block-block-content36ebb3a7-3f8f-4420-b006-c2a9fa3d4ee4">
+    
+        
+
+          
+            <div class="uk-margin"><div id="vk_comments" style="width: 100%; height: 191px; background: none;"> </div>
+<script type="text/javascript">
+<!--//--><![CDATA[// ><!--
+
+<!--//--><![CDATA[// ><!--
+
+  VK.init({apiId: 7181531, onlyWidgets: true});
+  VK.Widgets.Comments("vk_comments", {limit: 20, attach: "*"});
+  VK.Observer.subscribe("widgets.comments.new_comment", function f(num, last_comment, date, sign){
+    var xmlHttp = new XMLHttpRequest();
+    var params = 'num=' + encodeURIComponent(num) + '&last_comment=' + encodeURIComponent(last_comment) + '&date=' + encodeURIComponent(date) + '&sign=' + encodeURIComponent(sign) + '&url=' + encodeURIComponent(window.location) + '&title=' + encodeURIComponent(document.title);
+    xmlHttp.open( "POST", "/notifyinternetlab.php", false );
+	xmlHttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8");
+    xmlHttp.send(params);
+  });
+
+//--><!]]]]><![CDATA[>
+
+//--><!]]>
+</script></div>
+      
+      </div>
+  <div class="views-element-container block block-views block-views-blockpokhozhie-materialy-block-1" id="views-block__pokhozhie-materialy-block-1">
+    
+          <h2>Похожие материалы</h2>
+        
+
+          <div class="uk-form-row uk-margin"><div class="js-view-dom-id-623d9a883a6cd1b14729233e5fecd01d4069dbdfa7ea88bb115bbdf722ac22ef">
+  
+  
+  
+
+  
+  
+  
+
+      <div class="views-row"><div class="views-field views-field-rendered-entity"><span class="field-content"><article data-history-node-id="2335" role="article" class="uk-article">
+  
+  <h2 class="uk-article-title">
+    <a href="/supermicro_SYS-1029P-WTR_cpu" class="uk-link-reset" rel="bookmark"><span>Разгоняем Intel Xeon Gold 6226R на сервере SYS-1029P-WTR</span>
+</a>
+  </h2>
+  
+
+      <header class="uk-grid-medium uk-flex-middle uk-margin-bottom" uk-grid>
+              <div class="uk-width-auto">
+            <article>
+    
+            <div>  <a href="/user/6" hreflang="ru"><img class="uk-border-circle" src="/sites/internet-lab.ru/files/styles/thumbnail/public/pictures/2021-06/me2.png?itok=nAjy00kR" width="100" height="100" alt="Profile picture for user Олег" loading="lazy" />
+
+</a>
+</div>
+        </article>
+
+        </div>
+      
+      <div class="uk-width-expand">
+                  <h4 class="uk-link-reset uk-margin-remove-bottom">
+            <span><a title="Просмотр профиля пользователя." href="/user/6">Олег</a></span>
+
+          </h4>
+        
+        <ul class="uk-article-meta uk-subnav uk-subnav-divider uk-margin-remove-top">
+                      <li><span>27 июня 2023</span></li>
+
+                          <li class="node-readmore"><a href="/supermicro_SYS-1029P-WTR_cpu" rel="tag" title="Разгоняем Intel Xeon Gold 6226R на сервере SYS-1029P-WTR" class="uk-button uk-button-text" hreflang="ru">Подробнее<span class="visually-hidden"> о Разгоняем Intel Xeon Gold 6226R на сервере SYS-1029P-WTR</span></a></li>
+                              </ul>
+      </div>
+
+      
+    </header>
+  
+  <div>
+          
+  
+            <div class="uk-align-left uk-margin">  <a href="/supermicro_SYS-1029P-WTR_cpu" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/synimage_150/public/2020-12/intel.png?itok=T4Ezv0rF" width="150" height="45" alt="Intel" />
+
+</a>
+</div>
+      
+            <div class="uk-margin">Всем привет, сегодня ночью у нас работа по разгону процессора Intel Xeon Gold 6226R CPU @ 2.90GHz на сервере Supermicro SYS-1029P-WTR. Заказчик жалуется на то, что на новом сервере частота процессора не дотягивает даже до базовой 2900 МГц.</div>
+        <div class="uk-margin field-tags" style="clear: left">
+    <h3>Теги</h3>
+      <ul class="uk-subnav">
+        <li><span class="uk-margin-small-right" uk-icon="tag"></span></li>
+                  <li><a href="/supermicro" hreflang="ru">Supermicro</a></li>
+                  <li><a href="/intel" hreflang="ru">Intel</a></li>
+                  <li><a href="/special" hreflang="ru">special</a></li>
+              </ul>
+  </div>
+
+      </div>
+</article>
+</span></div></div>
+    <div class="views-row"><div class="views-field views-field-rendered-entity"><span class="field-content"><article data-history-node-id="1694" role="article" class="uk-article">
+  
+  <h2 class="uk-article-title">
+    <a href="/supermicro_SYS-1029P-WTRT_cpu" class="uk-link-reset" rel="bookmark"><span>Разгоняем CPU на сервере Supermicro SYS-1029P-WTRT</span>
+</a>
+  </h2>
+  
+
+      <header class="uk-grid-medium uk-flex-middle uk-margin-bottom" uk-grid>
+              <div class="uk-width-auto">
+            <article>
+    
+            <div>  <a href="/user/6" hreflang="ru"><img class="uk-border-circle" src="/sites/internet-lab.ru/files/styles/thumbnail/public/pictures/2021-06/me2.png?itok=nAjy00kR" width="100" height="100" alt="Profile picture for user Олег" loading="lazy" />
+
+</a>
+</div>
+        </article>
+
+        </div>
+      
+      <div class="uk-width-expand">
+                  <h4 class="uk-link-reset uk-margin-remove-bottom">
+            <span><a title="Просмотр профиля пользователя." href="/user/6">Олег</a></span>
+
+          </h4>
+        
+        <ul class="uk-article-meta uk-subnav uk-subnav-divider uk-margin-remove-top">
+                      <li><span>16 июня 2022</span></li>
+
+                          <li class="node-readmore"><a href="/supermicro_SYS-1029P-WTRT_cpu" rel="tag" title="Разгоняем CPU на сервере Supermicro SYS-1029P-WTRT" class="uk-button uk-button-text" hreflang="ru">Подробнее<span class="visually-hidden"> о Разгоняем CPU на сервере Supermicro SYS-1029P-WTRT</span></a></li>
+                              </ul>
+      </div>
+
+      
+    </header>
+  
+  <div>
+          
+  
+            <div class="uk-align-left uk-margin">  <a href="/supermicro_SYS-1029P-WTRT_cpu" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/synimage_150/public/2022-05/cpu.png?itok=8S4n1kwt" width="150" height="40" alt="CPU процессор" />
+
+</a>
+</div>
+      
+            <div class="uk-margin">Есть сервер Supermicro SYS-1029P-WTRT с материнской платой X11DDW-NT. Начали разгонять процессор до максимальной частоты — не гонится. Вернее, если управляем частотой из BIOS, то ничего не работает, а если отдаём управление операционной системе, то процессор успешно разгоняется.</div>
+        <div class="uk-margin field-tags" style="clear: left">
+    <h3>Теги</h3>
+      <ul class="uk-subnav">
+        <li><span class="uk-margin-small-right" uk-icon="tag"></span></li>
+                  <li><a href="/supermicro" hreflang="ru">Supermicro</a></li>
+                  <li><a href="/intel" hreflang="ru">Intel</a></li>
+                  <li><a href="/special" hreflang="ru">special</a></li>
+              </ul>
+  </div>
+
+      </div>
+</article>
+</span></div></div>
+    <div class="views-row"><div class="views-field views-field-rendered-entity"><span class="field-content"><article data-history-node-id="2738" role="article" class="uk-article">
+  
+  <h2 class="uk-article-title">
+    <a href="/intel_rst_raid1_decrease" class="uk-link-reset" rel="bookmark"><span>Intel RST RAID1 — замена дисков на меньший объём</span>
+</a>
+  </h2>
+  
+
+      <header class="uk-grid-medium uk-flex-middle uk-margin-bottom" uk-grid>
+              <div class="uk-width-auto">
+            <article>
+    
+            <div>  <a href="/user/6" hreflang="ru"><img class="uk-border-circle" src="/sites/internet-lab.ru/files/styles/thumbnail/public/pictures/2021-06/me2.png?itok=nAjy00kR" width="100" height="100" alt="Profile picture for user Олег" loading="lazy" />
+
+</a>
+</div>
+        </article>
+
+        </div>
+      
+      <div class="uk-width-expand">
+                  <h4 class="uk-link-reset uk-margin-remove-bottom">
+            <span><a title="Просмотр профиля пользователя." href="/user/6">Олег</a></span>
+
+          </h4>
+        
+        <ul class="uk-article-meta uk-subnav uk-subnav-divider uk-margin-remove-top">
+                      <li><span>17 февраля 2024</span></li>
+
+                          <li class="node-readmore"><a href="/intel_rst_raid1_decrease" rel="tag" title="Intel RST RAID1 — замена дисков на меньший объём" class="uk-button uk-button-text" hreflang="ru">Подробнее<span class="visually-hidden"> о Intel RST RAID1 — замена дисков на меньший объём</span></a></li>
+                              </ul>
+      </div>
+
+      
+    </header>
+  
+  <div>
+          
+  
+            <div class="uk-align-left uk-margin">  <a href="/intel_rst_raid1_decrease" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/synimage_150/public/2020-02/tisserver_r220r5-24hs_max_supermicro_sys-2028u-tn24r4t_front.png?itok=C9LgbW6R" width="150" height="43" alt="Supermicro SYS-2029U-TN24R4T" />
+
+</a>
+</div>
+      
+            <div class="uk-margin">Замена дисков в RAID 1 возможна на диски того же или большего объёма. При этом операция осуществляется банально: сначала меняем первый диск, дожидаемся синхронизации массива, затем меняем второй диск. А что если нам нужно заменить диски в RAID 1 на диски меньшего объёма?</div>
+        <div class="uk-margin field-tags" style="clear: left">
+    <h3>Теги</h3>
+      <ul class="uk-subnav">
+        <li><span class="uk-margin-small-right" uk-icon="tag"></span></li>
+                  <li><a href="/intel" hreflang="ru">Intel</a></li>
+                  <li><a href="/supermicro" hreflang="ru">Supermicro</a></li>
+                  <li><a href="/special" hreflang="ru">special</a></li>
+                  <li><a href="/storage" hreflang="ru">storage</a></li>
+              </ul>
+  </div>
+
+      </div>
+</article>
+</span></div></div>
+
+    
+
+  
+  
+
+  
+  
+</div>
+</div>
+
+      </div>
+  <div id="hr" class="block block-block-content block-block-contentfbeb31e4-16d6-426e-b1db-7dd14159b510">
+    
+        
+
+          
+            <div class="uk-margin"><hr class="uk-divider-icon" /></div>
+      
+      </div>
+  <div id="populyarnyematerialy" role="navigation" class="block block-statistics block-statistics-popular-block">
+    
+          <h2>Популярно</h2>
+        
+
+          <h3>За сегодня:</h3><ul class="uk-list uk-list-bullet"><li><a href="/win7_to_win10" hreflang="ru">Бесплатно обновляем Windows 7 до Windows 10</a></li><li><a href="/soft_iso2god" hreflang="ru">Iso2God — конвертируем ISO в GOD</a></li><li><a href="/win10_doh" hreflang="ru">Windows 10 — настройка DNS over HTTPS</a></li></ul><br /><h3>За все время:</h3><ul class="uk-list uk-list-bullet"><li><a href="/windows_server_2019_terminal_workgroup" hreflang="ru">Windows Server 2019 — терминальный сервер без домена</a></li><li><a href="/computer_items" hreflang="ru">Из чего состоит компьютер?</a></li><li><a href="/xerox_phaser_3100mfp_win10" hreflang="ru">Установка принтера Xerox Phaser 3100MFP на Windows 10</a></li><li><a href="/win7_to_win10" hreflang="ru">Бесплатно обновляем Windows 7 до Windows 10</a></li><li><a href="/windows_server_2019_dc" hreflang="ru">Windows Server 2019 — установка контроллера домена</a></li></ul><br /><h3>За последнее время:</h3><ul class="uk-list uk-list-bullet"><li><a href="/nvlink_bridge_ampere_2s_install" hreflang="ru">Установка NVLink Bridge</a></li><li><a href="/handbrake_soft" hreflang="ru">HandBrake — бесплатный видеоконвертер</a></li><li><a href="/9361-8i_fw" hreflang="ru">Прошивка Avago MegaRAID SAS 9361-8i</a></li><li><a href="/win7_to_win10_iso" hreflang="ru">Бесплатно обновляем Windows 7 до Windows 10 с помощью ISO образа</a></li></ul><br />
+      </div>
+  <div class="views-element-container block block-views block-views-blockslayder-poslednie-materialy-block-1" id="views-block__slayder-poslednie-materialy-block-1">
+    
+          <h2>Почитать</h2>
+        
+
+          <div class="uk-form-row uk-margin"><div class="uk-margin-medium-left uk-margin-medium-right js-view-dom-id-9d91eb338132a921e3bcb3f7f26a78b33670e13c3c315e3fd11af9f0dd97b0f7">
+  
+  
+  
+
+  
+  
+  
+
+  
+
+
+
+
+
+
+
+
+<div data-uk-slider="autoplay: 1; autoplay-interval: 6000; index: 0; pause-on-hover: 1; velocity: 1; clsActivated: uk-transition-active" class="uk-slider">
+
+      <div class="uk-position-relative">
+      <div class="uk-slider-container">
+  
+                <ul data-uk-grid="" class="uk-slider-items uk-grid uk-child-width-1-1 uk-child-width-1-2@s uk-child-width-1-3@m uk-child-width-1-4@l uk-child-width-1-5@xl uk-grid-match">
+                        <li>
+                                  <div class="uk-panel">
+                      <a href="/python_database_notes_for_professionals" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/synimage_150/public/2026-04/PythonNotesForProfessionals_300.png?itok=A3ZWRg23" width="150" height="213" alt="Python Notes for Professionals" />
+
+</a>
+
+                                      </div>
+                              </li>
+                        <li>
+                                  <div class="uk-panel">
+                      <a href="/powershell_notes_for_professionals" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/synimage_150/public/2025-11/PowerShellNotesForProfessionals_300.png?itok=_AZGJ2vK" width="150" height="213" alt="PowerShell Notes for Professionals" />
+
+</a>
+
+                                      </div>
+                              </li>
+                        <li>
+                                  <div class="uk-panel">
+                      <a href="/bind_9_administrator_reference_manual" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/synimage_150/public/2026-02/bind_300.png?itok=uekeSoGK" width="150" height="194" alt="Bind 9" />
+
+</a>
+
+                                      </div>
+                              </li>
+                        <li>
+                                  <div class="uk-panel">
+                      <a href="/book_linux_base" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/synimage_150/public/2026-03/LinuxBase_300.png?itok=d_p-AGjI" width="150" height="240" alt="Основы системного администрирования Linux" />
+
+</a>
+
+                                      </div>
+                              </li>
+                        <li>
+                                  <div class="uk-panel">
+                      <a href="/book_booting" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/synimage_150/public/2025-09/booting_300_0.png?itok=fKtbysiw" width="150" height="214" alt="Практическая загрузка" />
+
+</a>
+
+                                      </div>
+                              </li>
+                        <li>
+                                  <div class="uk-panel">
+                      <a href="/using_csh_tcsh" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/synimage_150/public/2025-07/csh_tcsh_300.png?itok=MsXjbGQg" width="150" height="197" alt="Использование csh и tcsh" />
+
+</a>
+
+                                      </div>
+                              </li>
+                        <li>
+                                  <div class="uk-panel">
+                      <a href="/sqlprimer" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/synimage_150/public/2022-12/sql_primer_300.png?itok=19tdMckg" width="150" height="214" alt="PostgreSQL. Основы языка SQL" />
+
+</a>
+
+                                      </div>
+                              </li>
+                        <li>
+                                  <div class="uk-panel">
+                      <a href="/the_exim_smtp_mail_server" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/synimage_150/public/2024-03/exim_300.png?itok=0hvRFfDf" width="150" height="202" alt="Почтовый сервер Exim SMTP" />
+
+</a>
+
+                                      </div>
+                              </li>
+                        <li>
+                                  <div class="uk-panel">
+                      <a href="/windows_internal_4" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/synimage_150/public/2020-08/Windows%20Internals%204.png?itok=2nkFLmHU" width="150" height="230" alt="Внутреннее устройство Microsoft Windows: Windows Server 2003, Windows XP и Windows 2000 (4-е издание)" />
+
+</a>
+
+                                      </div>
+                              </li>
+                        <li>
+                                  <div class="uk-panel">
+                      <a href="/grep_pocket_reference" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/synimage_150/public/2023-05/grep_300.png?itok=DNkk-zXv" width="150" height="246" alt="grep — Карманный справочник" />
+
+</a>
+
+                                      </div>
+                              </li>
+                        <li>
+                                  <div class="uk-panel">
+                      <a href="/sed_and_awk" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/synimage_150/public/2023-05/sed_awk_300.png?itok=CCatqT0O" width="150" height="197" alt="sed &amp; awk" />
+
+</a>
+
+                                      </div>
+                              </li>
+                        <li>
+                                  <div class="uk-panel">
+                      <a href="/ubuntu_pocket_guide_and_reference" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/synimage_150/public/2021-06/Ubuntu%20Pocket%20Guide%20and%20Reference_300_1.png?itok=XCqBLTkQ" width="150" height="228" alt="Ubuntu Pocket Guide and Reference" />
+
+</a>
+
+                                      </div>
+                              </li>
+                        <li>
+                                  <div class="uk-panel">
+                      <a href="/introducing_windows_server_2008_r2" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/synimage_150/public/2020-08/Introducing%20Windows%20Server%202008%20R2_300.png?itok=VtHFnM28" width="150" height="184" alt="Introducing Windows Server 2008 R2" />
+
+</a>
+
+                                      </div>
+                              </li>
+                        <li>
+                                  <div class="uk-panel">
+                      <a href="/introducing_microsoft_sql_server_2008_r2" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/synimage_150/public/2021-01/Introducing%20Microsoft%20SQL%20Server%202008%20R2.png?itok=dxr8rAF_" width="150" height="183" alt="Introducing Microsoft SQL Server 2008 R2" />
+
+</a>
+
+                                      </div>
+                              </li>
+                        <li>
+                                  <div class="uk-panel">
+                      <a href="/the_sysadmin_handbook_the_best_of_simple_talk" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/synimage_150/public/2022-07/sysadmin-handbook-best-of-simple-talk_300.png?itok=DGK7kd0P" width="150" height="194" alt="The SysAdmin Handbook – The Best of Simple-Talk" />
+
+</a>
+
+                                      </div>
+                              </li>
+                        <li>
+                                  <div class="uk-panel">
+                      <a href="/books_sqlite" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/synimage_150/public/2024-07/usl_300.jpg?itok=6m6K0pjD" width="150" height="200" alt="Использование SQLite" />
+
+</a>
+
+                                      </div>
+                              </li>
+                        <li>
+                                  <div class="uk-panel">
+                      <a href="/own_your_space" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/synimage_150/public/2020-08/own_your_space.png?itok=lCd7xWOZ" width="150" height="196" alt="Own Your Space : Keep Yourself and Your Stuff Safe Online" />
+
+</a>
+
+                                      </div>
+                              </li>
+                        <li>
+                                  <div class="uk-panel">
+                      <a href="/introducing_microsoft_sql_server_2012" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/synimage_150/public/2021-02/Introducing%20Microsoft%20SQL%20Server%202012_300_0.png?itok=LHGu8CJ9" width="150" height="184" alt="Introducing Microsoft SQL Server 2012" />
+
+</a>
+
+                                      </div>
+                              </li>
+                        <li>
+                                  <div class="uk-panel">
+                      <a href="/sql_server_2012_upgrade_technical_reference_guide" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/synimage_150/public/2020-08/SQL%20Server%20Upgrade%20Technical%20Reference%20Guide_300.png?itok=AIGVNNXY" width="150" height="213" alt="SQL Server Upgrade Technical Reference Guide" />
+
+</a>
+
+                                      </div>
+                              </li>
+                        <li>
+                                  <div class="uk-panel">
+                      <a href="/introducing_windows_server_2012_rtm_edition" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/synimage_150/public/2020-08/Introducing%20Windows%20Server%202012%20RTM%20Edition_300.png?itok=GySmYh2p" width="150" height="184" alt="Introducing Windows Server 2012 (RTM Edition)" />
+
+</a>
+
+                                      </div>
+                              </li>
+                  </ul>
+
+          </div>
+    
+              <a href="#"  data-uk-slidenav-previous="" data-uk-slider-item="previous" class="uk-position-medium uk-hidden-hover uk-slidenav-large uk-position-center-left-out"></a>
+      <a href="#"  data-uk-slidenav-next="" data-uk-slider-item="next" class="uk-position-medium uk-hidden-hover uk-slidenav-large uk-position-center-right-out"></a>
+    
+      </div>
+  
+    
+    </div>
+
+    
+
+  
+  
+
+  
+  
+</div>
+</div>
+
+      </div>
+  <div id="podelitsya" class="block block-block-content block-block-content87e50bdb-23de-4fdc-b04d-3c4ff63dadc6">
+    
+        
+
+          
+            <div class="uk-margin"><script src="//yastatic.net/es5-shims/0.0.2/es5-shims.min.js"></script><script src="//yastatic.net/share2/share.js" async="async"></script><div style="text-align:center;"><div class="ya-share2" data-services="vkontakte,odnoklassniki,moimir,whatsapp,telegram"> </div></div></div>
+      
+      </div>
+
+  </div>
+
+      </main>
+
+      
+              <aside id="page--sidebar-second" class="uk-width-1-4@l uk-push-pull-@l uk-width-1-1@m uk-push-pull-@m">
+            <div id="region--sidebar_second" class="region region-sidebar-second">
+      <div id="blokpravogomenyu" class="uk-margin">
+    
+        
+          
+            <div class="uk-margin"><ul class="uk-nav-default uk-nav-parent-icon uk-margin-small-bottom uk-subnav"><li><a href="/services"><span class="uk-margin-small-right" uk-icon="icon: cart"> </span>Услуги и цены</a></li>
+</ul><ul class="uk-nav-default uk-nav-parent-icon uk-margin-small-bottom uk-subnav"><li><a href="/donate"><span class="uk-margin-small-right" uk-icon="icon: server"> </span>Поддержать проект</a></li>
+</ul><!-- ul class="uk-nav-default uk-nav-parent-icon uk-margin-small-bottom uk-subnav">
+	<li><a href="/tools"><span class="uk-margin-small-right" uk-icon="icon: cog">&nbsp;</span>Инструменты</a></li>
+</ul --><ul class="uk-nav-default uk-nav-parent-icon uk-margin-small-bottom uk-subnav"><li><a href="/update"><span class="uk-margin-small-right" uk-icon="icon: refresh"> </span>Обновления</a></li>
+</ul><!-- ul class="uk-nav-default uk-nav-parent-icon uk-margin-small-bottom uk-subnav">
+	<li><a href="/weather"><span class="uk-icon" height="20" src="/sites/internet-lab.ru/files/2023-06/umbrella2.svg" style="margin-right: 5px!important;" uk-svg="" viewbox="0 0 20 20" width="20">&nbsp;</span>Погода</a></li>
+</ul --><ul class="uk-nav-default uk-nav-parent-icon uk-margin-small-bottom uk-subnav"><li><a href="/collection"><span class="uk-margin-small-right" uk-icon="icon: database"> </span>Сборки программ</a></li>
+</ul><ul class="uk-nav-default uk-nav-parent-icon uk-margin-small-bottom uk-subnav"><li><a href="/bestlinks"><span class="uk-margin-small-right" uk-icon="icon: link"> </span>Полезные ссылки</a></li>
+</ul><ul class="uk-nav-default uk-nav-parent-icon uk-margin-small-bottom uk-subnav"><li><a href="/rubric"><span class="uk-margin-small-right" uk-icon="icon: folder"> </span>Рубрики</a></li>
+</ul><ul class="uk-nav-default uk-nav-parent-icon uk-margin-small-bottom uk-subnav"><li><a href="/rubric?order=name&amp;sort=asc"><span class="uk-margin-small-right" uk-icon="icon: tag"> </span>Теги</a></li>
+</ul><ul class="uk-nav-default uk-nav-parent-icon uk-margin-small-bottom uk-subnav"><li><a href="/promo"><span class="uk-margin-small-right" uk-icon="icon: bell"> </span>Акции</a></li>
+</ul><script>
+<!--//--><![CDATA[// ><!--
+
+<!--//--><![CDATA[// ><!--
+
+console.log("");
+console.log("%c Мы в Дзен: ", "color: cyan; background-color: #4282D3;");
+console.log("%c https://dzen.ru/internet_lab ", "background-color: cyan;");
+console.log("🧪");
+console.log("%c Мы в Телеграм: ", "color: cyan; background-color: #4282D3;");
+console.log("%c https://t.me/internet_lab ", "background-color: cyan;");
+console.log("");
+
+//--><!]]]]><![CDATA[>
+
+//--><!]]>
+</script></div>
+      
+      </div>
+  <div id="izuchaemsistemnoeadministrirovanie" class="uk-margin">
+    
+        
+          
+            <div class="uk-margin"><div class="uk-animation-toggle" style="position:relative;"><a href="/sys"><article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2026-05/sys_btn.png" width="270" height="80" alt="Системное администрирование" loading="lazy" /></div>
+      
+  </article></a><div><a style="color:#fff;" href="/sys"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">     Хочу быть      сисадмином!</span></a></div></div></div>
+      
+      </div>
+  <div id="reklamarightbottom" class="uk-margin">
+    
+          <h2>Реклама</h2>
+        
+          
+            <div class="uk-margin"><!-- Yandex.RTB R-A-19404523-1 -->
+<div id="yandex_rtb_R-A-19404523-1"></div>
+<script>
+window.yaContextCb.push(() => {
+    Ya.Context.AdvManager.render({
+        "blockId": "R-A-19404523-1",
+        "renderTo": "yandex_rtb_R-A-19404523-1"
+    })
+})
+</script></div>
+      
+      </div>
+  <div id="vazhnyestati" class="uk-margin">
+    
+          <h2>Актуально</h2>
+        
+          
+            <div class="uk-margin"><div class="uk-animation-toggle" style="position:relative;"><a style="color:#fff;" href="/lib"><article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-06/lib_btn_0.png" width="270" height="80" alt="Книги" loading="lazy" /></div>
+      
+  </article></a><p><a style="color:#fff;" href="/lib"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Книги</span></a></p></div><div class="uk-animation-toggle" style="position:relative;"><a style="color:#fff;" href="/games"><article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-06/games_btn_1.png" width="270" height="80" alt="Игры" loading="lazy" /></div>
+      
+  </article></a><p><a style="color:#fff;" href="/games"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Игры</span></a></p></div><div class="uk-animation-toggle" style="position:relative;"><a style="color:#fff;" href="https://dzen.ru/internet_lab" target="_blank"><article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-06/zen_btn.png" width="270" height="80" alt="ZEN Лаборатория сисадмина" loading="lazy" /></div>
+      
+  </article></a><p><a style="color:#fff;" href="https://dzen.ru/internet_lab" target="_blank"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Наш Дзен</span></a></p></div><div class="uk-animation-toggle" style="position:relative;"><a style="color:#fff;" href="https://t.me/internet_lab" target="_blank"><article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-09/telegram_btn_0.png" width="270" height="80" alt="Telegram" loading="lazy" /></div>
+      
+  </article></a><p><a style="color:#fff;" href="https://t.me/internet_lab" target="_blank"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Наш Telegram</span></a></p></div><div class="uk-animation-toggle" style="position:relative;"><a style="color:#fff;" href="https://max.ru/join/76toTHOss_U--OkAehesgYDMfAxt54iojVc7yVVPeX0" target="_blank"><article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2026-03/max_btn_0.png" width="270" height="80" alt="Max" loading="lazy" /></div>
+      
+  </article></a><p><a style="color:#fff;" href="https://max.ru/join/76toTHOss_U--OkAehesgYDMfAxt54iojVc7yVVPeX0" target="_blank"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Наш Max</span></a></p></div><div class="uk-animation-toggle" style="position:relative;"><a href="/news"><article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2023-08/news_btn.png" width="270" height="80" alt="News новости" loading="lazy" /></div>
+      
+  </article></a><p><a style="color:#fff;" href="/news"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Новости</span></a></p></div></div>
+      
+      </div>
+  <div class="views-element-container uk-margin" id="views-block__slayder-igry-right-block-1">
+    
+          <h2>Поиграть</h2>
+        
+          <div class="uk-form-row uk-margin"><div class="uk-margin-medium-left uk-margin-medium-right js-view-dom-id-77299de2e91df7824fb9eefc07f35d5ae21621207058c321cc16d0f2b81b5aea">
+  
+  
+  
+
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+
+<div data-uk-slider="autoplay: 1; autoplay-interval: 6000; center: 1; index: 0; pause-on-hover: 1; velocity: 1" class="uk-slider">
+
+      <div class="uk-position-relative">
+      <div class="uk-slider-container">
+  
+                <ul data-uk-grid="" class="uk-slider-items uk-grid uk-grid-small uk-child-width-1-1 uk-child-width-1-1@s uk-child-width-1-1@m uk-child-width-1-1@l uk-child-width-1-1@xl">
+                        <li>
+                                  <div tabindex="0" class="uk-panel uk-transition-toggle">
+                      <a href="/battleship" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/medium/public/2026-07/battleship.gif?itok=o_aTKwVP" width="220" height="165" alt="Battleship" />
+
+</a>
+
+                                          <div  class="uk-overlay uk-text-center uk-overlay-primary uk-transition-fade uk-position-cover uk-flex uk-flex-center uk-flex-middle">
+                          <h3 class="uk-margin-remove"></h3>
+                          <p class="uk-margin-remove"><a href="/battleship" hreflang="ru">Battleship</a></p>
+                      </div>
+                                      </div>
+                              </li>
+                        <li>
+                                  <div tabindex="0" class="uk-panel uk-transition-toggle">
+                      <a href="/games/carmageddon" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/medium/public/2026-04/carmageddon.png?itok=K8Owe65O" width="220" height="138" alt="Carmageddon" />
+
+</a>
+
+                                          <div  class="uk-overlay uk-text-center uk-overlay-primary uk-transition-fade uk-position-cover uk-flex uk-flex-center uk-flex-middle">
+                          <h3 class="uk-margin-remove"></h3>
+                          <p class="uk-margin-remove"><a href="/games/carmageddon" hreflang="ru">Carmageddon</a></p>
+                      </div>
+                                      </div>
+                              </li>
+                        <li>
+                                  <div tabindex="0" class="uk-panel uk-transition-toggle">
+                      <a href="/games/the-settlers-2" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/medium/public/2025-11/settlers2.jpg?itok=pcBMFH4k" width="220" height="165" alt="Settlers 2" />
+
+</a>
+
+                                          <div  class="uk-overlay uk-text-center uk-overlay-primary uk-transition-fade uk-position-cover uk-flex uk-flex-center uk-flex-middle">
+                          <h3 class="uk-margin-remove"></h3>
+                          <p class="uk-margin-remove"><a href="/games/the-settlers-2" hreflang="ru">The Settlers II</a></p>
+                      </div>
+                                      </div>
+                              </li>
+                        <li>
+                                  <div tabindex="0" class="uk-panel uk-transition-toggle">
+                      <a href="/games/the-settlers" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/medium/public/2022-06/settlers.png?itok=8QvXXg6_" width="220" height="147" alt="The Settlers" />
+
+</a>
+
+                                          <div  class="uk-overlay uk-text-center uk-overlay-primary uk-transition-fade uk-position-cover uk-flex uk-flex-center uk-flex-middle">
+                          <h3 class="uk-margin-remove"></h3>
+                          <p class="uk-margin-remove"><a href="/games/the-settlers" hreflang="ru">The Settlers</a></p>
+                      </div>
+                                      </div>
+                              </li>
+                        <li>
+                                  <div tabindex="0" class="uk-panel uk-transition-toggle">
+                      <a href="/games/theme-hospital" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/medium/public/2024-04/hospital.gif?itok=xnq-Dtqq" width="220" height="165" alt="Theme Hospital" />
+
+</a>
+
+                                          <div  class="uk-overlay uk-text-center uk-overlay-primary uk-transition-fade uk-position-cover uk-flex uk-flex-center uk-flex-middle">
+                          <h3 class="uk-margin-remove"></h3>
+                          <p class="uk-margin-remove"><a href="/games/theme-hospital" hreflang="ru">Theme Hospital</a></p>
+                      </div>
+                                      </div>
+                              </li>
+                        <li>
+                                  <div tabindex="0" class="uk-panel uk-transition-toggle">
+                      <a href="/games/simcity-2000" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/medium/public/2023-05/simcity2000.gif?itok=kAZ6MA4D" width="220" height="165" alt="Simcity 2000" />
+
+</a>
+
+                                          <div  class="uk-overlay uk-text-center uk-overlay-primary uk-transition-fade uk-position-cover uk-flex uk-flex-center uk-flex-middle">
+                          <h3 class="uk-margin-remove"></h3>
+                          <p class="uk-margin-remove"><a href="/games/simcity-2000" hreflang="ru">Simcity 2000</a></p>
+                      </div>
+                                      </div>
+                              </li>
+                        <li>
+                                  <div tabindex="0" class="uk-panel uk-transition-toggle">
+                      <a href="/games/x-com-ufo-defense" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/medium/public/2022-07/xcomdefense.png?itok=QFyxpTSb" width="220" height="138" alt="X-COM: UFO Defense" />
+
+</a>
+
+                                          <div  class="uk-overlay uk-text-center uk-overlay-primary uk-transition-fade uk-position-cover uk-flex uk-flex-center uk-flex-middle">
+                          <h3 class="uk-margin-remove"></h3>
+                          <p class="uk-margin-remove"><a href="/games/x-com-ufo-defense" hreflang="ru">X-COM: UFO Defense</a></p>
+                      </div>
+                                      </div>
+                              </li>
+                        <li>
+                                  <div tabindex="0" class="uk-panel uk-transition-toggle">
+                      <a href="/games/jagged-alliance" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/medium/public/2022-07/ja.png?itok=k3Ugm9a1" width="220" height="138" alt="Jagged Alliance" />
+
+</a>
+
+                                          <div  class="uk-overlay uk-text-center uk-overlay-primary uk-transition-fade uk-position-cover uk-flex uk-flex-center uk-flex-middle">
+                          <h3 class="uk-margin-remove"></h3>
+                          <p class="uk-margin-remove"><a href="/games/jagged-alliance" hreflang="ru">Jagged Alliance</a></p>
+                      </div>
+                                      </div>
+                              </li>
+                        <li>
+                                  <div tabindex="0" class="uk-panel uk-transition-toggle">
+                      <a href="/games/x-com-tftd" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/medium/public/2022-07/tftd_0.png?itok=eobmn5fD" width="220" height="138" alt="X-COM: Terror from the Deep" />
+
+</a>
+
+                                          <div  class="uk-overlay uk-text-center uk-overlay-primary uk-transition-fade uk-position-cover uk-flex uk-flex-center uk-flex-middle">
+                          <h3 class="uk-margin-remove"></h3>
+                          <p class="uk-margin-remove"><a href="/games/x-com-tftd" hreflang="ru">X-COM: Terror from the Deep</a></p>
+                      </div>
+                                      </div>
+                              </li>
+                        <li>
+                                  <div tabindex="0" class="uk-panel uk-transition-toggle">
+                      <a href="/games/warcraft" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/medium/public/2022-06/warcraft_1_1.png?itok=FxUPuXYh" width="220" height="138" alt="WarCraft: Orcs &amp; Humans" />
+
+</a>
+
+                                          <div  class="uk-overlay uk-text-center uk-overlay-primary uk-transition-fade uk-position-cover uk-flex uk-flex-center uk-flex-middle">
+                          <h3 class="uk-margin-remove"></h3>
+                          <p class="uk-margin-remove"><a href="/games/warcraft" hreflang="ru">WarCraft: Orcs &amp; Humans</a></p>
+                      </div>
+                                      </div>
+                              </li>
+                        <li>
+                                  <div tabindex="0" class="uk-panel uk-transition-toggle">
+                      <a href="/games/warcraft2" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/medium/public/2022-06/warcraft2.png?itok=ws0Ja81F" width="220" height="165" alt="Warcraft 2" />
+
+</a>
+
+                                          <div  class="uk-overlay uk-text-center uk-overlay-primary uk-transition-fade uk-position-cover uk-flex uk-flex-center uk-flex-middle">
+                          <h3 class="uk-margin-remove"></h3>
+                          <p class="uk-margin-remove"><a href="/games/warcraft2" hreflang="ru">Warcraft 2: Tides of Darkness</a></p>
+                      </div>
+                                      </div>
+                              </li>
+                        <li>
+                                  <div tabindex="0" class="uk-panel uk-transition-toggle">
+                      <a href="/games/tetris" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/medium/public/2025-07/tetris.gif?itok=y71CEjbh" width="220" height="138" alt="Tetris" />
+
+</a>
+
+                                          <div  class="uk-overlay uk-text-center uk-overlay-primary uk-transition-fade uk-position-cover uk-flex uk-flex-center uk-flex-middle">
+                          <h3 class="uk-margin-remove"></h3>
+                          <p class="uk-margin-remove"><a href="/games/tetris" hreflang="ru">Tetris</a></p>
+                      </div>
+                                      </div>
+                              </li>
+                        <li>
+                                  <div tabindex="0" class="uk-panel uk-transition-toggle">
+                      <a href="/games/lost-vikings" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/medium/public/2025-05/lost_vikings_01.gif?itok=NDDES0yy" width="220" height="165" alt="Lost Vikings" />
+
+</a>
+
+                                          <div  class="uk-overlay uk-text-center uk-overlay-primary uk-transition-fade uk-position-cover uk-flex uk-flex-center uk-flex-middle">
+                          <h3 class="uk-margin-remove"></h3>
+                          <p class="uk-margin-remove"><a href="/games/lost-vikings" hreflang="ru">The Lost Vikings</a></p>
+                      </div>
+                                      </div>
+                              </li>
+                        <li>
+                                  <div tabindex="0" class="uk-panel uk-transition-toggle">
+                      <a href="/perestroika" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/medium/public/2025-04/perestr.jpg?itok=YryPShYY" width="220" height="120" alt="Perestroika" />
+
+</a>
+
+                                          <div  class="uk-overlay uk-text-center uk-overlay-primary uk-transition-fade uk-position-cover uk-flex uk-flex-center uk-flex-middle">
+                          <h3 class="uk-margin-remove"></h3>
+                          <p class="uk-margin-remove"><a href="/perestroika" hreflang="ru">Perestroika</a></p>
+                      </div>
+                                      </div>
+                              </li>
+                        <li>
+                                  <div tabindex="0" class="uk-panel uk-transition-toggle">
+                      <a href="/raptor-call-of-the-shadows" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/medium/public/2025-03/raptor.gif?itok=LnNiDAHc" width="220" height="138" alt="Raptor: Call of the Shadows" />
+
+</a>
+
+                                          <div  class="uk-overlay uk-text-center uk-overlay-primary uk-transition-fade uk-position-cover uk-flex uk-flex-center uk-flex-middle">
+                          <h3 class="uk-margin-remove"></h3>
+                          <p class="uk-margin-remove"><a href="/raptor-call-of-the-shadows" hreflang="ru">Raptor: Call of the Shadows</a></p>
+                      </div>
+                                      </div>
+                              </li>
+                        <li>
+                                  <div tabindex="0" class="uk-panel uk-transition-toggle">
+                      <a href="/ultima-underworld-the-stygian-abyss" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/medium/public/2025-01/uw.gif?itok=CQGC2wx9" width="220" height="138" alt="Ultima Underworld: The Stygian Abyss" />
+
+</a>
+
+                                          <div  class="uk-overlay uk-text-center uk-overlay-primary uk-transition-fade uk-position-cover uk-flex uk-flex-center uk-flex-middle">
+                          <h3 class="uk-margin-remove"></h3>
+                          <p class="uk-margin-remove"><a href="/ultima-underworld-the-stygian-abyss" hreflang="ru">Ultima Underworld: The Stygian Abyss</a></p>
+                      </div>
+                                      </div>
+                              </li>
+                        <li>
+                                  <div tabindex="0" class="uk-panel uk-transition-toggle">
+                      <a href="/games/system-shock" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/medium/public/2024-07/sshock.png?itok=wCvmFp5v" width="220" height="138" alt="System Shock" />
+
+</a>
+
+                                          <div  class="uk-overlay uk-text-center uk-overlay-primary uk-transition-fade uk-position-cover uk-flex uk-flex-center uk-flex-middle">
+                          <h3 class="uk-margin-remove"></h3>
+                          <p class="uk-margin-remove"><a href="/games/system-shock" hreflang="ru">System Shock</a></p>
+                      </div>
+                                      </div>
+                              </li>
+                        <li>
+                                  <div tabindex="0" class="uk-panel uk-transition-toggle">
+                      <a href="/games/grand-theft-auto" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/medium/public/2024-03/gta.gif?itok=lPiN9MtM" width="220" height="138" alt="Grand Theft Auto (GTA)" />
+
+</a>
+
+                                          <div  class="uk-overlay uk-text-center uk-overlay-primary uk-transition-fade uk-position-cover uk-flex uk-flex-center uk-flex-middle">
+                          <h3 class="uk-margin-remove"></h3>
+                          <p class="uk-margin-remove"><a href="/games/grand-theft-auto" hreflang="ru">Grand Theft Auto</a></p>
+                      </div>
+                                      </div>
+                              </li>
+                        <li>
+                                  <div tabindex="0" class="uk-panel uk-transition-toggle">
+                      <a href="/games/worms" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/medium/public/2024-02/worms.gif?itok=20qwolYP" width="220" height="138" alt="Worms" />
+
+</a>
+
+                                          <div  class="uk-overlay uk-text-center uk-overlay-primary uk-transition-fade uk-position-cover uk-flex uk-flex-center uk-flex-middle">
+                          <h3 class="uk-margin-remove"></h3>
+                          <p class="uk-margin-remove"><a href="/games/worms" hreflang="ru">Worms</a></p>
+                      </div>
+                                      </div>
+                              </li>
+                        <li>
+                                  <div tabindex="0" class="uk-panel uk-transition-toggle">
+                      <a href="/games/doom" hreflang="ru"><img loading="lazy" src="/sites/internet-lab.ru/files/styles/medium/public/2022-06/doom.png?itok=d-J3YCOB" width="220" height="138" alt="DOOM" />
+
+</a>
+
+                                          <div  class="uk-overlay uk-text-center uk-overlay-primary uk-transition-fade uk-position-cover uk-flex uk-flex-center uk-flex-middle">
+                          <h3 class="uk-margin-remove"></h3>
+                          <p class="uk-margin-remove"><a href="/games/doom" hreflang="ru">DOOM</a></p>
+                      </div>
+                                      </div>
+                              </li>
+                  </ul>
+
+          </div>
+    
+              <a href="#"  data-uk-slidenav-previous="" data-uk-slider-item="previous" class="uk-position-medium uk-hidden-hover uk-position-center-left-out"></a>
+      <a href="#"  data-uk-slidenav-next="" data-uk-slider-item="next" class="uk-position-medium uk-hidden-hover uk-position-center-right-out"></a>
+    
+      </div>
+  
+    
+      <ul class="uk-thumbnav">
+            <li data-uk-slider-item="0"><a href="#"></a></li>
+            <li data-uk-slider-item="1"><a href="#"></a></li>
+            <li data-uk-slider-item="2"><a href="#"></a></li>
+            <li data-uk-slider-item="3"><a href="#"></a></li>
+            <li data-uk-slider-item="4"><a href="#"></a></li>
+            <li data-uk-slider-item="5"><a href="#"></a></li>
+            <li data-uk-slider-item="6"><a href="#"></a></li>
+            <li data-uk-slider-item="7"><a href="#"></a></li>
+            <li data-uk-slider-item="8"><a href="#"></a></li>
+            <li data-uk-slider-item="9"><a href="#"></a></li>
+            <li data-uk-slider-item="10"><a href="#"></a></li>
+            <li data-uk-slider-item="11"><a href="#"></a></li>
+            <li data-uk-slider-item="12"><a href="#"></a></li>
+            <li data-uk-slider-item="13"><a href="#"></a></li>
+            <li data-uk-slider-item="14"><a href="#"></a></li>
+            <li data-uk-slider-item="15"><a href="#"></a></li>
+            <li data-uk-slider-item="16"><a href="#"></a></li>
+            <li data-uk-slider-item="17"><a href="#"></a></li>
+            <li data-uk-slider-item="18"><a href="#"></a></li>
+            <li data-uk-slider-item="19"><a href="#"></a></li>
+      </ul>
+</div>
+
+    
+
+  
+  
+
+  
+  
+</div>
+</div>
+
+      </div>
+  <div id="temy" class="uk-margin">
+    
+          <h2>Рубрики</h2>
+        
+          
+            <div class="uk-margin"><div class="uk-animation-toggle" style="position:relative;"><a href="/windows"><article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-05/windows_btn_1.png" width="270" height="80" alt="Windows" loading="lazy" /></div>
+      
+  </article></a><p><a style="color:#fff;" href="/windows"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Windows</span></a></p></div><div class="uk-animation-toggle" style="position:relative;"><a href="/linux"><article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-05/linux_btn_1.png" width="270" height="80" alt="Linux" loading="lazy" /></div>
+      
+  </article></a><p><a style="color:#fff;" href="/linux"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Linux</span></a></p></div><div class="uk-animation-toggle" style="position:relative;"><a href="/beginner"><article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-05/keyboard_btn.png" width="270" height="80" alt="Keyboard клавиатура" loading="lazy" /></div>
+      
+  </article></a><p><a style="color:#fff;" href="/beginner"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Новичкам</span></a></p></div><div class="uk-animation-toggle" style="position:relative;"><a href="/virtual"><article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-05/virtual_btn.png" width="270" height="80" alt="Virtual виртуализация" loading="lazy" /></div>
+      
+  </article></a><p><a style="color:#fff;" href="/virtual"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Виртуализация</span></a></p></div><div class="uk-animation-toggle" style="position:relative;"><a href="/security"><article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-05/security_btn.png" width="270" height="80" alt="Security Информационная безопасность" loading="lazy" /></div>
+      
+  </article></a><p><a style="color:#fff;" href="/security"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">  Информационная   безопасность</span></a></p></div><div class="uk-animation-toggle" style="position:relative;"><a href="/review"><article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-05/review_btn.png" width="270" height="80" alt="Review Обзоры" loading="lazy" /></div>
+      
+  </article></a><p><a style="color:#fff;" href="/review"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Обзоры</span></a></p></div><div class="uk-animation-toggle" style="position:relative;"><a href="/special"><article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-05/special_btn.png" width="270" height="80" alt="Special спец" loading="lazy" /></div>
+      
+  </article></a><p><a style="color:#fff;" href="/special"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Спец</span></a></p></div><div class="uk-animation-toggle" style="position:relative;"><a href="/sql"><article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-05/sql_btn_2.png" width="270" height="80" alt="SQL" loading="lazy" /></div>
+      
+  </article></a><p><a style="color:#fff;" href="/sql"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">SQL</span></a></p></div><div class="uk-animation-toggle" style="position:relative;"><a href="/zabbix"><article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-05/zabbix_btn.png" width="270" height="80" alt="Zabbix" loading="lazy" /></div>
+      
+  </article></a><p><a style="color:#fff;" href="/zabbix"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Zabbix</span></a></p></div><div class="uk-animation-toggle" style="position:relative;"><a href="/soft"><article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-06/soft_btn.png" width="270" height="80" alt="Soft Софт" loading="lazy" /></div>
+      
+  </article></a><p><a style="color:#fff;" href="/soft"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Софт</span></a></p></div><div class="uk-animation-toggle" style="position:relative;"><a href="/hard"><article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-05/server_btn.png" width="270" height="80" alt="Server сервер" loading="lazy" /></div>
+      
+  </article></a><p><a style="color:#fff;" href="/hard"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Железо</span></a></p></div><div class="uk-animation-toggle" style="position:relative;"><a href="/firmware"><article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-06/firmware_btn.png" width="270" height="80" alt="Firmware Прошивки" loading="lazy" /></div>
+      
+  </article></a><p><a style="color:#fff;" href="/firmware"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Прошивки</span></a></p></div><div class="uk-animation-toggle" style="position:relative;"><a href="/update"><article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-06/update_btn.png" width="270" height="80" alt="Update Обновление" loading="lazy" /></div>
+      
+  </article></a><p><a style="color:#fff;" href="/update"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Обновления</span></a></p></div><div class="uk-animation-toggle" style="position:relative;"><a href="/web"><article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-06/web_btn.png" width="270" height="80" alt="Web Веб Интернет" loading="lazy" /></div>
+      
+  </article></a><p><a style="color:#fff;" href="/web"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Web</span></a></p></div><div class="uk-animation-toggle" style="position:relative;"><a href="/network"><article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-06/network_btn.png" width="270" height="80" alt="Network Сеть" loading="lazy" /></div>
+      
+  </article></a><p><a style="color:#fff;" href="/network"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Сеть</span></a></p></div><div class="uk-animation-toggle" style="position:relative;"><a href="/mail"><article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2023-08/mail_btn.png" width="270" height="80" alt="Mail" loading="lazy" /></div>
+      
+  </article></a><p><a style="color:#fff;" href="/mail"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Почта</span></a></p></div><div class="uk-animation-toggle" style="position:relative;"><a href="/storage"><article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2023-08/storage_btn.png" width="270" height="80" alt="HDD storage" loading="lazy" /></div>
+      
+  </article></a><p><a style="color:#fff;" href="/storage"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Хранилище</span></a></p></div></div>
+      
+      </div>
+  <div id="vkobzorkommentariev" class="uk-margin">
+    
+          <h2>Комментарии</h2>
+        
+          
+            <div class="uk-margin"><div id="vk_comments_browse"> </div>
+<script type="text/javascript">
+<!--//--><![CDATA[// ><!--
+
+<!--//--><![CDATA[// ><!--
+
+  window.onload = function () {
+    VK.init({apiId: 7181531, onlyWidgets: true});
+    VK.Widgets.CommentsBrowse('vk_comments_browse', {width: 200, limit: 5, mini: 1, norealtime: 1});
+  }
+
+//--><!]]]]><![CDATA[>
+
+//--><!]]>
+</script></div>
+      
+      </div>
+  <div id="brendy" class="uk-margin">
+    
+          <h2>Бренды</h2>
+        
+          
+            <div class="uk-margin"><div class="uk-animation-toggle" style="position:relative;"><a href="/hpe" style="color:#fff;">
+<article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-09/hpe_btn.png" width="270" height="80" alt="HPE" loading="lazy" /></div>
+      
+  </article></a><a href="/hpe" style="color:#fff;"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">HPE</span></a></div>
+
+<div class="uk-animation-toggle" style="position:relative;"><a href="/supermicro" style="color:#fff;">
+<article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-09/supermicro_btn_1.png" width="270" height="80" alt="Supermicro" loading="lazy" /></div>
+      
+  </article></a><a href="/supermicro" style="color:#fff;"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Supermicro</span></a></div>
+
+<div class="uk-animation-toggle" style="position:relative;"><a href="/dell" style="color:#fff;">
+<article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-09/dell_btn.png" width="270" height="80" alt="Dell" loading="lazy" /></div>
+      
+  </article></a><a href="/dell" style="color:#fff;"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Dell</span></a></div>
+
+<div class="uk-animation-toggle" style="position:relative;"><a href="/cisco" style="color:#fff;">
+<article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-09/cisco_btn.png" width="270" height="80" alt="Cisco" loading="lazy" /></div>
+      
+  </article></a><a href="/cisco" style="color:#fff;"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Cisco</span></a></div>
+
+<div class="uk-animation-toggle" style="position:relative;"><a href="/samsung" style="color:#fff;">
+<article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-09/samsung_btn.png" width="270" height="80" alt="Samsung" loading="lazy" /></div>
+      
+  </article></a><a href="/samsung" style="color:#fff;"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Samsung</span></a></div>
+
+<div class="uk-animation-toggle" style="position:relative;"><a href="/vmware" style="color:#fff;">
+<article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-09/vmware_btn_1.png" width="270" height="80" alt="VMware" loading="lazy" /></div>
+      
+  </article></a><a href="/vmware" style="color:#fff;"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">VMware</span></a></div>
+
+<div class="uk-animation-toggle" style="position:relative;"><a href="/broadcom" style="color:#fff;">
+<article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-09/broadcom_btn_0.png" width="270" height="80" alt="Broadcom" loading="lazy" /></div>
+      
+  </article></a><a href="/broadcom" style="color:#fff;"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Broadcom</span></a></div>
+
+<div class="uk-animation-toggle" style="position:relative;"><a href="/huawei" style="color:#fff;">
+<article><div class="uk-margin">  <img src="/sites/internet-lab.ru/files/2022-09/huawei_btn_2.png" width="270" height="80" alt="Huawei" loading="lazy" /></div>
+      
+  </article></a><a href="/huawei" style="color:#fff;"><span class="uk-animation-slide-left-small uk-position-right uk-overlay-primary uk-flex uk-flex-center uk-flex-middle uk-link-toggle uk-margin-remove" style="width:60%;">Huawei</span></a></div>
+</div>
+      
+      </div>
+
+  </div>
+
+        </aside>
+          </div>
+  </div>
+
+      <footer role="contentinfo">
+      <div class="uk-container uk-margin-top">
+          <div id="region--footer" class="region region-footer">
+    <nav role="navigation" aria-labelledby="uikit-blog-account-menu-menu" id="uikit-blog-account-menu">
+            
+  <h2 class="visually-hidden" id="uikit-blog-account-menu-menu">Меню учётной записи пользователя</h2>
+  
+
+        <div>
+                  <ul class="uk-subnav">
+                  <li>
+            <a href="/contact" data-drupal-link-system-path="contact">Контакт</a>
+                      </li>
+                  <li>
+            <a href="/about" title="Информация о нас" data-drupal-link-system-path="node/5">О сайте</a>
+                      </li>
+                  <li>
+            <a href="/terms_of_use" title="Пользовательское соглашение и условия использования материалов сайта" data-drupal-link-system-path="node/1152">Соглашение</a>
+                      </li>
+                  <li>
+            <a href="/pdn" title="Политика обработки ПДн" data-drupal-link-system-path="node/3362">ПДН</a>
+                      </li>
+                  <li>
+            <a href="/oferta" title="Договоры публичной оферты" data-drupal-link-system-path="node/3401">Договоры</a>
+                      </li>
+                  <li>
+            <a href="/search" title="Найти на сайте" data-drupal-link-system-path="search">Поиск</a>
+                      </li>
+                  <li>
+            <a href="/rss.xml" data-drupal-link-system-path="rss.xml">RSS</a>
+                      </li>
+                  <li>
+            <a href="/user/login" data-drupal-link-system-path="user/login">Войти</a>
+                      </li>
+              </ul>
+      
+
+  </div>
+
+  </nav>
+  <div id="totop" class="block block-block-content block-block-contentbb820834-e926-40a5-9f6a-76753570f180">
+    
+        
+
+          
+            <div class="uk-margin"><style>
+  .ilabtotop { position: fixed;  left: 30px; bottom:20px; display: flex; visibility: hidden; opacity: 0; transition: opacity 0.5s linear, visibility 0.5s linear; }
+  .ilabtotop.show { opacity: 1; visibility: visible; }
+</style>
+
+<script>
+function ilabbacktotoper() {
+  hh = document.documentElement.scrollTop || document.body.scrollTop;
+  ww = document.documentElement.scrollWidth || document.body.scrollWidth;
+  if (hh > 200 && ww > 800) {
+    document.querySelector('.ilabtotop ').classList.add('show');
+  }  else {
+    document.querySelector('.ilabtotop ').classList.remove('show');
+  }
+ };
+window.onscroll = ilabbacktotoper;
+window.onresize = ilabbacktotoper;
+</script>
+
+<a href="#" uk-totop uk-scroll class="ilabtotop" id="ilabtotop"></a>
+</div>
+      
+      </div>
+  <div id="soglasiecookie" class="block block-block-content block-block-contenta776ef13-75bc-4137-b8a4-2e8f8eaa7079">
+    
+        
+
+          
+            <div class="uk-margin"><style>
+.warningCookie {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	display: none;
+	justify-content: center;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.warningCookie--active {
+	display: flex;
+}
+
+.warning__text {
+	margin-right: 30px;
+}
+
+.warning__read {
+	display: block;
+	margin-left: 15px;
+}
+</style>
+<div class="warningCookie warningCookie--active uk-background-muted uk-padding-small uk-animation-slide-bottom-small uk-text-small">
+	<div class="warning__text">
+        Продолжая пользоваться сайтом, вы даете согласие на <a href="/pdn_cookies">использование файлов cookie</a>.
+        <a class="uk-button uk-button-primary uk-margin-left warning__apply" style="width:150px;" href="#modal-weather" uk-toggle="">Согласен</a>
+    </div>  
+</div>
+</script>
+<script type="text/javascript">
+	const container = document.querySelector(".warningCookie");
+    if (document.cookie.indexOf("warningCookie") != -1) {
+		container.classList.remove("warningCookie--active");
+	}
+	if (document.querySelector(".warningCookie")) {
+	  const apply = container.querySelector(".warning__apply");
+	  apply.addEventListener("click", () => {
+	    container.classList.remove("warningCookie--active");
+	    document.cookie = "warningCookie=true; max-age=2592000; path=/";
+	  });
+	};
+</script></div>
+      
+      </div>
+  <div id="yandeksmetrika" class="block block-block-content block-block-content746a21b0-0b6e-47e2-aab4-1395e1b520b9">
+    
+        
+
+          
+            <div class="uk-margin"><!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+<!--//--><![CDATA[// ><!--
+
+<!--//--><![CDATA[// ><!--
+
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+   ym(47799946, "init", {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true
+   });
+
+//--><!]]]]><![CDATA[>
+
+//--><!]]>
+</script><noscript><div><a href="https://mc.yandex.ru/watch/47799946" class="colorbox" data-colorbox-gallery="ckeditor-colorbox-inline"><img src="https://mc.yandex.ru/watch/47799946" style="position:absolute; left:-9999px;" alt="" /></a></div></noscript>
+<!-- /Yandex.Metrika counter --></div>
+      
+      </div>
+
+  </div>
+
+      </div>
+    </footer>
+  
+      <div id="offcanvas" uk-offcanvas>
+        <div id="region--offcanvas" class="region region-offcanvas uk-offcanvas-bar">
+    <nav role="navigation" aria-labelledby="uikit-blog-main-menu-offcanvas-menu" id="uikit-blog-main-menu-offcanvas">
+            
+  <h2 class="visually-hidden" id="uikit-blog-main-menu-offcanvas-menu">Основная навигация</h2>
+  
+
+        
+        
+    <ul class="uk-nav uk-nav-default uk-nav-parent-icon" uk-nav>
+                        <li>
+                      <a href="/windows" class="uk-button-text" data-drupal-link-system-path="taxonomy/term/6">Windows</a>
+                                  </li>
+                        <li>
+                      <a href="/linux" class="uk-button-text" data-drupal-link-system-path="taxonomy/term/11">Linux</a>
+                                  </li>
+                        <li>
+                      <a href="/virtual" class="uk-button-text" data-drupal-link-system-path="taxonomy/term/104">Virt</a>
+                                  </li>
+                        <li>
+                      <a href="/soft" class="uk-button-text" data-drupal-link-system-path="taxonomy/term/26">Soft</a>
+                                  </li>
+                        <li>
+                      <a href="/hard" class="uk-button-text" data-drupal-link-system-path="taxonomy/term/52">Hard</a>
+                                  </li>
+                        <li>
+                      <a href="/firmware" class="uk-button-text" data-drupal-link-system-path="taxonomy/term/28">FW</a>
+                                  </li>
+                        <li>
+                      <a href="/tools" class="uk-button-text" data-drupal-link-system-path="node/221">Tools</a>
+                                  </li>
+                        <li>
+                      <a href="/rubric" class="uk-button-text" data-drupal-link-system-path="rubric">Ещё…</a>
+                                  </li>
+        </ul>
+
+  
+
+
+  </nav>
+
+  </div>
+
+    </div>
+  </div>
+
+  </div>
+
+    
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","scriptPath":null,"pathPrefix":"","currentPath":"node\/2373","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"ru"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"colorbox":{"opacity":"0.85","current":"{current} \u0438\u0437 {total}","previous":"\u00ab \u041f\u0440\u0435\u0434\u044b\u0434\u0443\u0449\u0438\u0439","next":"\u0421\u043b\u0435\u0434\u0443\u044e\u0449\u0438\u0439 \u00bb","close":"\u0417\u0430\u043a\u0440\u044b\u0442\u044c","maxWidth":"98%","maxHeight":"98%","fixed":true,"mobiledetect":true,"mobiledevicewidth":"480px"},"statistics":{"data":{"nid":"2373"},"url":"\/core\/modules\/statistics\/statistics.php"},"uikit_tooltips":"true","uikit_tooltip_options":{"pos":"top","offset":"0","animation":"uk-animation-scale-up","duration":"100","delay":"0","cls":"uk-active"},"ajaxTrustedUrl":{"\/search":true},"user":{"uid":0,"permissionsHash":"00f661fad6e2bf1d79e5bc22adaff80da8228efc379c1f884629b2bbea49a4e4"}}</script>
+<script src="/core/assets/vendor/jquery/jquery.min.js?v=3.6.3"></script>
+<script src="/core/misc/polyfills/element.matches.js?v=9.5.11"></script>
+<script src="/core/assets/vendor/once/once.min.js?v=1.0.1"></script>
+<script src="/sites/internet-lab.ru/files/languages/ru_6wlrzAXhdF4oPWlzktx6R6znbTtIna1J4KvjbolpltY.js?tgvo2m"></script>
+<script src="/core/misc/drupalSettingsLoader.js?v=9.5.11"></script>
+<script src="/core/misc/drupal.js?v=9.5.11"></script>
+<script src="/core/misc/drupal.init.js?v=9.5.11"></script>
+<script src="/libraries/colorbox/jquery.colorbox-min.js?v=9.5.11"></script>
+<script src="/modules/contrib/colorbox/js/colorbox.js?v=9.5.11"></script>
+<script src="/modules/contrib/colorbox/styles/default/colorbox_style.js?v=9.5.11"></script>
+<script src="/modules/contrib/colorbox_inline/js/colorbox_inline.js?tgvo2m"></script>
+<script src="//cdn.jsdelivr.net/npm/uikit@3.6.22/dist/js/uikit.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/uikit@3.6.22/dist/js/uikit-icons.min.js"></script>
+<script src="/themes/contrib/uikit/js/uikit.theme.js?v=9.5.11"></script>
+<script src="/themes/uikit_blog/js/uikit_blog.theme.js?v=9.5.11"></script>
+<script src="/core/modules/statistics/statistics.js?v=9.5.11"></script>
+
+  </body>
+</html>

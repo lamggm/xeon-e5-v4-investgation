@@ -1,0 +1,630 @@
+               An Energy Efficiency Feature Survey of the
+                        Intel Haswell Processor
+
+              Daniel Hackenberg, Robert Schöne, Thomas Ilsche, Daniel Molka, Joseph Schuchart, Robin Geyer
+                            Center for Information Services and High Performance Computing (ZIH)
+                                   Technische Universität Dresden – 01062 Dresden, Germany
+       Email: {daniel.hackenberg, robert.schoene, thomas.ilsche, daniel.molka, joseph.schuchart, robin.geyer}@tu-dresden.de
+
+    Abstract—The recently introduced Intel Xeon E5-1600 v3 and                       uncore design. Table I details the major differences. Decode
+E5-2600 v3 series processors–codenamed Haswell-EP–implement                          and retirement stay a 4-wide superscalar design. However,
+major changes compared to their predecessors. Among these                            the execution and out-of-order resources have been increased
+changes are integrated voltage regulators that enable individual                     significantly in order to extract more instruction parallelism.
+voltages and frequencies for every core. In this paper we analyze                    The ISA extensions AVX2 (256 bit integer SIMD instructions)
+a number of consequences of this development that are of utmost                      and fused multiply-add (FMA) significantly increase the the-
+importance for energy efficiency optimization strategies such as                     oretical peak performance. Two AVX or FMA operations can
+dynamic voltage and frequency scaling (DVFS) and dynamic                             be issued per cycle, except for AVX additions [2, Table 2-
+concurrency throttling (DCT). This includes the enhanced RAPL                        1], which creates a subtle optimization potential for addition-
+implementation and its improved accuracy as it moves from
+                                                                                     intense codes [3, Section 10.14]. To provide the execution units
+modeling to actual measurement. Another fundamental change is
+that every clock speed above AVX frequency–including nominal                         with enough data, the L1D and L2 cache bandwidths have also
+frequency–is opportunistic and unreliable, which vastly decreases                    been doubled. Furthermore, the integrated memory controller
+performance predictability with potential effects on scalability.                    (IMC) of the Haswell-EP line (Xeon E5-nnnn v3) supports
+Moreover, we characterize significantly changed p-state transition                   DDR4 which increases the memory bandwidth as well.
+behavior, and determine crucial memory performance data.
+                                                                                         Similar to the predecessors Nehalem-EX [7], Sandy
+               I.   I NTRODUCTION AND M OTIVATION                                    Bridge-EP [8], and Ivy Bridge-EP/EX [9], a ring interconnect
+                                                                                     is used for on-chip communication. Haswell-EP [10] proces-
+    Intel processors code named “Haswell” are the first x86
+                                                                                     sors are available with 4 to 18 cores. Three different dies cover
+processors that include on-die fully integrated voltage reg-
+                                                                                     this range: The 8-core die (4/6/8 core units) uses a single
+ulators (FIVR [1]). Moreover, the server processors (E5-
+                                                                                     bidirectional ring to connect the cores and uncore components.
+1600 v3 and E5-2600 v3) include one voltage regulator per
+                                                                                     The 12-core die (10/12 core units) consists of an 8-core and a
+processor core, which enables fine-grained p-states. Also other
+                                                                                     4-core partition (see Figure 1a). The 18-core die (14/16/18
+features have been improved in core and uncore design for the
+                                                                                     core units) consists of two bidirectional rings, one with 8
+Haswell processor generation. All these innovations have to be
+                                                                                     and one with 10 cores (see Figure 1b). Each partition has an
+understood to make optimal use of the processors in terms of
+                                                                                     integrated memory controller (IMC) for two memory channels.
+energy-efficient computing.
+                                                                                     The rings are connected via queues to enable data transfers
+    In this paper we cover a broad range of details and low-                         between the partitions. However, in the default configuration
+level benchmarks to provide researchers with fundamental un-                         this complexity is not exposed to software.
+derstanding about the Intel Haswell processor generation. The
+paper is structured as follows: We describe micro-architectural
+improvements, new energy efficiency features, and innova-                                  Microarchitecture       Sandy Bridge-EP            Haswell-EP
+tive frequency specifications in Section II. Our specific test                             References              [4];[2, Section 2.2]        [5];[2, Section 2.1]
+system is detailed in Section III. We validate the internal                                Decode                                   4(+1) x86/cycle
+energy measurement mechanism in Section IV and analyze the                                 Allocation queue        28/thread                   56
+                                                                                           Execute                 6 micro-ops/cycle           8 micro-ops/cycle
+transparent hardware settings for uncore and AVX frequencies                               Retire                                  4 micro-ops/cycle
+ins Section V. In Section VI, we explain how fast Haswell                                  Scheduler entries       54                          60
+processors can change between ACPI performance and power                                   ROB entries             168                         192
+                                                                                           INT/FP register file    160/144                     168/168
+states. We describe how concurrency and frequency changes                                  SIMD ISA                AVX                         AVX2
+influence L3 and main memory bandwidths in Section VII.                                    FPU width               2×256 Bit (1 add, 1 mul)    2×256 Bit FMA
+Finally, we describe how we maximize the power consumption                                 FLOPS/cycle (double)    8                           16
+                                                                                           Load/store buffers      64/36                       72/42
+of the processors under test.                                                              L1D accesses            2×16 byte load +            2×32 Byte load +
+                                                                                           per cycle               1×16 byte store             1×32 Byte store
+        II.    H ASWELL A RCHITECTURE AND F EATURES                                        L2 bytes/cycle          32                          64
+                                                                                           Supported memory        4×DDR3-1600                 4×DDR4-2133
+A. Microarchitecture                                                                       DRAM bandwidth          up to 51.2 GB/s             up to 68.2 GB/s
+                                                                                           QPI speed               8 GT/s (32 GB/s)            9.6 GT/s (38.4 GB/s)
+    Compared to the previous Sandy/Ivy Bridge generation [2,                              TABLE I.        C OMPARISON OF S ANDY B RIDGE AND H ASWELL
+Section 2.2], the Intel Haswell microarchitecture [2, Sec-                                                        MICROARCHITECTURE
+tion 2.1] implements several enhancements in the core and
+©2015 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media, including
+reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or
+reuse of any copyrighted component of this work in other works. This paper has been published in the Proceedings of the 2015 IEEE International
+Parallel and Distributed Processing Symposium Workshop (IPDPSW), pp.896-904, DOI:10.1109/IPDPSW.2015.70
+                                                                                                                                                                                            18-Core Haswell-EP package
+                                                                             12-Core Haswell-EP package
+                                                                                                                                                              18-Core Die
+                                                         12-Core Die
+
+                                                                                                                    QPI                                          Queue
+                 QPI                                        Queue                                                                                                                                                 Core
+                                                                                                                                                                                                 L3       L2 L1
+                                                                                                                            PCI Express                          Queue                                             12
+                         PCI Express                        Queue
+            Core                                         Core   Core                                           Core                                         Core     Core                                         Core
+                 L1 L2   L3             L3       L2 L1               L1 L2         L3                               L1 L2   L3             L3         L2 L1               L1 L2   L3             L3       L2 L1
+             3                                            4      11                                             3                                            4        11                                           13
+
+            Core                                         Core   Core                                           Core                                           Core   Core                                         Core
+                 L1 L2   L3             L3       L2 L1               L1 L2         L3                               L1 L2   L3             L3         L2 L1               L1 L2   L3             L3       L2 L1
+             2                                            5      10                                             2                                              5      10                                           14
+
+            Core                                         Core   Core                                           Core                                           Core   Core                                         Core
+                 L1 L2   L3             L3       L2 L1               L1 L2         L3                               L1 L2   L3             L3         L2 L1               L1 L2   L3             L3       L2 L1
+             1                                            6      9                                              1                                              6      9                                            15
+
+            Core                                         Core   Core                                           Core                                           Core   Core                                         Core
+                 L1 L2   L3             L3       L2 L1               L1 L2         L3                               L1 L2   L3             L3         L2 L1               L1 L2   L3             L3       L2 L1
+             0                                            7      8                                              0                                              7      8                                            16
+
+                                                            Queue                                                                                                Queue                                            Core
+                                                                                                                                                                                                 L3       L2 L1
+                                                            Queue                                                                                                Queue                                             17
+
+
+
+                                  IMC                                                       IMC                                      IMC                                                   IMC
+
+
+
+
+                         DDR4 A         DDR4 B                                     DDR4 C         DDR4 D                    DDR4 A         DDR4 B                                 DDR4 C         DDR4 D
+
+
+                                        (a) 12 core Haswell-EP                                                                                      (b) 18 core Haswell-EP
+Fig. 1. Haswell-EP implementations with partitioned ring interconnect [6]. The 12-core die (left) is used for 10-core and 12-core units. The 18-core die (right)
+is used for 14, 16, and 18-core units.
+
+
+B. Voltage Regulators                                                                                      D. Per-Core P-States and Uncore Frequency
+    The Intel Haswell-EP processors include multiple fully                                                     The FIVRs (see Section II-B) in Haswell-EP provide
+integrated voltage regulators (FIVR [1]). A mainboard voltage                                              individual voltages for every core. This enables per-core p-
+regulator (MBVR) is still needed, but only three1 voltage                                                  states (PCPS) [14] instead of one p-state for all cores as in
+lanes are attached to the processor [11, Section 2.1]: processor                                           previous products. The finer granularity of voltage and fre-
+VCCin , DRAM channels 0 and 1 VCCD 01 , and DRAM                                                           quency domains enables energy-aware runtimes and operating
+channels 2 and 3 VCCD 23 . The processor controls the input                                                systems to lower the power consumption of single cores while
+voltage by sending serial voltage ID (SVID) signals to the                                                 keeping the performance of other cores at a high level.
+MBVR, which then regulates VCCin accordingly. As with                                                          Another new feature, uncore frequency scaling (UFS),
+previous processors, the MBVR supports three different power                                               enables the processor to control the frequency of the uncore
+states which are activated by the processor according to the                                               components (e.g., last level caches) independently of the core
+estimated power consumption [11, Section 2.2.9].                                                           frequencies. Previous Intel processor generations used either a
+                                                                                                           fixed uncore frequency (Nehalem-EP and Westmere-EP) or a
+C. Performance and Energy Bias Hint                                                                        common frequency for cores and uncore (Sandy Bridge-EP and
+                                                                                                           Ivy Bridge-EP). The uncore frequency has a significant impact
+    The Performance and Energy Bias Hint (also referred to                                                 on on-die cache-line transfer rates as well as on memory
+as energy performance bias – EPB) influences the selection of                                              bandwidth. According to the respective patent [15], the uncore
+the processor’s operating frequencies. It can be set to optimal                                            frequency depends on the stall cycles of the cores, the EPB
+performance (performance), low power (energy saving), or                                                   of the cores, and c-states. By default it is set by hardware and
+a balanced approach which considers both (balanced). The                                                   can be specified via the MSR UNCORE_RATIO_LIMIT [16].
+EPB setting can be changed by writing the configuration into                                               However, neither the actual number of this MSR nor the
+4 bits of a model-specific register (MSR). However only 3                                                  encoded information is available.
+of the possible 16 settings are defined. A setting of 0, 6,
+and 15 can be used for performance, balanced, and energy                                                   E. Energy-Efficient Turbo
+saving, respectively. According to our measurements, other
+settings are mapped to balanced (1-7) and energy saving (8-                                                     High turbo frequencies—typically only limited by power or
+14). In [12, Table 2], Intel describes different mappings with                                             thermal constraints—tend to hurt energy efficiency, especially
+more categories.                                                                                           if the performance increase is negligible. The energy-efficient
+                                                                                                           turbo (EET) feature [17] attempts to reduce the usage of turbo
+    Even though EPB has been introduced with earlier proces-                                               frequencies that do not significantly increase the performance.
+sors, it plays a more important role in the Haswell-EP micro-                                              EET monitors the number of stall cycles and uses this informa-
+architecture. It is used by several energy efficiency features.                                            tion as well as the EPB setting (see II-C) to select a frequency
+Both uncore frequency scaling (UFS, see II-D) and energy-                                                  that is predicted to be optimal. However, the monitoring
+efficient turbo (EET, see II-E) partly base their frequency                                                mechanism polls the stall data only sporadically (the patent
+decisions on the EPB setting, which can be selected in the                                                 lists a period of 1 ms [17, Table 4.8]). Therefore, EET may
+BIOS and via software tools [13, Section 14.3.4],[12]. When                                                impair performance and energy efficiency of workloads that
+setting EPB to performance, turbo mode will be active even                                                 change their characteristics at an unfavorable rate.
+when the base frequency is selected.
+
+  1 compared to five voltage lanes on previous products
+F. AVX Frequencies                                                            Processor                               2x Intel Xeon E5-2680 v3
+                                                                              Frequency range (selectable p-states)   1.2 – 2.5 GHz
+    Another feature that has been added to provide system                     Turbo frequency                         up to 3.3 GHz
+                                                                              AVX base frequency                      2.1 GHz
+stability are AVX frequencies, which are activated when 256-                  Energy perf. bias                       balanced
+bit wide AVX instructions are used. The Haswell CPU family                    Energy-efficient turbo (EET)            enabled
+uses a lower clock frequency for workloads with substantial                   Uncore frequency scaling (UFS)          enabled
+                                                                              Per-core p-states (PCPS)                enabled
+amounts of AVX instructions. According to [18], the workflow
+                                                                              Idle power (fan speed set to maximum)   261.5 Watt
+of AVX frequency transitions is as follows:                                   Power meter                             ZES LMG 450 [19]
+                                                                              Accuracy                                0.07 % + 0.23 W
+   •      AVX instructions draw more current and higher volt-
+          age is needed to sustain operating conditions                                    TABLE II.         T EST SYSTEM DETAILS
+
+   •      The core signals the Power Control Unit (PCU) to
+          provide additional voltage and slows the execution of
+          AVX instructions                                               On Haswell-EP, RAPL covers power domains for package
+                                                                     and DRAM. The power domain for core consumption (PP0)
+   •      To maintain the limits of the thermal design power         is not supported on Haswell-EP. It is important to note that
+          (TDP), the increasing voltage may cause a drop in          the DRAM energy consumption for Haswell-EP should not be
+          clock frequency                                            calculated based on the information given in [13, Section 14.9],
+   •      The PCU signals that the voltage has been adjusted         but with the energy unit given in [21, Section 5.3.3] instead:
+          and core returns to full execution throughput              “ENERGY UNIT for DRAM domain is 15.3 µJ.” Although
+                                                                     this reference only describes measuring DRAM RAPL via
+   •      The PCU returns to regular (non-AVX) operating             the PCI uncore registers, the energy unit is apparently also
+          mode 1 ms after AVX instructions are completed             valid for the RAPL MSRs. Using the information provided
+    Multiple new frequencies are defined, e.g., AVX base and         in [13] would result in unreasonable high values for DRAM
+AVX max all core turbo. The former defines the minimal               power consumption. While RAPL DRAM mode 0 may still be
+frequency that is guaranteed when running AVX workloads.             available in a system’s BIOS, only RAPL DRAM mode 1 is
+The latter is the maximal frequency that will be provided            supported in Haswell-EP. Using DRAM mode 0 will result in
+for AVX workloads that use all cores. Further, AVX turbo             unspecified behavior. Our experiments show a high precision
+frequencies are defined for various core counts [10, Table 3].       of the readings obtained in DRAM mode 1.
+Every frequency above AVX base, (even the base frequency)                To verify the energy measurements, we run several micro-
+can be considered turbo and is potentially limited by the TDP.       benchmarks in different threading configurations. To avoid
+   On our test system, AVX base is defined as 2.1 GHz.               interference effects, e.g., due to time synchronization, we use
+The AVX turbo frequencies are between 2.8 and 3.1 GHz,               the average power consumption of a constant load during
+depending on the number of active cores on a processor.              four seconds. Our reference measurement is done at a dif-
+                                                                     ferent domain (AC power) and therefore also includes other
+                  III.   T EST S YSTEM S ETUP                        consumers such as fans, power supply losses, and mainboard
+                                                                     voltage regulators. The setup is designed to keep the power
+    For our experimental evaluation we use a bullx R421 E4           consumption of other components in the system constant, e.g.,
+compute node with a Supermico X10DRG-H mainboard and                 by using constant fan speeds and avoiding any I/O during the
+two Intel Xeon E5-2680 v3 processors (see Table II). We              test. The power supply losses are likely to be nonlinear.
+experimentally discovered that the cores’ voltages for a given
+p-state differ on the two processors. On average, the cores of           If RAPL measurements were perfect, it could be expected
+the second processor have a higher voltage than the cores of         that the reference measurement values are a single continuous
+the first processor. The first processor also appears to use lower   function of RAPL package + DRAM values. For previous gen-
+sustained turbo frequencies, possibly due to thermal reasons.        erations of modeled RAPL values, we have observed different
+                                                                     functions depending on the benchmark type [20]. On Sandy
+    We use a calibrated LMG450 power meter [19] by ZES               Bridge-EP, a bias towards certain workloads can be noted (see
+ZIMMER for our reference power measurements. It provides             Figure 2a). In contrast, the results for the Haswell-EP system
+AC power consumption data for the full node at 20 Sa/s.              with RAPL DRAM mode 1 (see Figure 2b) shows an almost
+Internally it samples the voltage and current at a substantially     perfect correlation to the AC reference measurement that can
+higher rate to achieve its accuracy.                                 be approximated with a quadratic fit.2 This is a significant
+                                                                     improvement compared to RAPL on previous processor gen-
+    IV.    Q UALITY OF RAPL ENERGY MEASUREMENTS                      erations. Due to the different reference domain, the absolute
+    The RAPL (running average power limiting) interface              calibration of RAPL cannot be confirmed. The remaining
+describes model specific registers (MSRs) that can be read           deviation of measurement samples from the quadratic fit is
+for obtaining energy consumption information for different           below 3 W and well within the influences of our measurement
+components such as the processor package and DRAM. The               setup. We observed similarly good results on a Haswell-HE
+raw energy values from these registers have to be multiplied         platform, also benefiting from the availability of the DRAM
+by an energy unit (listed in another MSR) to compute the             domain in contrast to previous generation desktop platforms.
+correct information. With the introduction of FIVRs, the RAPL
+measurements are becoming more reliable.                               2 P               2                                 2
+                                                                             AC = 0.0003PRAP L /W +1.097∗PRAP L +225.7W , R > 0.9998.
+                          250                                                                                                          300
+                                       idle                                                                                                           idle
+                                       sinus                                                                                                          sinus
+                                       busy wait                                                                                       250            busy wait
+                          200
+                                       memory                                                                                                         memory
+                                       compute                                                                                                        compute
+
+
+
+RAPL package + DRAM (W)                                                                                      RAPL package + DRAM (W)
+                                       dgemm                                                                                           200            dgemm
+                          150          sqrt                                                                                                           sqrt
+                                       linear fit                                                                                      150            quadratic fit
+                          100
+                                                                                                                                       100
+
+                           50
+                                                                                                                                        50
+
+                           0                                                                                                             0
+                            0          50        100       150     200         250      300         350                                  200      250           300         350    400     450         500    550   600
+                                                          LMG450 AC (W)                                                                                                        LMG450 AC (W)
+                                                    (a) Sandy Bridge-EP                                                                                                     (b) Haswell-EP
+ Fig. 2. Comparison of power measurements with RAPL (package + DRAM, sum of two sockets) on Sandy-Bridge EP [20] and Haswell-EP versus total
+ system power consumption (AC) measured with a high-accuracy power meter. Note that the different x-axis ranges are due to the full speed fan settings on the
+ Haswell-EP system which does not affect RAPL accuracy.
+
+
+            V.                  T RANSPARENT F REQUENCY S CALING M ECHANISMS                                 B. AVX Frequencies and TDP Limitations
+
+ A. Uncore Frequency                                                                                             With the introduction of the AVX base frequency, the
+                                                                                                             turbo mode concept has been extended significantly. While
+     As described in Section II-D, the uncore frequency is set                                               the turbo mode of previous processor generations has been
+ transparently for operating system and user. We therefore de-                                               the only setting that provided an opportunistic performance
+ termine the uncore frequency bounds of our test system using                                                gain under certain thermal and power consumption conditions,
+ benchmarks. To get a lower bound for uncore frequencies, we                                                 now all frequencies above AVX base–including the nominal
+ execute a benchmark that does not access any memory. We run                                                 frequency–must be considered opportunistic. To evaluate the
+ a while(1)-loop on one core of the system and measure                                                       practical performance impact of this novelty we use the
+ the uncore frequency3 on both uncores using LIKWID [22]                                                     stress test FIRESTARTER [23] with active turbo mode and
+ for 10 seconds. Additionally, we change the core frequencies                                                Hyper-Threading (2 threads per core). The advantages of
+ to examine whether these influence the uncore frequencies as                                                FIRESTARTER for this test is that it reliably reaches the
+ well. The results are presented in Table III. They indicate                                                 TDP limit, needs no thread synchronization, and provides a
+ that uncore frequencies–in addition to EPB and stall cycles–                                                highly constant workload. We sample core and uncore cycles,
+ depend on the core frequency of the fastest active core on                                                  instructions, and RAPL values for both processors once per
+ the system. Moreover, the uncore frequency is also a target of                                              second via LIKWID [22] on one core per processor (the
+ power limitations.                                                                                          other cores of the processor use the same frequency). We
+                                                                                                             use 50 samples to calculate a median for uncore frequency,
+     The upper bound for the uncore frequency in memory-                                                     core frequency and instructions per second. The resulting
+ stall scenarios is 3.0 GHz on our system, also for lower core                                               performance characteristics are listed in Table IV.
+ frequencies.
+                                                                                                                 The RAPL package consumption (not listed) indicates that
+     Our analysis also shows that the uncore clock is halted                                                 both processors are limited by their TDP for all frequency
+ when a processor goes into deep package sleep state (PC-3/PC-                                               settings at or above 2.2 GHz. As stated in Section III, processor
+ 6). However, these states are not used when there is still any                                              0 is less efficient than processor 1 in our test system. Therefore,
+ core active in the system—even if this core is located on the                                               frequencies and instructions per second (IPS) are higher on
+ other processor.                                                                                            processor 1. When disabling turbo mode, core and uncore
+                                                                                                             frequency increase slightly. When reducing the core frequen-
+                                                                                                             cies setting from 2.4 to 2.3, 2.2, and 2.1 GHz, both processor
+                  3 UNCORE_CLOCK:UBOXFIX                                                                     slightly decrease their core frequency and use the available
+
+                                 Core frequency setting [GHz]               Turbo      2.5    2.4     2.3   2.2                         2.1     2.0       1.9         1.8    1.7   1.6   1.5     1.4    1.3   1.2
+                                 Active processor uncore frequency [GHz]    3.0        2.2*   2.1     2.0   1.9                         1.8    1.75      1.65         1.6    1.5   1.4   1.3     1.2    1.2   1.2
+                                 Passive processor uncore frequency [GHz]   2.9-3.0*   2.1*   2.0     1.9   1.8                         1.7    1.65      1.55         1.5    1.4   1.2   1.2     1.2    1.2   1.2
+
+                            TABLE III.         U NCORE FREQUENCIES IN A SINGLE THREADED NO MEMORY STALLS SCENARIO WHERE THE THREAD RUNS ON PROCESSOR 0
+                                                                          (*): 3.0 GH Z IF EPB IS SET TO PERFORMANCE
+                                  Core frequency setting [GHz]                  Turbo        2.5     2.4      2.3      2.2     2.1
+                                  Measured core frequency processor 0 [GHz]      2.30       2.31    2.31     2.27     2.19    2.09
+                                  Measured core frequency processor 1 [GHz]      2.32       2.35    2.35     2.28     2.18    2.09
+                                  Measured uncore frequency processor 0 [GHz]    2.33       2.34    2.34     2.46     2.80    3.00
+                                  Measured uncore frequency processor 1 [GHz]    2.35       2.37    2.37     2.58     2.86    3.00
+                                  Measured GIPS processor 0                      3.55       3.56    3.56     3.58     3.58    3.51
+                                  Measured GIPS processor 1                      3.58       3.60    3.60     3.62     3.59    3.52
+
+    TABLE IV.      P ERFORMANCE OF FIRESTARTER WITH DIFFERENT FREQUENCIES . W HEN REDUCING THE CORE FREQUENCY TO 2.3 GH Z , THE
+           AVAILABLE HEADROOM IS USED TO INCREASE THE UNCORE FREQUENCIES WHICH ENHANCES THE PERFORMANCE IN TERMS OF IPS.
+
+
+
+
+thermal budget to increase the uncore frequencies. For 2.1 GHz                                 counters via the Linux perf events subsystem for a
+and slower, both processors use less than 120 W (according                                     20 µs busy-wait loop.
+to RAPL) which prevents all throttling: the measured core
+frequency then equals the set core frequency, and the uncore                            •      We change the confidence level from 95% to 99 %.
+frequency is at 3.0 GHz (max. turbo).                                                   •      We parallelize FTaLaT to be able to capture transition
+    The performance (in terms of IPS) depends on core and                                      times from two different cores in parallel.
+uncore frequencies. A lower core frequency may be overcom-                              •      We recalculate the confidence intervals when the
+pensated by a higher uncore frequency (e.g., for the 2.3 and                                   presumed performance level of the target frequency
+2.4 GHz results). A performance gain of 1 % can be seen when                                   doesn’t match the measured performance in a later
+reducing the frequency setting from turbo to 2.3 GHz. The                                      stage.
+different power characteristics of the processors can lead to
+performance imbalances as described in [24].                                         Despite these changes, initial measurements still indicate
+                                                                                 a wide range and high fluctuation of transition latencies. We
+   VI.    P-S TATE AND C-S TATE T RANSITION L ATENCIES                           therefore take 1,000 measurements for a single pair of start
+                                                                                 and target frequencies. We chose 1.2 and 1.3 GHz, but other
+A. P-State Transition Latencies                                                  frequency pairs yield similar results.
+    The introduction of integrated voltage regulators, per core                      Figure 3 depicts the results of four experiments with 1,000
+frequency domains, and improvements in the power control                         results each as a histogram. With frequency change requested
+unit (PCU) have a direct influence on the latency and duration                   at random times, the resulting latency is evenly distributed
+of ACPI processor state [25] transitions. To examine the new                     between a minimum of 21 µs and a maximum of 524 µs.
+architecture, we use FTaLaT [26] for p-states and the tools                      Requesting a frequency transition instantly after a frequency
+developed by Schöne et al. [27] for c-states. We modified                       change has been detected leads to around 500 µs in the majority
+FTaLaT in the following ways:                                                    of the results. If we introduce a 400 µs delay after the last
+                                                                                 frequency change, the transition time is typically about 100 µs.
+    •     The original FTaLaT reads scaling_cur_freq
+                                                                                 If the delay is in the order of 500 µs, the transition latencies
+          from the Linux cpufreq subsystem to verify frequency
+                                                                                 can be split into two different classes–some yield an immediate
+          settings. However, these readings are not reliable
+                                                                                 frequency change while others require over 500 µs.
+          indicator for an actual frequency switch in hard-
+          ware. We therefore add a verification by reading                          These results indicate that frequency changes only occur in
+          the PERF_COUNT_HW_CPU_CYCLES performance                               regular intervals of about 500 µs. The distance between the start
+
+
+
+                                                                                             transition                                           switching
+                                                                                                                             delay
+                                                                                               delay                                                time
+                                                                                                                             core
+                                                                                                   Change        Change                 Change            Change
+                                                                                                   Request      Complete                Request          Complete
+
+                                                                                 Oppor-                      Oppor-                  Oppor-            Oppor-
+                                                                                 tunity      ca. 500 µs      tunity
+                                                                                                                 ca. 500 µs          tunity
+                                                                                                                                     ca. 500 µs        tunity
+                                                                                                     External logic, probably within PCU
+
+                                                                                                                             time
+
+
+
+Fig. 3.   Histogram of frequency transition latencies for switching between      Fig. 4.     Presumed mechanism for p-state changes on Intel Haswell-EP
+1.2 and 1.3 GHz, depending on the time since the last frequency change.          processors.
+and the target frequency has negligible influence compared to                      while for remote measurements they are located on different
+the 500 µs delay. The assumed frequency changing mechanism                         processors. In the local and remote idle scenario, one core
+is depicted in Figure 4.                                                           wakes up another core in an idle system. In the remote active
+                                                                                   scenario, a third core is preventing the remote processor from
+    In another experiment we measure two parallel threads
+                                                                                   going to a package c-state. The transition times for C3 states
+changing the frequency of two different cores simultaneously.
+                                                                                   are mostly independent of the core frequencies. However, the
+The results show that cores on the same processor change their
+                                                                                   latency is 1.5 µs higher when frequencies are greater than
+frequency at the same time, while cores on different processors
+                                                                                   1.5 GHz. As depicted in Figure 5c, the package C3 state
+transition independently. This means the 500 µs update interval
+                                                                                   increases the latency by another two to four microseconds.
+is driven by an external source, presumably the PCU, as it
+already handles turbo frequencies according to [17].
+                                                                                       Transition times from C6 states depend strongly on the
+    It should be noted that the ACPI tables report an estimated                    processor frequency, as depicted in Figure 6. Compared to
+10 µs for p-state transition latencies. This is not supported by                   C3, the latency is increased by 2 to 8 µs in the local C6
+the measurements and can hence be considered inapplicable. It                      case. However, the package C6 state increases latency by 8 µs,
+is also important to note that on previous processors (including                   compared to package C3. Transitions from C1 (not depicted)
+Haswell-HE), p-state transition request are always carried out                     are below 1.6 µs for local measurement and up to 2.1 µs for
+immediately (requiring only the switching time).                                   remote measurement (at 1.2 GHz core frequency). Even when
+                                                                                   assuming that caches are flushed and re-read from DRAM
+B. C-State Transition Latencies                                                    when changing c-states, the c-state transitions happen faster
+                                                                                   than p-state (core frequency) transitions.
+    C-state transition latencies reflect the time a processor core
+needs to return from an idle state to a functional mode (C0).
+                                                                                       It is interesting to note that the measured transition times
+In [27], we present results for several x86 processors, showing
+                                                                                   for C3 and C6 are lower than the definitions in the respective
+that transition latencies depend on the processor frequency, the
+                                                                                   ACPI tables (33 and 133 µs). These tables are used by
+relationship between the involved processor cores, and the idle
+                                                                                   the operating system to decide which c-state to use for an
+state of the other cores on a processor.
+                                                                                   assumed idle interval. The discrepancy between the measured
+   In Figure 5, local measurements represent scenarios with                        and defined latencies underlines the need for an interface to
+both cores (waker and wakee) located on the same processor                         change these tables at runtime.
+
+
+
+
+                  (a) local results (C3)                       (b) remote active results (remote C3)                (c) remote idle results (package C3)
+Fig. 5.   Idle transition latencies for different C3 scenarios in comparison to Sandy Bridge EP processors (grey)
+
+
+
+
+                  (a) local results (C6)                       (b) remote active results (remote C6)                (c) remote idle results (package C6)
+Fig. 6.   Idle transition latencies for different C6 scenarios in comparison to Sandy Bridge EP processors (grey)
+                  (a) relative L3 cache read bandwidth                                           (b) relative main memory read bandwidth
+Fig. 7.   Scaling of shared main memory and L3 cache bandwidth at maximum thread concurrency, normalized to the bandwidth at base frequency.
+
+
+VII.      M EMORY BANDWIDTH AT R EDUCED C LOCK S PEEDS                        bandwidth highly dependent on core frequency. Furthermore,
+                    AND C ONCURRENCY                                          the memory bandwidth on Sandy Bridge-EP depends on the
+                                                                              package c-state of the other socket [29]. This is no longer
+    In this section we examine the dependency of the L3                       the case on Haswell-EP, presumably due to the interlocked
+cache and local DRAM read bandwidth of our Haswell-EP test                    uncore frequecies (see Table III). Figure 7a shows that the
+system with regards to frequency and concurrency. Due to the                  L3 bandwidth of Haswell-EP strongly correlates with the
+erratic behavior of uncore frequencies (see Section II-D), per-               core frequency. This is surprising since other processors with
+formance variations cannot be avoided. We arbitrarily choose                  dedicated uncore/northbridge frequencies are less influenced
+to measure on processor 1 of our test system. It performs                     by lower core frequencies in terms of L3 bandwidth.
+equally or better than processor 0 which is idle during the
+measurements. The bandwidth benchmarks from [28] have                             The L3 read bandwidth strongly depends on both con-
+been extended for the new architecture. We consecutively                      currency and frequency as depicted in Figure 8. The scaling
+access 17 MB of data for the L3-cache and 350 MB of data for                  is not exactly linear with these factors, compared to the
+the DRAM measurement. Hardware prefetchers are enabled.                       linear scaling on Sandy Bridge processors [29]. The L3 read
+                                                                              bandwidth scales slightly better than linear with the number
+    Figure 7 compares the Haswell-EP results with previous                    of cores at low levels of concurrency and approximately
+systems [29]. On the Haswell-EP architecture, DRAM perfor-                    linearly otherwise. In contrast, it scales linearly with frequency
+mance at maximal concurrency does not depend on the core                      for lower frequencies but flattens at higher frequency levels
+frequency (see Figure 7b). Thus, the core frequency can be                    without converging to a specific plateau. The main memory
+reduced to save energy in memory-bound applications. The                      read bandwidth saturates at 8 cores (see Figure 8) and becomes
+behavior of the Westmere-EP generation with its constant                      independent of the core frequency if ten cores are active.
+uncore frequency was similar, while the generation in between                 This allows DCT and DVFS optimizations for memory bound
+behaves completely different: On Sandy Bridge-EP, the un-                     codes. Using multiple threads per core only is beneficial for
+core frequency reflects the core frequency, making DRAM                       low-concurrency scenarios.
+
+
+
+
+Fig. 8.   Read bandwidths from Level 3 cache (left) and DRAM (right) depending on concurrency and frequency
+        VIII.     M AXIMIZING P OWER C ONSUMPTION                            due to TDP restrictions appears to be active. The power
+                                                                             consumption of FIRESTARTER and mprime is almost on par.
+    Stress-tests that maximize the power consumption of                      However, FIRESTARTER uses a lower frequency and causes a
+a compute node are an important tool for infrastructure                      much more static power consumption than mprime. EPB, turbo
+tests for cooling and power distribution as well as experi-                  mode, and Hyper-Threading settings (not depicted) have very
+ments regarding architectural and power management features.                 little impact on the core frequency and the power consumption.
+FIRESTARTER is specifically designed to generate very high
+power consumption, equaling or outperforming other com-
+monly used tools, while causing extremely constant power                                           IX.   C ONCLUSIONS
+consumption patterns and without requiring any manual con-                       The Intel Haswell processor architecture incorporates sig-
+figuration. Haswell-EP is supported since version 1.2.                       nificant enhancements compared to its predecessors. Most
+                                                                             notable for the energy efficiency community are the voltage
+    The CPU power consumption is influenced by the utiliza-
+                                                                             regulators that move from the mainboard to the CPU die.
+tion of the execution units as well as data transfers [30].
+                                                                             We have discussed a number of relevant consequences of this
+Furthermore, the decoders need to be utilized as much as
+                                                                             development, such as the new per-core p-states that allow a
+possible. Therefore, the stresstest loop has to be larger than
+                                                                             much finer-grained control of voltages and frequencies. Our
+the micro-op cache but small enough for the L1 instruction
+                                                                             experiments disclose that p-state transitions are now handled
+cache. The code is structured in groups of four instructions (I1,
+                                                                             differently, resulting in significantly increased transition laten-
+I2, I3, I4) that fit into the 16 byte fetch window. Ideally, one
+                                                                             cies compared to previous processors. In contrast, transition
+such group is executed per cycle. There are seperate instruction
+                                                                             latencies from deep c-states have slightly improved. Depending
+groups for each level in the memory hierarchy (reg, L1, L2, L3,
+                                                                             on the workload, this can indicate a reduced effectiveness
+and DRAM). I1 is a packed double FMA instruction working
+                                                                             for DVFS on Haswell-EP in very dynamic scenarios, while
+on registers (reg, mem) or a store to the respective cache level
+                                                                             DCT becomes a more viable approach for energy efficiency
+(L1, L2, L3). I2 is an FMA instruction which can be combined
+                                                                             optimizations.
+with a load operation (L1, L2, L3, and mem). I3 performs a
+right shift. I4 is a xor (reg) or an add instruction (L1, L2, L3,                Besides per-core frequencies, the uncore frequency settings
+and mem) that increments a pointer. The groups are executed                  also provide unprecedented flexibility which is unfortunately
+at the ratio of 27.8 % reg, 62.7 % L1, 7.1 % L2, 0.8 % L3,                   only controlled by hardware. A major implication of this is
+and 1.6 % mem. The resulting sequence combines a high ratio                  that DRAM performance at reduced clock speeds has improved
+of floating point operations with frequent loads and stores.                 significantly compared to the Sandy Bridge-EP generation and
+However, memory accesses also stall the execution and thereby                is back at the level of Westmere-EP, thereby making well-
+limit the IPC. We achieve 3.1 executed instructions per cycle                known efficiency optimizations for memory-bound workloads
+with Hyper-Threading enabled and 2.8 without.                                viable again.
+    In Table V we compare the power consumption of                               Another major change affects the RAPL energy consump-
+FIRESTARTER 1.2 against LINPACK (as provided with the                        tion values that were based on a modeling approach in previous
+Intel Composer XE 2015.1.133, problem size 80,000) and                       processor generations and that reflect actual measurements in
+mprime (version 28.5, runtime 1000 s). Our experiments cover                 the Haswell architecture, resulting in new level of accuracy and
+different scenarios, varying the settings for turbo mode, Hyper-             thereby tremendously increasing the value of this interface.
+Threading, and the EPB. We extract the 1 minute interval
+with the highest average power consumption for each test                         In this paper we also present the improvements to the pro-
+result. This favors LINPACK and mprime, as their power                       cessor stress test utility FIRESTARTER that were required for
+consumption is not as constant over time. We also measure                    the Haswell processor generation along with first measurement
+the actual core frequency during the 1 minute power measure-                 results in comparison with LINPACK and mprime.
+ment interval in order to evaluate frequency reductions in the                   Probably the most momentous novelty comes as a conse-
+presence of AVX operations.                                                  quence of two aspects: (1) the processor cannot continuously
+                                                                             operate at full speed due to TDP limitations, and (2) the
+    LINPACK causes a notably lower power consumption
+                                                                             RAPL mechanism to enforce the TDP limitation has changed
+than the other two benchmarks. It also runs with the lowest
+                                                                             from a modeling to a measurement approach. The transpar-
+frequency, meaning that some kind of frequency reduction
+                                                                             ent controls that set core and uncore frequencies according
+                                                                             to TDP limitations complicate performance analysis tasks
+    Selected frequency             2500 MHz                         Turbo
+                                                                             significantly. The significance of this change is tremendous:
+    EPB                power     bal     perf     power       bal     perf   Starting with the Haswell-EP processor generation, the pre-
+                                                              power in W     viously observed power consumption variations will likely
+    FIRESTARTER       561.0    560.4   560.1       559.8   560.0   560.0     be replaced by uncontrollable and unpredictable performance
+    LINPACK           548.6    547.9   547.7       547.4   547.6   548.1     variations, with a potentially large impact on the performance
+    mprime            561.3    558.6   560.6       560.2   560.1   560.5
+                                                                             of tightly synchronized, large scale parallel applications. The
+                                                measured frequency in GHz
+    FIRESTARTER         2.46    2.45    2.44       2.44      2.44     2.44
+                                                                             newly introduced AVX frequency makes every clock speed
+    LINPACK             2.28    2.28    2.28       2.27      2.28     2.27   above this level–including nominal frequency–opportunistic
+    mprime              2.45    2.49    2.59       2.61      2.60     2.62   and unreliable. The performance of the uncore can change
+ TABLE V.    AVERAGE POWER CONSUMPTION AND MEASURED CORE                     depending on the previous memory access patterns, making
+    FREQUENCY OVER 1 MINUTE (H YPER -T HREADING NOT ACTIVE )                 performance significantly less predictable, including increased
+                                                                             performance at reduced clock speeds for certain workloads.
+Acknowledgment This work has been funded by the Bun-                               [16]   G. Lento, “Optimizing Performance with Intel Advanced Vector
+desministerium für Bildung und Forschung via the research                                Extensions,” online, September 2014. [Online]: http://www.
+                                                                                          intel.com/content/dam/www/public/us/en/documents/white-papers/
+project Score-E (BMBF 01IH13001) and the Deutsche For-                                    performance-xeon-e5-v3-advanced-vector-extensions-paper.pdf
+schungsgemeinschaft (DFG) via the Collaborative Research
+                                                                                   [17]   M. Bhandaru and E. Dehaemer, “Providing energy efficient turbo oper-
+Center 912 “Highly Adaptive Energy-Efficient Computing”                                   ation of a processor,” Sep. 19 2013, patent App. PCT/US2012/028,865.
+(HAEC, SFB 921/1 2011). The authors would like to thank                                   [Online]: http://www.google.com/patents/WO2013137859A1?cl=en
+Thomas Röhl and Mario Bielert for their support.                                  [18]   C. Gianos, “Intel Xeon Processor E5-2600 v3 Prod-
+                                                                                          uct Family Architectural Overview,” in IHPCC, 2014.
+                               R EFERENCES                                                [Online]: http://ihpcc2014.com/pdf/IntelR%20XeonR%20Processor%
+                                                                                          20E5-2600%20v3%20Overview%20for%20SC14.pdf
+ [1]   E. Burton, G. Schrom, F. Paillet, J. Douglas, W. Lambert, K. Radhakr-       [19]   4 Channel Power Meter LMG450, User manual, ZES ZIMMER Elec-
+       ishnan, and M. Hill, “FIVR – Fully integrated voltage regulators on 4th            tronic Systems, 2009.
+       generation Intel Core SoCs,” in Applied Power Electronics Conference
+                                                                                   [20]   D. Hackenberg, T. Ilsche, R. Schöne, D. Molka, M. Schmidt, and
+       and Exposition (APEC), 2014 Twenty-Ninth Annual IEEE, March 2014,
+                                                                                          W. E. Nagel, “Power measurement techniques on standard compute
+       pp. 432–439.
+                                                                                          nodes: A quantitative comparison,” in Performance Analysis of Systems
+ [2]   Intel 64 and IA-32 Architectures Optimization Reference                            and Software (ISPASS), 2013 IEEE International Symposium on, 2013.
+       Manual, Intel, Sep 2014, order Number: 248966-030. [On-                            [Online]: http://dx.doi.org/10.1109/ISPASS.2013.6557170
+       line]: http://www.intel.com/content/dam/www/public/us/en/documents/
+                                                                                   [21]   Intel® Xeon® Processor E5-1600 and E5-2600 v3 Product Families,
+       manuals/64-ia-32-architectures-optimization-manual.pdf
+                                                                                          Volume 2 of 2, Registers Datasheet, Intel Corporation, Sep 2014.
+ [3]   A. Fog, “The microarchitecture of Intel, AMD and VIA CPUs: An
+                                                                                   [22]   J. Treibig, G. Hager, and G. Wellein, “LIKWID: A Lightweight
+       optimization guide for assembly programmers and compiler makers,”
+                                                                                          Performance-Oriented Tool Suite for x86 Multicore Environments,”
+       online, Copenhagen University College of Engineering, August 2014.
+                                                                                          in Proceedings of the 2010 39th International Conference on
+       [Online]: http://agner.org/optimize/microarchitecture.pdf
+                                                                                          Parallel Processing Workshops, ser. ICPPW ’10. Washington,
+ [4]   M. Yuffe, M. Mehalel, E. Knoll, J. Shor, T. Kurts, E. Altshuler,                   DC, USA: IEEE Computer Society, 2010, pp. 207–216. [Online]:
+       E. Fayneh, K. Luria, and M. Zelikson, “A Fully Integrated Multi-CPU,               http://dx.doi.org/10.1109/ICPPW.2010.38
+       Processor Graphics, and Memory Controller 32-nm Processor,” Solid-
+                                                                                   [23]   D. Hackenberg, R. Oldenburg, D. Molka, and R. Schöne, “Introducing
+       State Circuits, IEEE Journal of, vol. 47, no. 1, pp. 194–205, 1 2012.
+                                                                                          FIRESTARTER: A processor stress test utility,” in International Green
+ [5]   N. Kurd, M. Chowdhury, E. Burton, T. Thomas, C. Mozak, B. Boswell,                 Computing Conference (IGCC), 2013. [Online]: http://dx.doi.org/10.
+       M. Lal, A. Deval, J. Douglas, M. Elassal, A. Nalamalpu, T. Wilson,                 1109/IGCC.2013.6604507
+       M. Merten, S. Chennupaty, W. Gomes, and R. Kumar, “Haswell: A
+                                                                                   [24]   B. Rountree, D. H. Ahn, B. R. de Supinski, D. K. Lowenthal, and
+       family of IA 22nm processors,” in Solid-State Circuits Conference
+                                                                                          M. Schulz, “Beyond DVFS: A first look at performance under a
+       Digest of Technical Papers (ISSCC), 2014 IEEE International, 2 2014,
+                                                                                          hardware-enforced power bound,” in Parallel and Distributed Process-
+       pp. 112–113.
+                                                                                          ing Symposium Workshops & PhD Forum (IPDPSW), 2012 IEEE 26th
+ [6]   Intel    Xeon      Processor     E5    v3    Family       Uncore     Per-          International. IEEE, 2012, pp. 947–953.
+       formance        Monitoring      Reference      Manual,       Intel,     9
+                                                                                   [25]   “Advanced Configuration and Power Interface (ACPI) specification,
+       2014. [Online]: http://www.intel.com/content/dam/www/public/us/en/
+                                                                                          revision 5.0 Errata A,” Hewlett-Packard Corporation, Intel
+       zip/xeon-e5-v3-uncore-performance-monitoring.zip
+                                                                                          Corporation, Microsoft Corporation, Phoenix Technologies Ltd.,
+ [7]   C. Park, R. Badeau, L. Biro, J. Chang, T. Singh, J. Vash, B. Wang,                 Toshiba Corporation, Nov. 2013. [Online]: http://www.acpi.info/
+       and T. Wang, “A 1.2 TB/s on-chip ring interconnect for 45nm 8-core
+                                                                                   [26]   A. Mazouz, A. Laurent, B. Pradelle, and W. Jalby, “Evaluation of CPU
+       enterprise Xeon® processor.” in ISSCC, 2010, pp. 180–181.
+                                                                                          frequency transition latency,” Computer Science - Research and Devel-
+ [8]   Intel Xeon Processor E5-2600 Product Family Uncore                                 opment, 2014. [Online]: http://dx.doi.org/10.1007/s00450-013-0240-x
+       Performance       Monitoring     Guide,    Intel,    3     2012.    [On-
+                                                                                   [27]   R. Schöne, D. Molka, and M. Werner, “Wake-up latencies for
+       line]: http://www.intel.com/content/dam/www/public/us/en/documents/
+                                                                                          processor idle states on current x86 processors,” Computer Science -
+       design-guides/xeon-e5-2600-uncore-guide.pdf
+                                                                                          Research and Development, 2014. [Online]: http://dx.doi.org/10.1007/
+ [9]   S. Rusu, H. Muljono, D. Ayers, S. Tam, W. Chen, A. Martin, S. Li,                  s00450-014-0270-z
+       S. Vora, R. Varada, and E. Wang, “5.4 Ivytown: A 22nm 15-core
+                                                                                   [28]   D. Molka, D. Hackenberg, R. Schöne, and M. S. Müller, “Mem-
+       enterprise Xeon processor family,” in Solid-State Circuits Conference
+                                                                                          ory Performance and Cache Coherency Effects on an Intel Nehalem
+       Digest of Technical Papers (ISSCC), 2014 IEEE International, Feb
+                                                                                          Multiprocessor System,” in PACT ’09: Proceedings of the 2009 18th
+       2014, pp. 102–103.
+                                                                                          International Conference on Parallel Architectures and Compilation
+[10]   Intel®     Xeon®       Processor    E5    v3      Product    Family     -          Techniques. Washington, DC, USA: IEEE Computer Society, 2009,
+       Processor      Specification    Update,    Intel,    1     2015.    [On-           pp. 261–270.
+       line]: http://www.intel.com/content/dam/www/public/us/en/documents/
+                                                                                   [29]   R. Schöne, D. Hackenberg, and D. Molka, “Memory performance
+       specification-updates/xeon-e5-v3-spec-update.pdf
+                                                                                          at reduced CPU clock speeds: an analysis of current x86 64
+[11]   Intel® Xeon® Processor E5-1600 and E5-2600 v3 Product Families,                    processors,” in Proceedings of the 2012 USENIX conference on
+       Volume 1 of 2, Electrical Datasheet, Intel Corporation, Sep 2014.                  Power-Aware Computing and Systems, ser. HotPower’12. Berkeley,
+[12]   K. Sistla, J. Shrall, S. Gunther, E. Rotem, A. Naveh, E. Weissmann,                CA, USA: USENIX Association, 2012, pp. 9–9. [Online]: http:
+       A. Aggarwal, M. Rowland, A. Varma, I. Steiner et al., “User Level                  //dl.acm.org/citation.cfm?id=2387869.2387878
+       Control Of Power Management Policies,” Aug. 9 2012, uS Patent App.          [30]   D. Molka, D. Hackenberg, R. Schöne, and M. S. Müller, “Characterizing
+       13/326,586. [Online]: http://www.google.com/patents/US20120204042                  the Energy Consumption of Data Transfers and Arithmetic Operations
+[13]   Intel 64 and IA-32 Architectures Software Developer’s Manual Volume                on x86-64 Processors,” in Proceedings of the 1st International Green
+       3A, 3B, and 3C: System Programming Guide, Intel, Sep 2014.                         Computing Conference. IEEE, 2010, pp. 123–133.
+[14]   M. Bhandaru, E. Dehaemer, S. Ho, S. Bobholz, and C. POIRIER,
+       “Method and apparatus for per core performance states,” Sep. 19
+       2013, patent App. PCT/US2012/028,923. [Online]: http://www.google.
+       com/patents/WO2013137865A1?cl=en
+[15]   M. Bhandaru, A. Varma, J. Vash, M. Wong-Chan, E. Dehaemer,
+       S. POIRIER, and S. Bobholz, “Dynamically controlling
+       interconnect frequency in a processor,” Sep. 19 2013, patent
+       App. PCT/US2012/028,902. [Online]: http://www.google.com/patents/
+       WO2013137862A1?cl=en
+

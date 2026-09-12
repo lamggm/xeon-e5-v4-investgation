@@ -1,0 +1,1126 @@
+ Plundervolt: Software-based Fault Injection Attacks
+                  against Intel SGX
+      Kit Murdock∗ , David Oswald∗ , Flavio D. Garcia∗ , Jo Van Bulck‡ , Daniel Gruss† , and Frank Piessens‡
+                                                  ∗ University of Birmingham, UK
+
+                             kxm663@cs.bham.ac.uk, d.f.oswald@bham.ac.uk, f.garcia@bham.ac.uk
+                                          † Graz University of Technology, Austria
+
+                                                  daniel.gruss@iaik.tugraz.at
+                                           ‡ imec-DistriNet, KU Leuven, Belgium
+
+                                 jo.vanbulck@cs.kuleuven.be, frank.piessens@cs.kuleuven.be
+
+
+   Abstract—Dynamic frequency and voltage scaling features               Because of this relationship (and other factors), modern
+have been introduced to manage ever-growing heat and power            processors keep the clock frequency and supply voltage as
+consumption in modern processors. Design restrictions ensure          low as possible—only dynamically scaling up when necessary.
+frequency and voltage are adjusted as a pair, based on the
+current load, because for each frequency there is only a certain      Higher frequencies require higher voltages for the proces-
+voltage range where the processor can operate correctly. For          sor to function correctly, so they should not be changed
+this purpose, many processors (including the widespread Intel         independently. Additionally, there are other types of power
+Core series) expose privileged software interfaces to dynamically     consumption that influence the best choice of a frequency/
+regulate processor frequency and operating voltage.                   voltage pair for specific situations.
+   In this paper, we demonstrate that these privileged interfaces
+can be reliably exploited to undermine the system’s security. We
+                                                                         Lowering the supply voltage was also important in the
+present the Plundervolt attack, in which a privileged software        development of the last generations of DRAM. The sup-
+adversary abuses an undocumented Intel Core voltage scaling in-       ply voltage has been gradually reduced, resulting in smaller
+terface to corrupt the integrity of Intel SGX enclave computations.   charges in the actual capacitors storing the single bits—this
+Plundervolt carefully controls the processor’s supply voltage         led to the well-known Rowhammer [41] effect. Exploiting
+during an enclave computation, inducing predictable faults within
+the processor package. Consequently, even Intel SGX’s mem-
+                                                                      this, a long line of research has mounted practical attacks,
+ory encryption/authentication technology cannot protect against       e.g., for privilege escalation [60, 22, 77, 74], injecting faults
+Plundervolt. In multiple case studies, we show how the induced        into cryptographic primitives [55, 6], or reading otherwise
+faults in enclave computations can be leveraged in real-world         inaccessible memory locations [44]. While fault attacks have
+attacks to recover keys from cryptographic algorithms (including      been extensively studied for adversaries with physical access
+the AES-NI instruction set extension) or to induce memory safety
+vulnerabilities into bug-free enclave code. We finally discuss why
+                                                                      to embedded devices [7, 62, 2, 26], Rowhammer remains, to
+mitigating Plundervolt is not trivial, requiring trusted computing    date, the only known purely software-based fault attack on
+base recovery through microcode updates or hardware changes.          x86-based systems. Hence, both the scientific community and
+                                                                      industry have put significant effort in developing Rowhammer
+                       I. I NTRODUCTION                               mitigations [41, 37, 27, 3, 23, 53, 12, 79, 13, 74, 22, 10].
+                                                                      This has reached a point where Intel ultimately considers main
+   The security of modern systems builds on abstractions of           memory as an untrusted storage facility and fully encrypts
+the underlying hardware. However, hardware is subject to              and authenticates all memory within the Intel SGX enclave
+physical effects and is increasingly optimized to meet the ever-      security architecture [24]. But is authentication and encryption
+growing need for performance and efficiency. Modern CPUs              of memory enough to safeguard the integrity of general-
+are highly optimized such that performance and efficiency             purpose computations?
+are maximized while maintaining functional correctness under             To answer this question, we investigate interfaces for supply
+specified working conditions.                                         voltage optimizations on x86 Intel Core CPUs. With shrink-
+   In fact, many modern processors cannot permanently run at          ing process technology, the processor supply voltages have
+their maximum clock frequencies because it would consume              gradually been reduced to make systems more efficient. At
+significant power that, in turn, produces too much heat (e.g.,        the same time, voltage margins (the stable voltage ranges
+in a data center). Additionally, in mobile devices, high power        for each frequency) have shrunk. The actual voltage margin
+consumption drains the battery quickly.                               is strongly influenced by imperfections in the manufacturing
+   This voltage and frequency dependency of the (dynamic)             process and also the specific system setup, including the
+power consumption Pdyn of a CMOS circuit is expressed as:             voltage regulator on the main board. Since these dynamic
+Pdyn ∝ f · V 2 , i.e., the dynamic power consumption is               voltage and frequency scaling features are undocumented and
+proportional to the clock frequency f and to the square of the        only exposed to privileged system software, they have been
+supply voltage V                                                      scarcely studied from a security perspective. However, this is
+very relevant in the context of SGX. Intel SGX enclaves are          on reverse engineering efforts that revealed which Model-
+currently considered immune to fault attacks. In particular,         Specific Registers (MSRs) are used to control the dynamic
+Rowhammer, the only software-based fault attack known to             voltage scaling from software [64, 57, 49]. The respective
+work on x86 processors, simply causes the integrity check of         MSRs exist on all Intel Core processors. Using this interface
+the Memory Encryption Engine (MEE) to fail [21, 38], halting         to very briefly decrease the CPU voltage during a computation
+the entire system.                                                   in a victim SGX enclave, we show that a privileged adversary
+                                                                     is able to inject faults into protected enclave computations.
+A. Related Work on Software-based Fault Attacks                      Crucially, since the faults happen within the processor pack-
+   A fault attack manipulates the computations of a device           age, i.e., before the results are committed to memory, Intel
+with the purpose of bypassing its security mechanisms or             SGX’s memory integrity protection fails to defend against our
+leaking its secrets. With this aim, the attacker manipulates         attacks. To the best of our knowledge, we are the first to
+the environment to influence the target device’s computations.       practically showcase an attack that directly breaches SGX’s
+Typically such fault-inducing environments are at the border         integrity guarantees.
+of (or beyond) the specified operational range of the target            In summary, our main contributions are:
+device. Different environment manipulations have been inves-           1) We present Plundervolt, a novel software-based fault
+tigated [26], such as: exposure to voltage and clock glitch-              attack on Intel Core x86 processors. For the first time,
+ing [2, 62], extreme temperatures [29] or laser/UV light [63].            we bypass Intel SGX’s integrity guarantees by directly
+   Software-based fault attacks shift the threat model from a             injecting faults within the processor package.
+local attacker (with physical access to the target device) to a        2) We demonstrate the effectiveness of our attacks by inject-
+potentially remote attacker with only local code execution.               ing faults into Intel’s RSA-CRT and AES-NI implementa-
+   Initially, these attacks were interesting in scenarios where           tions running in an SGX enclave, and we reconstruct full
+the attacker is unprivileged or even sandboxed. However,                  cryptographic keys with negligible computational efforts.
+with secure execution technologies, such as: Intel SGX, ARM            3) We explore the use of Plundervolt to induce memory
+TrustZone and AMD SEV, privileged attackers must also be                  safety errors into bug-free enclave code. Through various
+considered as they are part of the corresponding threat models.           case studies, we show how in-enclave pointers can be
+   In 2017, Tang et al. [65] discovered a software-based fault            redirected into untrusted memory and how Plundervolt
+attack, dubbed CLKscrew. They discovered that ARM pro-                    may cause heap overflows in widespread SGX runtimes.
+cessors allow configuration of the dynamic frequency scaling           4) Finally, we discuss countermeasures and why fully miti-
+feature, i.e., overclocking, by system software. Tang et al.              gating Plundervolt may be challenging in practice.
+show that overclocking features may be abused to jeopardize
+the integrity of computations for privileged adversaries in a        C. Responsible Disclosure
+Trusted Execution Environment (TEE). Based on this obser-               We have responsibly disclosed our findings to Intel on June
+vation, they were able to attack cryptographic code running in       7, 2019. Intel has reproduced and confirmed the vulnerabili-
+TrustZone. They used their attack to extract cryptographic keys      ties which they are tracking under CVE-2019-11157. Intel’s
+from a custom AES software implementation and to overcome            mitigation is provided in Section VII-C.
+RSA signature checks and subsequently execute their own                 Our current results indicate that the Plundervolt attack
+program in the TrustZone of the System-on-Chip (SoC) on              affects all SGX-enabled Intel Core processors from Skylake
+a Nexus 6 device.                                                    onward. We have also experimentally confirmed the existence
+   However, their attack is specific to TrustZone on a certain       of the undervolting interface on pre-SGX Intel Core proces-
+ARM SoC and not directly applicable to SGX on Intel proces-          sors. However, for such non-SGX processors, Plundervolt does
+sors. In fact, it is unclear whether similar effects exist on x86-   not currently represent a security threat in our assessment,
+based computers, whether they are exploitable, and whether           because the interface is exclusively available to privileged
+the processor package or SGX has protections against this            users. Furthermore, in virtualized environments, hypervisors
+type of attack, e.g., machine-check errors on the system level,      should never allow untrusted guest VMs to read from or write
+or data integrity validation in SGX enclaves. Furthermore,           to undocumented MSRs.
+CLKscrew is based on changing the frequency, while in this              We have made our PoC attack code available at: https://
+paper we focus on voltage manipulations. Finally, the question       github.com/KitMurdock/plundervolt.
+arises whether faults are limited to software implementations
+of cryptographic algorithms (as in CLKscrew), or can also be         D. Structure of the Paper
+used to exploit hardware implementations (like AES-NI) or               Section II presents the attacker model, our experimental
+generic (non-crypto) code.                                           setup and the tested CPUs. In Section III, we present the basic
+                                                                     working principle of the Plundervolt attack when targeting
+B. Our Contribution                                                  multiplications, with a detailed analysis of the fault character-
+   In this paper, we present Plundervolt, a novel attack against     istics in Section III-A. Section IV shows how Plundervolt can
+Intel SGX to reliably corrupt enclave computations by abusing        be used to recover cryptographic keys from RSA and AES-NI
+privileged dynamic voltage scaling interfaces. Our work builds       implementations running inside an SGX enclave. In Section V,
+ 63       42          40       36        32    31              21        0   queried from the documented MSR 0x198 (IA32_PERF_STA
+           plane idx                                                         TUS). We experimentally verified that all physical CPUs share
+ 1                             1         r/w        offset
+                                                                             the same voltage plane (i.e., scaling voltage on one core also
+                                                                             adjusts all the other physical CPU cores).
+ 0 = CPU core                        write-enable                               From Skylake onwards, the voltage regulator is external to
+ 1 = GPU                                                                     the CPU as a separate chip on the main board. The CPU
+ 2 = cache (core)
+ 3 = uncore                               11-bit signed voltage offset       requests a supply voltage change, which is then transferred
+ 4 = analog I/O                                (in units of 1/1024 V)        to and executed by the regulator chip. In Intel systems, this
+                                                                             is implemented as follows (based on datasheets for respective
+Fig. 1. Layout of the undocumented undervolting MSR with address 0x150.      voltage regulator chips [30] and older, public Intel documen-
+                                                                             tation [31]):
+                                                                               1) The CPU outputs an 8-bit value “VID”, encoding the
+we discuss how Plundervolt can be used to induce memory
+                                                                                  currently requested voltage, to the voltage regulator on
+safety vulnerabilities into bug-free code. In Section VI, we
+                                                                                  the mainboard. Based on CPU datasheets (Table 6-11
+discuss the Plundervolt attack w.r.t. related work, while Sec-
+                                                                                  in [33]), it appears this value is transferred over a three-
+tion VII considers different mitigation strategies. Section VIII
+                                                                                  wire serial link called “Serial VID” or “SVID”, comprised
+concludes this paper.
+                                                                                  of the pins VIDSOUT, VIDSCK, and VIDALERT#. Pre-
+                    II. E XPERIMENTAL S ETUP                                      sumably, the offset in MSR 0x150 is subtracted from the
+                                                                                  base value within the CPU logic before outputting a VID
+A. Attacker Model
+                                                                                  code; however it is unclear why MSR 0x150 is in steps
+   We assume the standard Intel SGX adversary model where                         of 1/1024 V, while the 8-bit VID allegedly uses steps of
+the attacker has full control over all software running outside                   5 mV [30].
+the enclave (including privileged system software such as op-                  2) Based on the VID, the voltage regulator chip adjusts the
+erating system and BIOS). Crucial for our attacks is the ability                  voltage supplied via the core voltage pins (VCC) to the
+for a root adversary to read/write MSRs, e.g., through a mali-                    CPU. Note that there are configuration options for the
+cious ring 0 kernel module or an attack framework like SGX-                       slew rate i.e., the time taken for a specific voltage change
+Step [71]. Since we only exploit software-accessible interfaces,                  to occur (fastest rate in [30] is given as 80 mV/µs), as well
+our attacks can be mounted by remote adversaries who gained                       as limits on overshoot and undershoot.
+arbitrary kernel code execution, but without physical access to
+the target machine. At the hardware level, we assume a recent                C. Configuring Voltage and Frequency
+Intel Core processor with (i) Intel SGX enclave technology,                     In order to reliably find a faulty frequency/voltage pair, we
+and (ii) dynamic voltage scaling technology. In practice, we                 configured the CPU to run at a fixed frequency. This step can
+found these requirements to be fulfilled by all Intel Core                   be easily executed using documented Intel frequency scaling
+processors we tested from Skylake onward (cf. Table I).                      interfaces, e.g., through the script given in Appendix A.
+                                                                                The undervolting is applied by writing to the concealed
+B. Voltage Scaling on Intel Core Processors                                  MSR 0x150 (e.g., using the msr Linux kernel module) just
+   We build on the reverse engineering efforts of [64, 49, 57]               before entering the victim enclave through an ECALL in the
+that revealed the existence of an undocumented MSR to adjust                 untrusted host program. After returning from the enclave, the
+operating voltage on Intel Core CPUs. To ensure reproducibil-                host program immediately reverts to a stable operating voltage.
+ity of our findings, we document this concealed interface in                 Note that, apart from the msr kernel module, attackers can also
+detail. All results were experimentally confirmed on our test                rely on more precise methods to control undervolting, e.g.,
+platforms (cf. Table I).                                                     if configuration latency should be minimized. For this, we
+   Figure 1 shows how the 64-bit value in MSR 0x150 can be                   have extended the SGX-Step [71] enclave execution control
+decomposed into a plane index and a voltage offset. Firstly, by              framework with x86 interrupt and call gate functionality so
+specifying a valid plane index, system software can select to                as to be able to execute the privileged rdmsr and wrmsr
+which CPU components the under- or overvolting should be                     instructions directly before entering a victim enclave.
+applied. The CPU core and cache share the same voltage plane                    One challenge for a successful Plundervolt attack is to
+on all machines we tested and the higher voltage of both will                establish the correct undervolting parameter such that the
+be applied to the shared plane. Secondly, the requested voltage              processor produces incorrect results for certain instructions,
+scaling offset is encoded as an 11-bit signed integer relative               while still allowing the remaining code base to function
+to the core’s base operating voltage. This value is expressed                normally. That is, undervolting too far leads to system crashes
+in units of 1/1024 V (about 1 mV), thus allowing a maximum                   and freezes, while undervolting too little does not produce any
+voltage offset of ±1 V.                                                      faults. Finding the right undervolting value therefore requires
+   After software has successfully submitted a voltage scaling               some experimentation by carefully reducing the core voltage
+request, it takes some time before the actual voltage transition             in small decrements (e.g., by 1 mV per step) until a fault
+is physically applied. The current operating voltage can be                  occurs, but before the system crashes. In practice, we found
+that it suffices to undervolt for short periods of time by -100               Section III-A), we list those separately and refer to them with
+to -260 mV, depending on the specific CPU, frequency and                      a letter appended to the model number, e.g., i3-7100U-A, i3-
+temperature (see Section III-A for a more precise analysis).                  7100U-B, etc. We carried out all experiments using Ubuntu
+                                                                              16.04 or 18.04 with stock Linux v4.15 and v4.18 kernels.
+D. Undervolting Decline Micro-benchmark                                          We attempted to undervolt a Xeon processor (Broadwell-EP
+   To study how quickly writes to MSR 0x150 manifest in                       E5-1630V4), however, found that in this case the MSR 0x150
+actual changes to the core voltage, we performed a micro-                     does not seem to affect the core voltage.
+benchmark where we continuously read the reported current
+CPU voltage from MSR 0x198 (IA32_PERF_STATUS). We                                                        TABLE I
+executed the micro-benchmark code by means of a privileged                      P ROCESSORS USED FOR THE EXPERIMENTS IN THIS PAPER . W HEN
+                                                                               MULTIPLE CPU S WITH THE SAME MODEL NUMBER WERE TESTED , WE
+x86 interrupt gate that first applies -100 mV undervolting and                           APPEND UPPERCASE LETTERS (-A, -B ETC ).
+then immediately executes a tight loop of 300 iterations to
+collect pairs of measurements of the current processor voltage                 Code name       Model no.    Microcode   Frequency   Vulnerable   SGX
+and the associated Time Stamp Counter (TSC) value.                             Broadwell       E5-1630V4    0xb000036   N/A             7        7
+                                                                               Skylake         i7-6700K     0xcc        2 GHz           3        3
+                                                                               Kaby Lake       i7-7700HQ    0x48        2.0 GHz         3        3
+                                                                                               i3-7100U-A   0xb4        1.0 GHz         3        3
+                                                                                               i3-7100U-B   0xb4        2.0 GHz         3        3
+                                                                                               i3-7100U-C   0xb4        2.0 GHz         3        3
+                                                                               Kaby Lake-R     i7-8650U-A   0xb4        1.9 GHz         3        3
+                                                                                               i7-8650U-B   0xb4        1.9 GHz         3        3
+                                                                                               i7-8550U     0x96        2.6 GHz         3        3
+                                                                               Coffee Lake-R   i9-9900U     0xa0        3.6 GHz         3        3
+
+
+
+                                                                              F. Implications for Older Processors
+                                                                                 We verified that software-controlled undervolting is possible
+                                                                              on older CPUs, e.g., on the Haswell i5-4590, Haswell i7-4790
+                                                                              and the Core 2 Duo T9550. In fact, it has been possible
+                                                                              for system software to undervolt the processor from the
+                                                                              first generation of Intel Core processors [51]. However, to
+                                                                              the best of our understanding, this has no direct impact on
+Fig. 2. Voltage decline over time for Intel i3-7100U-C, repeating a -100 mV
+undervolting seven times and measuring actual voltage in MSR 0x198.           security because SGX is not available and the attacker requires
+                                                                              root permissions to write to the MSRs. The attack might
+   Figure 2 displays the measurement results for seven rep-                   nevertheless be relevant in a hypervisor or cloud setting, where
+etitions of a -100 mV drop. It is immediately evident that                    an untrusted virtual machine can undervolt the CPU just before
+there is a substantial delay (between 500k and 1M TSC                         a hypercall and/or context switch to another VM. This attack
+ticks) between the MSR change and the actual undervolting                     scenario would require the hypervisor to be configured to allow
+being applied. While some of this delay might be due to the                   the untrusted virtual machine to directly access undocumented
+software-based measurement via MSR 0x198, our benchmark                       MSRs (e.g., 0x150) and we did not find this in any real-world
+primarily reveals that voltage changes incur a non-negligible                 configurations. Consequently, for the lack of plausible attack
+overhead. We will come back to this point in Section VII                      targets, we did not extensively study the possibility of fault
+when devising countermeasures because this delay means                        induction on these processors. Our initial undervolting testing
+returning to normal voltage when entering enclave mode may                    yielded a voltage-dependent segmentation fault on the Haswell
+incur substantial overhead. Furthermore, when comparing the                   i5-4590 and Haswell i7-4790 for the simple test program
+repetitions, it becomes apparent that voltage scaling behaves                 described in Section III.
+non-deterministically, i.e., the actual voltage drop occurs at
+different times after writing to MSR 0x150. However, from                           III. FAULTING I N -E NCLAVE M ULTIPLICATIONS
+an attacker’s perspective, our micro-benchmark also shows that                   As a first step towards practical fault injection into SGX
+it is possible to precisely delay entry into a victim enclave                 enclaves, we analyzed a number of x86 assembly instructions
+by continuously measuring current operating voltage until the                 in isolation. While we could not fault simple arithmetic (like
+desired threshold is reached.                                                 addition and subtraction) or bit-wise instructions (like shifts
+                                                                              and OR/XOR/AND), we found that multiplications can be
+E. Tested Processors                                                          faulted. This might be explained by the fact that, on the
+  For our experiments, we used different SGX-enabled pro-                     one hand, multipliers typically have a longer critical path
+cessors from Skylake onwards, cf. Table I. We also had access                 compared to adders or other simple operations, and, on the
+to multiple CPUs with the same model numbers in some                          other hand, that multiplications are likely to be most ag-
+cases. Because we found that different chips with the same                    gressively optimized due to their prevalence in real-world
+model number can behave differently when undervolted (cf.                     code. This conjecture is supported by the fact that we also
+observed faults for other instructions with presumably complex
+circuitry behind them, in particular the AES-NI extensions (cf.
+Section IV-C).
+   Consider the following proof-of-concept implementation,
+which runs a simple multiplication (the given code compiles to
+assembly with imul instructions) in a loop inside an ECALL
+handler:
+uint64_t multiplier = 0x1122334455667788;
+uint64_t var = 0xdeadbeef * multiplier;
+
+while (var == 0xdeadbeef * multiplier)
+{
+   var = 0xdeadbeef;
+   var *= multiplier;
+}
+var ˆ= 0xdeadbeef * multiplier;
+                                                                           Fig. 4. Base voltage (blue) and voltage for first fault (orange) vs. CPU
+   Clearly, this program should not terminate. However, our                frequency for the i7-8650U-A
+experiments show that undervolting the CPU just before
+switching to the enclave leads to a bit-flip in var, typically
+in byte 3 (counting from the least-significant byte as byte 0).            /* drop voltage */
+This allows the enclave program to terminate. The output is                do {
+the XOR with the desired value, to highlight only the faulty                   i++;
+                                                                               var = start_value * multiplier;
+bit(s). We observe that in this specific configuration the output          } while (var == correct && i < iterations);
+is always 0x04 00 00 00.
+                                                                           /* return voltage */
+A. Analysis of Undervolting Effects on Multiplications
+                                                                             We then performed a search over different values for both
+   Using MSR 0x198 (IA32_PERF_STATUS), we were able                        operands. The faulty results (see Table II for selected exam-
+to read the voltage in normal operating mode and also record               ples) generally fell into the following categories:
+the voltage when a faulty result was computed. While we
+                                                                              • One to five (contiguous) bits flip, or
+are aware that the measurements in this register might not be
+                                                                              • all most-significant bits flip.
+precise in absolute terms, they reflect the relative undervolting
+precisely. Figure 3 and Figure 4 show the measured relation                  Additionally, we also rarely observed faulty states in be-
+between frequency, normal voltage (blue), and the necessary                tween, cf. the last entry in Table II and the fault used in
+undervolting to trigger a faulty multiplication inside an SGX              Section V-A. From those results, we noted:
+enclave (orange) for the i3-7100U-A and an i7-8650U-A,                        • The smallest first operand to fault was 0x89af;
+respectively.                                                                 • the smallest second operand to fault was 0x1;
+                                                                              • the smallest faulted product was 0x80000 * 0x4, result-
+                                                                                ing in 0x200000; and
+                                                                              • the order of the operands is important when attempting
+                                                                                to produce a fault: For example, 0x4 * 0x80000 never
+                                                                                faulted in our experiments.
+
+                                                                                                      TABLE II
+                                                                             E XAMPLES OF FAULTED MULTIPLICATIONS ON I 3-7100U-B AT 2 GH Z
+
+                                                                             Start value   Multiplier   Faulty result        Flipped bits
+                                                                             0x080004      0x0008       0xfffffffff0400020   0xfffffffff0000000
+                                                                             0xa7fccc      0x0335       0x000000020abdba3c   0x0000000010000000
+                                                                             0x9fff4f      0x00b2       0x000000004f3f84ee   0x0000000020000000
+                                                                             0xacff13      0x00ee       0x000000009ed523aa   0x000000003e000000
+                                                                             0x2bffc0      0x0008       0x00000000005ffe00   0x0000000001000000
+                                                                             0x2bffc0      0x0008       0xfffffffff15ffe00   0xfffffffff0000000
+                                                                             0x2bffc0      0x0008       0x00000100115ffe00   0x0000010010000000
+Fig. 3. Base voltage (blue) and voltage for first fault (orange) vs. CPU
+frequency for the i3-7100U-A
+                                                                              We also investigated the iterations and undervolting required
+  We conducted further investigations from normal (non-                    to produce faults (cf. Table III) on the i3-7100U-B at 2 GHz.
+SGX) code, as we found that these faults were identical to                 A higher number of iterations will fault with less undervolting,
+those inside the SGX enclave. We wrote the following code                  i.e., the probability of a fault is lower with less undervolting.
+to enable the first operand (start_value) and the second                   For a small number of iterations, it is very difficult to induce
+operand (multiplier) to be tested:                                         a fault, as the undervolting required caused the CPU to freeze
+before a fault was observed. For the experiments in Fig. 3 and       To this end, we showcase practical fault attacks on mini-
+Fig. 4, we used a large number of 100,000,000 iterations, so         malist benchmark enclaves using off-the-shelf cryptographic
+faults occur with relatively low undervolting already.               libraries.
+
+                            TABLE III                                A. Corrupting OpenSSL Signatures
+      N UMBER OF ITERATIONS UNTIL A FAULT OCCURS FOR THE                We first developed a simple proof-of-concept application
+      MULTIPLICATION (0 X A E 0000 * 0 X 18) VS . NECESSARY
+            UNDERVOLTING ON I 3-7100U-B AT 2 GH Z .                  using OpenSSL in userspace. This application runs the mul-
+                                                                     tiplication loop from Section III until the first fault occurs
+                     Iterations   Undervolting                       (to make sure the system is in a semi-stable state) and then
+                  1,000,000,000   -130mV                             invokes OpenSSL as follows:
+                    100,000,000   -131mV
+                     10,000,000   -132mV                             system("openssl dgst -sha256 -sign
+                      1,000,000   -141mV                               private.pem test.c | openssl base64
+                        500,000   -146mV                               >> log.txt");
+                        100,000   crash at -161mV
+                                                                        Running at the standard voltage, this proof-of-concept out-
+                                                                     puts a constant signature. Running with undervolting (on the
+                                                                     i3-7100U-A at 1 GHz, -230 mV was sufficient), this generated
+B. Differences between CPUs with Same Model Number and
+                                                                     incorrect, apparently randomly changing signatures. While we
+Temperature Dependencies
+                                                                     have not exploited this fault to factor the RSA key, this
+   Another interesting observation is that the amount of under-      motivating example shows that undervolting can successfully
+volting can differ between CPUs with the same model number.          inject faults into complex cryptographic computations, without
+We observed that the i3-7100U in an Intel NUC7i3BNH: i3-             affecting overall system stability.
+7100U-A had a base voltage of 0.78 V at 1 GHz, and we
+observed the first fault at 0.68 V (over 100 000 000 iterations).    B. Full Key Extraction from RSA-CRT Decryption/Signature
+In contrast, two other (presumably slightly newer) CPUs i3-          in SGX using IPP Crypto
+7100U-B and i3-7100U-C had a base voltage of approximately              The tcrypto API of the Intel SGX-SDK only exposes
+0.69 V at the same frequency and began to fault at 0.6 V.            a limited number of cryptographic primitives. However, the
+   However, the processor with the higher base voltage toler-        developer can also directly call IPP Crypto functions when
+ated more undervolting overall: the system was stable under-         additional functionality is needed. One function that is avail-
+volting up to approximately -250 mV, while the other CPUs            able through this API is decryption or signature generation
+crashed at around -160 mV. This indicates that for certain           using RSA with the frequently used Chinese Remainder
+CPUs, a higher base voltage is configured (potentially in the        Theorem (CRT) optimization. In the terminology of IPP
+factory based on internal testing).                                  Crypto, this is referred to as “type 2” keys initialized through
+   Finally, we observed that the required undervolting to reach      ippsRSA_InitPrivateKeyType2(). We developed a proof-
+a faulty state depends (as expected) on the CPU tempera-             of-concept enclave based on Intel example code [34].
+ture. For example, while the i3-7100U-A reliably faulted at             Given an RSA public key (n, e) and the corresponding
+approximately -250 mV with a CPU temperature of 47◦ C, an            private key (d, p q), RSA-CRT can speedup the computation
+undervolting of -270 mV was required to obtain the same fault        of y = xd (mod n) by a factor of around four. Internally,
+at 39◦ C. While we have not investigated this behaviour in           RSA-CRT makes use of two sub-exponentiations, which are
+detail, we note that the temperature dependency and possible         recombined as:
+differences in “stability” of the fault warrant further investiga-
+tion. All our attacks were performed at room temperature and                  y = [q · cp ] · xdpp + [p · cq ] · xdq q   (mod n)
+caused no impediments.
+                                                                        where dp = d (mod p − 1), dq = d (mod q − 1), xp =
+C. Overvolting                                                       x (mod p), xq = x (mod q), and cp , cq are pre-computed
+                                                                     constants.
+   The VID interface specification limits the maximum voltage
+                                                                        RSA-CRT private key operations (decryption and signature)
+to 1.52 V. According to the CPU datasheets [33], this voltage
+                                                                     are well-known to be vulnerable to the Bellcore and Lenstra
+is within the normal operating region. We experimentally
+                                                                     fault-injection attacks [9], which simply require a fault in
+confirmed that we could not increase the voltage beyond
+                                                                     exactly one of the two exponentiations of the core RSA
+1.516 V (even with a higher value in the MSR), and we did not
+                                                                     operation without further requirements to the nature or location
+observe any faults at 1.516 V at any frequency on i3-7100U-A.
+                                                                     of the fault. Assuming that a fault only affects one of the two
+                                                                                            d
+    IV. F ROM FAULTS TO E NCLAVE K EY E XTRACTION                    sub-exponentiations xpp (mod p) and given the respective
+                                                                     faulty output y 0 , one can factor the modulus n using the
+  Having demonstrated the feasibility of fault injection into        Bellcore attack as:
+SGX enclaves in Section III, we apply the undervolting tech-
+niques to cryptographic libraries used in real-world enclaves.                        q = gcd (y − y 0 , n) , p = n/q
+   The Lenstra method removes the necessity to obtain both                  in an enclave with undervolting as before. Unsurprisingly, the
+correct and faulty output
+                e         for the same input x by computing                probability of a fault hitting a particular round instruction is
+q = gcd (x0 ) − y, n instead.                                               approx. 1/10, which suggests a uniform distribution over each of
+   As a first step to practically demonstrate this attack for SGX,          the ten AES rounds. By repeating the operation often enough
+we successfully injected faults into the ippsRSA_Decrypt()                  (5 times on average) we get a fault in round 8. An example
+function running within an SGX enclave on the i3-7100U-A,                   output for this (using the key 0x000102030405060708090a
+undervolting by -225 mV for the whole duration of the RSA                   0b0c0d0e0f) is the following:
+operation. However, this resulted in non-exploitable faults,                [Enclave] plaintext: 5ABB97CCFE5081A4598A90E1CEF1BC39
+presumably since both sub-exponentiations had been faulted.                 [Enclave] CT1: DE49E9284A625F72DB87B4A559E814C4 <- faulty
+                                                                            [Enclave] CT2: BDFADCE3333976AD53BB1D718DFC4D5A <- correct
+We therefore introduced a second thread (in the untrusted
+code) that resets the voltage to a stable value after one third             input to round 10:
+                                                                            [Enclave]   1: CD58F457 A9F61565 2880132E 14C32401
+of the overall duration of the targeted ECALL. With this                    [Enclave]   2: AEEBC19C D0AD3CBA A0BCBAFA C0D77D9F
+approach, the obtained faults could be used to factor the 2048-
+                                                                            input to round 9:
+bit RSA modulus using the Lenstra and Bellcore attacks, and                 [Enclave]   1: 6F6356F9 26F8071F 9D90C6B2 E6884534
+hence to recover the full key with a single faulty decryption or            [Enclave]   2: 6F6356C7 26F8D01F 9DF7C6B2 A4884534
+
+signature and negligible computational effort. An example for               input to round 8:
+faulty RSA-CRT inputs and outputs is given in Appendix B.                   [Enclave]   1: 1C274B5B 2DFD8544 1D8AEAC0 643E70A1
+                                                                            [Enclave]   2: 1C274B5B 2DFD8544 1D8AEAC0 646670A1
+C. Differential Fault Analysis of AES-NI in SGX
+                                                                               In order to understand the fault (the following profiling is
+   Having demonstrated the feasibility of enclave key-                      not part of the actual attack and only needs to be done once),
+extraction attacks for RSA-CRT, we turn our attention to                    we took both correct and faulty ciphertexts and decrypted them
+Intel AES New Instructions (AES-NI). This set of processor                  round-by-round while comparing the intermediate states. The
+instructions provide very efficient hardware implementations                result can be seen in the above output: Observe that byte one
+for AES key schedule and round computation. For instance,                   (counting from the left in the rightmost word) in round 8
+on the Skylake architecture, an AES round instruction has                   has changed from 0x66 to 0x3E. This faulty byte is actually
+a latency of only four clock cycles and a throughput of                     caused by an XOR with 0x02 (i.e., a single-bit flip) for state
+one cycle per instruction1 . AES-NI is widely used in cryp-                 byte one after SubBytes in round 8. We established this by
+tographic libraries, including SGX’s tcrypto API, which                     simulating the AES invocation and trying different fault masks.
+exposes functions for AES in Galois Counter Mode (GCM),                     Equipped with this fault in round 8, we were able to apply the
+normal counter mode, and in the CMAC construction. These                    differential fault analysis technique by Tunstall et al. [68] as
+crypto primitives are then used throughout the Intel SGX-                   implemented by Jovanovic3 :
+SDK, including crucial operations like sealing and unsealing                   Given a pair of correct and faulty ciphertext on the same
+of enclave data. Other SGX crypto libraries (e.g., mbedtls                  plaintext, this attack is able to recover the full 128-bit AES key
+in Microsoft OpenEnclave) also make use of the AES-NI                       with a computational complexity of only 232 +256 encryptions
+instructions.                                                               on average. We have run this attack in practice and it only
+   Our experiments show that the AES-NI encryption round                    took a couple of minutes to extract the full AES key from the
+instruction (v)aesenc is vulnerable to Plundervolt attacks:                 enclave, including both fault injection and key computation
+we observed faults on the i7-8650U-A with -195 mV under-                    phases. The steps to reproduce this attack with the above pair
+volting and on the i3-7100U-A with -232 mV undervolting.                    of correct and faulty ciphertexts are given in Appendix D.
+   The faults were always a single bit-flip on the leftmost
+two bytes of the round function’s output. Such single bit-flip              D. Faulting Intel SGX’s Key Derivation Primitives
+faults are ideally suited for Differential Fault Analysis (DFA).               Finally, we investigated whether we can successfully apply
+Examples of correct and faulty output are:                                  our undervolting techniques to inject faults in Intel SGX’s
+[Enclave] plaintext: 697DBA24B0885D4E120FFCAB82DDEC25                       hardware-level key derivation instructions. These primitives
+[Enclave] round key: F8BD0C43844E4B4F28A6D3539F3A73E5
+[Enclave] ciphertext1: C9210B59333A07A922DE59788D7AA1A7
+                                                                            form the basis for local and remote attestation, as well as
+[Enclave] ciphertext2: C9230B59333A07A922DE59788D7AA1A7                     sealing, and are indispensable to bootstrap trust in the SGX
+[Enclave] plaintext: 4C96DD4E44B4278E6F49FCFC8FCFF5C9
+[Enclave] round key: BE7ED6DB9171EBBF9EA51569425D6DDE
+                                                                            ecosystem [1]. As with most of SGX’s trusted computing
+[Enclave] ciphertext1: 0D42753C23026D11884385F373EAC66C                     base, complex key derivation functionality is implemented
+[Enclave] ciphertext2: 0D40753C23026D11884385F373EAC66C
+                                                                            in microcode [14] and, according to an Intel patent [47],
+                                                                            may leverage the processor’s native AES-NI instructions to
+  Next, we use these single-round faults to build an enclave
+                                                                            accelerate some of the cryptographic operations. Hence, our
+key-recovery attack against the full AES. We took a canonical
+                                                                            hypothesis is that we can produce incorrect key derivations
+AES implementation using AES-NI instructions2 and ran it
+                                                                            through an Plundervolt attack. While this in itself does not
+  1 https://software.intel.com/sites/landingpage/IntrinsicsGuide/#expand=   directly break SGX’s security objectives (the attestation will
+233&text= mm aesenc si128
+  2 https://gist.github.com/acapola/d5b940da024080dfaf5f                      3 https://github.com/Daeinar/dfa-aes
+simply fail), faulty key derivations may, in turn, reveal in-                           enclaves using other tcrypto APIs. We successfully injected
+formation about the processor’s long-term key material that                             faults into the following primitives among others:
+should never be exposed to software. In this section, we                                AES-GCM In certain cases, faults in sgx_rijndael128GCM
+merely want to show that even complex microcode instructions                                  _encrypt() only affect the MAC, aside from our results
+can be successfully faulted. We leave further exploration and                                 on AES-NI in Section IV-C. Note that DFA is not directly
+cryptanalysis of such faults as future work.                                                  applicable to AES in GCM mode, since it is not possible
+      a) Faulting EGETKEY: Enclaves can make use of SGX’s                                     (if used correctly) to get two encryptions with the same
+key derivation facility by means of a dedicated EGETKEY                                       nonce and plaintext.
+instruction [1, 14]. This instruction derives an enclave-specific                       Elliptic Curves We also observed faults in elliptic curve
+128-bit symmetric key based on a hardware-level master                                        signatures (sgx_ecdsa_sign()) and key exchange
+secret, which is burned into efuses during the processor manu-                                (sgx_ecc256_compute_shared_dhkey()).
+facturing process and never directly exposed to software. The                              This list of cryptographic fault targets is certainly not ex-
+exact key derivation algorithm implemented in the microcode                             haustive. We leave the examination of fault targets for Plunder-
+is largely undocumented, but one Intel patent [47] reveals that                         volt, as well as the evaluation of their practical exploitability
+AES-CMAC is used with a derivative string specifying, among                             for future work, which requires pinpointing the fault location
+others, a software-provided KeyID and the calling enclave’s                             and debugging IPP crypto implementations. There is a large
+identity. We furthermore confirmed that Intel’s official SGX                            body of work regarding the use of faults for key recovery
+software simulator4 indeed relies on AES-CMAC with a fixed                              that could be applicable once the effect of the fault for each
+128-bit secret for key derivations.                                                     implementation has been precisely understood. Fan et al. [17]
+   Our experimental setup consists of a minimal attacker-
+                                                                                        provide an overview of fault attacks against elliptic curves,
+controlled enclave that first prepares a fixed key request and
+                                                                                        while other researchers [18, 15] discuss faults in nonce-based
+thereafter repeatedly derives the expected cryptographic key
+                                                                                        encryption modes like AES-GCM.
+using the EGETKEY assembly instruction. We expect the de-
+rived key to be constant, since we made sure to always supply                               V. M EMORY S AFETY V IOLATIONS DUE TO FAULTS
+the exact same KeyID meta data. However, our experiments                                   In addition to the extraction of cryptographic keys, we show
+on the i3-7100U-C running at 2 GHz with -134 mV under-                                  that Plundervolt can also cause memory safety misbehavior in
+volting showed that Plundervolt can reliably fault such SGX                             certain situations. The key idea is to abuse the fact that com-
+key derivations. We provide several samples of incorrectly                              pilers often rely on correct multiplication results for pointer
+derived keys in Appendix E. Interestingly, we noticed that                              arithmetic and memory allocation sizes. One example for this
+key derivation faults appear to be largely deterministic. That                          would be indexing into an array a of type elem_t: according
+is, for a fixed KeyID, the same (wrong) key seems to be                                 to the C standard, accessing element a[i] requires calculating
+produced most of the time when undervolting, even across                                the address at offset i * sizeof(elem_t). Clearly, out-of-
+reboots. However, we also observed, at least once, that two                             bounds accesses arise if an attacker can fault such multipli-
+different faulty keys can be produced for the same KeyID, cf.                           cations to produce address offsets that are larger or smaller
+Appendix E.                                                                             than the architecturally defined result (cf. Section III). Note
+      b) Faulting EREPORT: SGX supports local attestation                               that Plundervolt ultimately breaks the processor’s ISA-level
+through the EREPORT primitive. This instruction can be in-                              guarantees, i.e., we assume perfectly secure code that has
+voked by a client enclave to create a tagged measurement                                been guarded against both traditional buffer overflows [16] as
+report destined for another target enclave residing on the same                         well as state-of-the-art Spectre-style [42] transient execution
+platform. For this, EREPORT first performs an internal key                              attacks.
+derivation to establish a secret key that can only be derived by                           In this section, we explore two distinct scenarios where
+the intended target enclave executing on the same processor.                            faulty multiplications impair memory safety guarantees in
+This key is thereafter used in the EREPORT microcode to create                          seemingly secure code. First, we fault imul instructions
+a 128-bit AES-CMAC that authenticates the report data. We                               transparently emitted by the compiler to reliably produce
+experimentally confirmed that Plundervolt can indeed reliably                           out-of-bounds array accesses. Next, we analyze trusted SGX
+induce faults in local attestation report MACs. We provide a                            runtime libraries and locate several sensitive multiplications in
+few samples of faulty report MACs in Appendix F. As with the                            allocation size computations that could lead to heap corruption
+EGETKEY experiments above, we noticed that the faulty MACs                              by allocating insufficient memory.
+appear to be deterministic. However, faulty MACs do change
+across reboots as EREPORT generates an internal random Key                              A. Faulting Array Index Addresses
+ID on every processor cycle.                                                               We first focus on the case where a multiplication is used
+E. Faulting Other Intel IPP Crypto Primitives in SGX                                    for computing the effective memory address of an array
+                                                                                        element as follows: &a[i] = &a[0] + i * sizeof(elem_t).
+  In addition to the above key extractions from RSA-CRT and
+                                                                                        However, we found that, in most cases, when the respective
+AES-NI, we applied the undervolting technique to a number of
+                                                                                        type has a size that is a power of two, compilers will use left
+  4 https://github.com/intel/linux-sgx/blob/master/sdk/simulation/tinst/deriv.cpp#L90   bitshifts instead of explicit imul instructions. Furthermore,
+as concluded from the micro-benchmark analysis presented                                                            Attacker-controlled memory page
+in Section III, we found it difficult (though not impossible) to
+                                                                                                                                                       6
+consistently produce multiplication faults where both operands                                                                  MRSIGNER_ADV
+                                                                                                                                     ...
+are ≤ 0xFFFF without crashing the CPU (cf. Section V-B).
+Hence, here we only consider cases in this section where si
+                                                                                                                        Enclave virtual memory range
+zeof(elem_t) 6= 2x and i > 216 .
+                                                                                                    3   AEX
+                                                                         Page fault handler
+      a) Launch Enclave Application Scenario: To illustrate                                                   1         check_wl_entry:        2
+that our attack requirements can be realistically met and            4   mmap(...)                                  ...
+                                                                                                                    entry = wl_base + idx * 0x21
+exploited in compiler-generated enclave code, we constructed
+an example enclave application. Our application scenario takes                                                                   MRSIGNER_A
+                                                                                                                  idx
+advantage of the “flexible launch control” [39] features in                                   5   ERESUME                        MRSIGNER_B
+
+the latest SGX processors via a custom Launch Enclave that                                                                           ...
+
+decides which other enclaves are allowed to be loaded on the
+platform. We loosely based our implementation on the open-
+                                                                    Fig. 5. Example scenario of a custom launch enclave where erroneous
+source reference launch enclave code (psw/ae/ref_le) pro-           multiplication bitflips allow to redirect a trusted white list array lookup to
+vided by Intel as part of its SGX SDK [35]. For completeness,       attacker-controlled memory outside the enclave.
+we refer to Appendix G for full source code and disassembly
+of the relevant functions.
+   Our custom Launch Enclave maintains a global fixed-length        reliably induce predictable faults in the multiplication result
+array of white-listed enclave authors. Each element in this         (the victim Launch Enclave almost always hits an exploitable
+array is a composite struct data type specifying the white-         fault in under 100 invocations). We noticed that Plundervolt
+listed enclave author’s MRSIGNER hash, plus whether or not          frequently causes the higher-order bits to be flipped in the
+her enclaves are allowed access to the special platform “pro-       faulty product. For example, 0x80D36 * 0x21 = 0x109b3f6
+visioning key”. The latter restriction relates to CPU tracking      predictably faults to 0xffffffffe109b417 at 2 GHz and
+privacy concerns [14]. Specifically, the provisioning key is        undervolting of -118 mV on the i3-7100U-C. Notice that flip-
+the only SGX key which is directly derived from a long-term         ping the most-significant bits effectively causes the resulting
+platform-specific cryptographic secret, without first including     product to be interpreted as a large negative offset (in the order
+an internal OWNEREPOCH register. Hence, the provisioning            of magnitude of the computed number) relative to the trusted
+key remains constant as a processor changes owners, and is          array base address. Hence, after adding the faulty product,
+normally only available to privileged architectural enclaves        the resulting address now points in the large untrusted 48-bit
+that establish long-term platform attestation key material.         address space outside the enclave.
+   The security objective of our example scenario is to en-            In the next stage of the attack, the victim enclave unknow-
+force a simple launch control policy: only enclave authors          ingly dereferences the erroneous white list element pointer
+whose MRSIGNER value is present in the global white list            as if it was in-enclave memory. Since the virtual memory
+are allowed to run production enclaves on the system (poten-        region before the enclave base has not been allocated, this
+tially with an additional restriction on the provisioning key       access causes a page fault 3 to be delivered to the un-
+attribute). For this, our sample Launch Enclave repeatedly          trusted operating system. We installed a custom signal handler
+calls a check_wl_entry() function in a for loop to look              4 which subsequently mmap()s the required memory page
+up and compare to every element in the global white list            on demand. At this point, the adversary can setup a bogus
+array. Note that our sample Launch Enclave merely returns a         white list entry with her own MRSIGNER hash and provision-
+non-zero value if access is allowed, as we omitted the actual       ing key attribute in attacker-controlled memory outside the
+computation of the cryptographic launch token for simplicity.       enclave. Note, however, that SGX clears the least significant
+Evidently, after the global white list has been initialized to      12 bits in the reported page fault address to limit page fault
+all zeroes, our Launch Enclave should never return 1 when           side-channel exposure [78]. Hence, for a successful attack,
+looking up the adversary’s non-zero MRSIGNER value.                 we should still determine at which offset within the allocated
+      b) Launch Enclave Exploitation: Figure 5 visualizes the       page to place the bogus MRSIGNER value. To overcome this
+high-level attack flow in our application scenario. For exploita-   challenge, we observe that the multiplication bit-flips induced
+tion, we first turn our attention to the check_wl_entry()           by Plundervolt are often very deterministic and predictable.
+function 1 which indexes into the global white list array.          That is, we noticed that frequently the exact same bits are
+As evident from Appendix G, this array access compiles              flipped by applying a constant XOR mask to the expected
+to an imul $0x21, %rdi, %rdi instruction, which calculates          product (e.g., 0xffffffffe00007e1 in the above example).
+the required offset to be added to the array base address           We thus conveniently pre-compute the expected fault mask by
+afterwards. In order to reliably fault 2 this product, the array    running identical code in our own debug enclave, so that we
+index specified in the %rdi parameter needs to be sufficiently      can afterwards accurately predict the page offset of the faulty
+large (cf. Section III). Specifically, we experimentally estab-     address by XORing the precomputed mask with the correct
+lished that a white list of about 530,000 entries suffices to       product. As a final challenge for this to work, we still require
+knowledge of the correct product, i.e., the architecturally           The above code first computes the expected size _len
+expected array offset depending on the current loop iteration       _arr of the input array, allocates sufficient space on the
+in the enclave. However, this is actually a standard scenario in    enclave heap, and finally copies the input array into the
+classical side-channel attack works, which accurately recon-        enclave before invoking the programmer’s vuln_ecall()
+struct enclave control flow by, for instance, monitoring page       function. Crucially, if a multiplication fault occurs during
+table access patterns [78, 73], cache accesses [58] or interrupt    calculation of the _len_arr variable, a potentially smaller
+counts [71, 72]. To improve reproducibility, we disclose the        buffer will be allocated and passed on to the actual ECALL
+current loop iteration in our current proof-of-concept attack       function. Any subsequent writes or reads to the allocated buffer
+code (Appendix G) providing the same information without            may cause inadvertent enclave heap corruption or disclosure.
+noise.                                                              For example, the above vuln_ecall() implementation is
+   Finally, after the bogus white list entry has been constructed   safeguarded against overflows in a classical sense, but can
+in untrusted memory, the adversary merely resumes 5 the             trigger a heap overflow when the above multiplication is
+victim enclave. The latter will now proceed and unknowingly         faulted and arr is smaller than expected.
+dereferences 6 the attacker-controlled memory page instead             For the type used in this example, we have
+of the trusted white list entry in enclave memory. The attack       sizeof(struct_foo_t) = 0x64. We performed initial
+is successfully concluded when the benign Launch Enclave            testing based on our micro-benchmark from Section III,
+eventually returns one after the adversary’s MRSIGNER and           established a predictable fault for this parameter, and verified
+provisioning key values were successfully matched.                  that the enclave indeed corrupts trusted heap memory when
+                                                                    computing on a buffer with the faulty size. Specifically, we
+B. Faulting Memory Allocation Sizes
+                                                                    found that the multiplication 0x08b864 * 0x64 = 0x36807
+   Apart from array indices, we identified size computations        10 reliably faults to a smaller result 0x1680710 with an
+for dynamic memory allocations as another common program-           undervolting of -250 mV on our i3-7100U-A system.
+ming pattern that relies on correct multiplication results. We         For convenience during exploit development, we artificially
+showed in Section III that imul can also be faulted to produce      injected the same fault at compile time by changing the
+results that are smaller than the correct value. Clearly, heap      generated edger8r code from the Makefile.
+corruption may arise when such a faulty multiplication result             b) calloc() in SGX Runtime Libraries: Another pos-
+is used to allocate a contiguous chunk of heap memory that          sible target for fault injection is the hidden multiplication
+is smaller than the expected size. Since Plundervolt corrupts       involved in calls to the prevalent calloc() function in the
+multiplications silently, i.e., without failing the respective      standard C library. This function is commonly used to allocate
+malloc() library call, the client code has no means of              memory for an array where the number of elements and the
+determining the actual size of the allocated buffer and will        size of each element are provided as separate arguments.
+subsequently read or write out-of-bounds.                           According to the calloc() specification, the resulting buffer
+     a) edger8r-generated Code: To ease secure enclave              will have a total size equal to the product of both arguments
+development, the official Intel SGX-SDK comes with a dedi-          if the allocation succeeds. Note that optimizations of power-
+cated edger8r tool that generates trusted proxy bridge code to      of-two sizes to shifts are not applicable in this case, since the
+transparently copy user arguments to and from enclave private       multiplication happens with generic function parameters.
+heap memory [35, 70]. The tool automatically generates C               Consider the following calloc() implementation from
+code based on the ECALL function’s prototype and explicit           musl-libc, an integral part of the SGX-LKL [54] library
+programmer annotations that specify pointer directions and          OS for running unmodified C applications inside enclaves5 :
+sizes. Consider the following (simplified) example enclave
+code, where the [in,count] attributes are used to specify           void *calloc(size_t m, size_t n)
+                                                                    {
+that arr is an input array with cnt elements:                          if (n && m > (size_t)-1/n) {
+                                                                           errno = ENOMEM;
+void vuln_ecall([in, count=cnt] struct_foo_t *arr,                         return 0;
+                size_t cnt, size_t offset)                             }
+{                                                                      n *= m;
+    if (offset >= cnt) return;                                         void *p = malloc(n);
+                                                                       ...
+    arr[offset].foo1 = 0xdeadbeef;                                  }
+}
+                                                                       In this case, if the product n *= m can be faulted to produce
+   The edger8r tool will generate the following (simplified)        a smaller result, subsequent code may trigger a heap overflow,
+trusted wrapper code for parameter checking and marshalling:        eventually leading to memory leakage, corruption, or possibly
+                                                                    even control flow redirection when neighbouring heap chunks
+...
+size_t _tmp_cnt = ms->ms_cnt;                                       contain function pointers e.g., in a vtable. Based on practical
+size_t _len_arr = _tmp_cnt * sizeof(struct_foo_t);                  experiments with the i3-7100U-A, we artificially injected a
+...
+_in_arr = (struct_foo_t*)malloc(_len_arr);                          realistic fault for the product 0x2bffc0 * 0x8 = 0x15ffe00
+...
+vuln_ecall(_in_arr, _tmp_cnt);                                        5 https://github.com/lsds/sgx-lkl-musl/blob/db8c09/src/malloc/malloc.c#L352
+via code rewriting in SGX-LKL’s musl-libc to cause an                cryptographic primitives is insufficient to protect against Plun-
+insufficient allocation of 0x5ffe00 bytes and a subsequent           dervolt adversaries at the software level.
+heap overflow in a test enclave.                                        While there is a long line of work on dismantling SGX’s
+   We also investigated calloc() implementations in Intel’s          confidentiality guarantees [69, 11, 46, 73, 50, 25, 72] as
+SGX SDK [35] and Microsoft’s OpenEnclave [48], but inter-            well as exploiting classical memory safety vulnerabilities in
+estingly found that their implementations are hardened against       enclaves [45, 8, 70], Plundervolt represents the first attack
+(traditional) integer overflows as follows:                          that directly violates SGX’s integrity guarantees for func-
+if (n_elements != 0) {
+                                                                     tionally correct enclave software. By directly breaking ISA-
+   req = n_elements * elem_size;                                     level processor semantics, Plundervolt ultimately undermines
+   if (((n_elements | elem_size) & ˜(size_t)0xffff)                  even relaxed “transparent enclaved execution” paradigms [66]
+       && (req / n_elements != elem_size))
+     req = MAX_SIZE_T; /* force downstream failure on                that solely require integrity of enclave computations while
+     overflow */                                                     assuming unbounded side-channel leakage.
+ }
+                                                                        The differences and ramifications of violating integrity
+   Note how the above code triggers a division (that would           vs. confidentiality guarantees for enclaved computations can
+detect the faulty product) if at least one of n_elements and         often be rather subtle. For instance, the authors of the Fore-
+elem_size is larger than 0xFFFF. Producing faults where              shadow [69] attack extracted enclave private sealing keys
+both operands are ≤ 0xFFFF (cf. Section III) is possible, e.g.,      (confidentiality breach), which subsequently allowed an active
+we got a fault for 0x97b5 * 0x40 on the i3-7100U-A. How-             man-in-the-middle position to be established - enabling all
+ever, in the majority of attempts, this leads to a crash because     traffic to be read and modified from an enclave (integrity
+the CPU has to be undervolted to the point of becoming               breach). Likewise, we showed that faulty multiplications or
+unstable. The above check (without the restriction on only           encryptions can lead to unintended disclosure of enclave se-
+being active for at least operand being > 0xFFFF) serves as          crets. Our Launch Enclave application scenario of Section V-A
+an example of possible software hardening countermeasures,           is another instance of the tension between confidentiality
+as discussed in Section VII.                                         and integrity. That is, the aforementioned Foreshadow attack
+                                                                     showed how to bypass enclave launch control by extracting
+           VI. D ISCUSSION AND R ELATED W ORK                        the platform’s “launch key” needed to authenticate launch
+   Compared to widely studied fault injection attacks in cryp-       tokens, whereas our attack intervened much more directly
+tographic algorithms, memory safety implications of faulty           with the integrity of the enclaved execution by faulting pointer
+instruction results have received comparatively little attention.    arithmetics and redirecting the trusted white list into attacker-
+In the context of physically injected faults, Govindavajhala         controlled memory.
+et al. [20] demonstrated how a single-bit memory error can
+be exploited to achieve code execution in the Java/.NET                                VII. C OUNTERMEASURES
+VM, using a lightbulb to overheat the memory chip. Barbu                In Intel SGX’s threat model, the operating system is con-
+et al. [5] used laser fault injection to bypass a type check         sidered untrusted. However, we showed that while an enclave
+on a Javacard and load a malicious applet afterwards. In the         is running, privileged adversaries can manipulate MSR 0x150
+context of software-based Rowhammer attacks, on the other            and reliably fault in-enclave computations. Hence, counter-
+hand, Seaborn and Dullien [60] showed how to flip operand            measures cannot be implemented at the level of the untrusted
+bits in x86 instruction streams to escape a Native Client            OS or in the untrusted runtime components. Instead, two
+sandbox, and more recently Gruss et al. [21] flipped opcode          possible approaches to mitigating Plundervolt are possible:
+bits to bypass authentication checks in a privileged victim          preventing unsafe undervolting directly at the level of the CPU
+binary. While flipping bits in instruction opcodes enables the       hardware and microcode, or hardening the trusted in-enclave
+application control flow to be illegally redirected, none of these   code itself against faults. Respective methods can be used
+approaches directly produce incorrect computation results.           separately or—to increase the level of protection—in com-
+Furthermore, Rowhammer attacks originate outside the CPU             bination, as is common practice for high-security embedded
+package and are hence fully mitigated through SGX’s memory           devices like smartcards.
+integrity protection [24], which reliably halts the system if an        In the following, we first overview potential approaches
+integrity check fails [21, 38].                                      to mitigate Plundervolt attacks at the hardware and software
+   To the best of our knowledge, we are the first to explore         levels. Next, we conclude this section by summarizing the
+the memory safety implications of faulty multiplications in          specific mitigation strategy adopted by Intel.
+compiler-generated code. Compared to prior work [65] that
+demonstrated frequency scaling fault injection attacks against       A. Hardware-Level and Microcode-Level Countermeasures
+ARM TrustZone cryptographic implementations, we show that                 a) Disabling MSR Interface: Given the impact of our
+undervolting is not exclusively a concern for cryptographic          findings, we recommend initiating SGX trusted computing
+algorithms. As explored in the following Section VII, this           base recovery by applying microcode updates that completely
+observation has profound consequences for reasoning about            disable the software voltage scaling interface exposed via MSR
+secure enclave code, i.e., merely relying on fault-resistant         0x150. However, given the apparent complexity of dynamic
+voltage and frequency scaling functionality in modern Intel              by the processor. However, this mitigation strategy is fur-
+x86 processors, we are concerned that this proposed solution             ther complicated by our observations that safe voltage levels
+is still rather ad-hoc and does not cover the root cause for Plun-       depend on the current operating frequency and temperature
+dervolt. That is, other yet undiscovered vectors for software-           and may even differ between CPUs of the same model (cf.
+based fault injection through power and clock management                 Section III-A). Hence, establishing such safe values would
+features might exist and would need to be disabled in a similar          require a substantial amount of additional per-chip testing at
+manner.                                                                  each frequency. Even then, circuit-aging effects can affect safe
+   Ultimately, even if all software-accessible interfaces have           values as the processor gets older [40].
+been disabled, adversaries with physical access to the CPU are                 d) Multi-variant Enclave Execution: A perpendicular ap-
+also within Intel SGX’s threat model. Especially disturbing in           proach, instead of trying to prevent undervolting faults directly,
+this respect is that the SerialVID bus between the CPU and               would be to modify processors to reliably detect faulty compu-
+voltage regulator appear to be unauthenticated [30, 31]. Hence           tation results. Such a defense may, for instance, leverage ideas
+adversaries might be able to physically connect to this bus and          from multi-variant execution [28, 76, 43] software hardening
+overwrite the requested voltage directly at the hardware level.          techniques. Specifically: processors could execute enclaved
+Alternatively, advanced adversaries could even replace the               computations twice in parallel on two different cores and halt
+voltage regulator completely with a dedicated voltage glitcher           once the executions diverge. To limit the performance penalty
+(although this may be technically non-trivial given the required         of such an approach, we propose leveraging commodity Hy-
+large currents).                                                         perThreading [36] features in Intel CPUs and turn them from
+       b) Scaling Back Voltage during Enclave Operation:                 a security concern into a security feature for fault resistancy.
+Plundervolt relies on the property that CPU voltage changes              After a long list of SGX attacks [69, 75, 59, 50] demonstrated
+outside of enclave mode persist during enclave execution. A              how enclave secrets can be reconstructed from a sibling CPU
+straw man defense strategy could be to automatically scale               core, Intel officially recommended disabling hyperthreading
+back any applied undervolting when the processor enters en-              when using SGX enclaves [32]. However, this also imposes a
+clave mode. Interestingly, we noticed that Intel seems to have           significant performance impact on any non-SGX workloads.
+already followed this path for its (considerably older) TXT                 A well known solution to fault injection attacks is re-
+trusted computing extensions. In particular, the documentation           dundancy [4], either in hardware, by duplicating potentially
+of the according SENTER instruction mentions that [36, 6-21]:            targeted circuits, or in software by duplicating potentially tar-
+“Before loading and authentication of the target code module is          geted parts of the instruction stream, and frequently checking
+performed, the processor also checks that the current voltage and        for mismatches in both cases. For instance, Oh et al. [52]
+bus ratio encodings correspond to known good values supportable by       and later Reis et al. [56] proposed duplicating the instruction
+the processor. [. . . ] the SENTER function will attempt to change the   stream to produce software that is tolerant against hardware-
+voltage and bus ratio select controls in a processor-specific manner.”
+                                                                         induced faults. In the case of SGX, such a solution might also
+   However, we make the crucial observation that this defense            be applied at the microarchitectural level. The processor would
+strategy does not suffice to fully safeguard Intel SGX enclaves.         simply run the duplicated instructions in parallel on the two
+That is, in contrast to Intel TXT which transfers control to a           hyperthreads of a core. Faults would be reliably detected if the
+measured trusted environment, SGX features a more dynamic                probability that the attacker induced the exact same fault in two
+design where attacker code and trusted enclaves are interfaced           immediately subsequent executions of the same instructions is
+at runtime. Hence, while one core is in enclave mode, another            significantly lower than the probability of observing a single
+physical core could attempt to trigger the undervolting for              fault at some point in time.
+the shared voltage plane in parallel after entering the victim
+enclave. Therefore, such checks would need to be continuously            B. Software-Level Hardening
+enforced every time any core is in enclave mode. This defense                  a) Fault-Resistant Cryptographic Primitives: There is a
+strategy is further complicated by the observation that the time         large body of work regarding fault injection countermeasures
+between a write to MSR 0x150 and the actual voltage change               for cryptographic algorithms, including (generic) temporal
+manifesting is relatively large (order of magnitude of 500k              and/or spatial redundancy [26] and algorithm-specific ap-
+TSC cycles, cf. Fig. 2). Therefore, removing and restoring               proaches such as performing the inverse operation or more
+undervolting on each enclave entry and exit would likely add             advanced techniques like ineffective computation [19].
+a substantial overhead.                                                     For the example of RSA-CRT signature/decryption (cf.
+      c) Limiting to Known Good Values: Even slightly under-             Section IV-B), the result could be verified before outputting by
+volting the CPU creates significant power and heat reductions;           performing a (in the case of RSA with small public exponent)
+properties that are highly desirable in data centers, for mobile         cheap signature verification/encryption operation. Indeed, such
+computing and for other end user applications like gaming.               a check is present by default in some cryptographic libraries,
+Completely removing this feature might incur substantial                 e.g., mbedtls. However, for the Intel SGX-SDK this might
+limitations in practice. As an alternative solution, the exposed         require changes to the API specification of tcrypto, as the
+software interface could be adjusted to limit the amount of              public key is currently not supplied as a parameter to private
+permitted undervolting to known “safe” values whitelisted                key operations.
+   For AES-NI (cf. Section IV-C), an encryption operation                users will receive a ‘CONFIGURATION NEEDED’ message from
+could be followed by a decryption to verify that the plaintext           platforms that do not disable the overclocking mailbox interface.”
+remains unchanged. However, this would incur substantial                    We note that Intel’s strategy to disable MSR 0x150 (i.e.,
+performance overhead, doubling the runtime of an encryption.             said “mailbox interface”) corresponds to our recommended
+Trade-offs like storing the intermediate state after k rounds            mitigation outlined in Section VII-A. However, this strategy
+and then only performing 10 − k inverse rounds (for AES-                 may not cover the root cause for Plundervolt. Other, yet
+128) can defeat DFA but might still be susceptible to statistical        undiscovered, avenues for fault injection through power and
+attacks [18].                                                            clock management features might exist (and would have to
+     b) Application and Compiler Hardening: It is important              be disabled in a similar manner). Finally, we want to stress
+to note that SGX supports general-purpose, non-cryptographic             that, similiar to previous high-profile SGX attacks like Fore-
+code that can also be successfully exploited with Plundervolt,           shadow [69], Intel’s mitigation plan for Plundervolt requires
+as demonstrated in Section V. To further complicate matters,             trusted computing base recovery [1, 14]. That is, after the
+typical enclave runtime libraries contain numerous, potentially          microcode update, different sealing and attestation keys will be
+exploitable mul and imul instructions. For instance, we                  derived depending on whether or not the undervolting interface
+found that the trusted runtime code for a minimalistic enclave           at MSR 0x150 has been disabled at boot time. This allows
+using the Intel SGX-SDK [35] contains 23 multiplications,                remote verifiers to re-establish trust after resealing all existing
+with many in standard library functions like free(). For                 enclave secrets with the new key material.
+comparison, the trusted runtime part of Microsoft’s OpenEn-
+clave SDK [48] contains 203 multiplications, while Graphene-
+                                                                                               VIII. C ONCLUSION
+SGX’s [67] libpal-Linux-SGX.so features 71 mul/imul
+instructions.                                                               In this paper we have identified a new, powerful attack
+   Certain standard library functions like calloc() could be             surface of Intel SGX. We have shown how voltage scaling can
+hardened manually by inserting checks for the correctness of a           be reliably abused by privileged adversaries to corrupt both
+multiplication, e.g., through a subsequent division, as already          integrity and confidentiality of SGX enclaved computations.
+implemented in the Intel SGX-SDK (see Section V-B). How-                 To the best of our knowledge, this represents the first practical
+ever, in functions where many “faultable” multiplications are            attack that directly breaches the integrity guarantees in the
+being used (e.g., public-key cryptography, signal processing,            Intel SGX security architecture. We have proven that this
+or machine learning algorithms), this would incur significant            attack vector is realistic and practical with full key recovery
+overhead. Furthermore, each case of a problematic instruction            PoC attacks against RSA-CRT and AES-NI. Furthermore, we
+needs to be analyzed separately, often at the assembly level             have provided evidence that other micro-instructions can be
+to understand the exact consequences of a successful fault               faulted as well. Some of these instructions, like EGETKEY
+injection. Finally, it should be noted that while we have                and EREPORT, are the basic building blocks that underpin the
+focused on multiplications in our analysis, defenses should              security of the whole SGX ecosystem.
+also take into account the possibility of faulting other high-              We have shown that Plundervolt attacks are not limited to
+latency instructions.                                                    cryptographic primitives, but also enable more subtle memory
+     c) Traditional Memory Safety Hardening: As a final                  safety violations. We have exploited multiplication faults in
+consideration, we recommend applying more general counter-               fundamental programming constructs such as array indexing,
+measures known from traditional memory safety application                and shown their relevance for widespread memory allocation
+hardening [16] in an enclave setting. One approach to hinder             functionality in Intel SGX-SDK edger8r-generated code and
+Plundervolt-induced memory safety exploitation would be to               in the SGX-LKL runtime. In conclusion, our work provides
+randomize the enclave memory layout using systems like                   further evidence that the enclaved execution promise of out-
+SGX-Shield [61]. Yet, it is important to note that these tech-           sourcing sensitive computations to untrusted remote platforms
+niques can only raise the bar for actual exploitation, without           creates new and unexpected attack surfaces that continue to
+removing the actual root cause of the attack.                            be relevant and need to be studied further.
+
+C. Intel’s Mitigation Plan                                                                    ACKNOWLEDGMENTS
+   Following the responsible disclosure, Intel’s Product Secu-
+                                                                            This research is partially funded by the Research Fund KU
+rity Incident Response Team informed us of their mitigation
+                                                                         Leuven, and by the Agency for Innovation and Entrepreneur-
+plans with the following statement:
+                                                                         ship (Flanders). Jo Van Bulck is supported by a grant of
+“After carefully reviewing the CPU voltage setting modification, Intel   the Research Foundation – Flanders (FWO). This research
+is mitigating the issue in two parts, a BIOS patch to disable the        is partially funded by the Engineering and Physical Sci-
+overclocking mailbox interface configuration. Secondly, a microcode      ences Research Council (EPSRC) under grants EP/R012598/1,
+update will be released that reflects the mailbox enablement status
+as part of SGX TCB [Trusted Computing Base] attestation. The             EP/R008000/1, and by the European Union’s Horizon 2020
+Intel Attestation Service (IAS) and the Platform Certificate Retrieval   research and innovation programme under grant agreements
+Service will be updated with new keys in due course. The IAS             No. 779391 (FutureTPM) and No. 681402 (SOPHIA).
+                             R EFERENCES                                             mer.js: A Remote Software-Induced Fault Attack in JavaScript. In
+                                                                                     DIMVA, 2016.
+ [1] Ittai Anati, Shay Gueron, Simon Johnson, and Vincent Scarlata. Innova-     [23] Daniel Gruss, Clémentine Maurice, Klaus Wagner, and Stefan Mangard.
+     tive technology for CPU based attestation and sealing. In Proceedings of        Flush+Flush: A Fast and Stealthy Cache Attack. In DIMVA, 2016.
+     the 2nd international workshop on hardware and architectural support       [24] Shay Gueron. A memory encryption engine suitable for general purpose
+     for security and privacy, volume 13. ACM New York, NY, USA, 2013.               processors. ePrint 2016/204, 2016.
+ [2] Christian Aumüller, Peter Bier, Wieland Fischer, Peter Hofreiter, and     [25] Jago Gyselinck, Jo Van Bulck, Frank Piessens, and Raoul Strackx. Off-
+     Jean-Pierre Seifert. Fault attacks on RSA with CRT: Concrete results            limits: Abusing legacy x86 memory segmentation to spy on enclaved
+     and practical countermeasures. In CHES 2002, 2002.                              execution. In ESSoS, 2018.
+ [3] Zelalem Birhanu Aweke, Salessawi Ferede Yitbarek, Rui Qiao, Reetu-         [26] Hagai Bar-El Hamid, Hamid Choukri, David Naccache, Michael Tun-
+     parna Das, Matthew Hicks, Yossi Oren, and Todd Austin. ANVIL:                   stall, and Claire Whelan. The Sorcerer’s Apprentice Guide to Fault
+     Software-based protection against next-generation Rowhammer attacks.            Attacks. In Proceedings of the IEEE, volume 94, 2006.
+     ACM SIGPLAN Notices, 2016.                                                 [27] Nishad Herath and Anders Fogh. These are Not Your Grand Daddys
+ [4] Hagai Bar-El, Hamid Choukri, David Naccache, Michael Tunstall,                  CPU Performance Counters – CPU Hardware Performance Counters for
+     and Claire Whelan. The sorcerer’s apprentice guide to fault attacks.            Security. In Black Hat Briefings, 2015.
+     Proceedings of the IEEE, 94(2):370–382, 2006.                              [28] Petr Hosek and Cristian Cadar. Varan the unbelievable: An efficient
+ [5] Guillaume Barbu, Hugues Thiebeauld, and Vincent Guerin. Attacks on              n-version execution framework. In ACM SIGPLAN Notices, volume 50,
+     Java Card 3.0 – Combining Fault and Logical Attacks. In Dieter Goll-            pages 339–353. ACM, 2015.
+     mann, Jean-Louis Lanet, and Julien Iguchi-Cartigny, editors, CARDIS        [29] Michael Hutter and Jörn-Marc Schmidt. The temperature side channel
+     ’10, pages 148–163, Berlin, Heidelberg, 2010. Springer.                         and heating fault attacks. In International Conference on Smart Card
+ [6] Sarani Bhattacharya and Debdeep Mukhopadhyay. Curious Case of                   Research and Advanced Applications, pages 219–235. Springer, 2013.
+     Rowhammer: Flipping Secret Exponent Bits Using Timing Analysis.            [30] Infineon. OptiMOS IPOL DC-DC converter single-input voltage,
+     In CHES, 2016.                                                                  30 A buck regulators with SVID. online, accessed 2019-07-29:
+ [7] Eli Biham and Adi Shamir. Differential Fault Analysis of Secret                 https://www.infineon.com/cms/de/product/power/dc-dc-converter/
+     Key Cryptosystems. In Proceedings of the 17th Annual International              integrated-dc-dc-pol-converters/ir38163m/, 2019.
+     Cryptology Conference on Advances in Cryptology – CRYPTO’97, pages         [31] Intel.          Voltage Regulator-Down 11.1: Processor Power
+     513 – 525, 1997.                                                                Delivery Design Guide.                 online, accessed 2019-07-29:
+ [8] Andrea Biondo, Mauro Conti, Lucas Davi, Tommaso Frassetto, and                  https://www.intel.com/content/www/us/en/power-management/
+     Ahmad-Reza Sadeghi. The guard’s dilemma: Efficient code-reuse at-               voltage-regulator-down-11-1-processor-power-delivery-guidelines.
+     tacks against Intel SGX. In 27th USENIX Security Symposium (USENIX              html, 2009.
+     Security 18), pages 1213–1227, Baltimore, MD, 2018. USENIX Asso-           [32] Intel. L1 Terminal Fault SA-00161, August 2018.
+     ciation.                                                                   [33] Intel. 7th Generation Intel Processor Families for U/Y Platforms and 8th
+ [9] Dan Boneh, Richard A. Demillo, and Richard J. Lipton. On the                    Generation Intel Processor Family for U Quad-Core and Y Dual Core
+     Importance of Checking Computations. In Proceedings of Eurocrypt’97,            Platforms. Datasheet, Volume 1 of 2, revision 006, Jan 2019.
+     pages 37 – 51, 1997.                                                       [34] Intel. Developer Reference for Intel Integrated Performance Primitives
+[10] Ferdinand Brasser, Lucas Davi, David Gens, Christopher Liebchen,                Cryptography – Example of Using RSA Primitive Functions.
+     and Ahmad-Reza Sadeghi. CAn’t touch this: Software-only mitigation              online,      accessed   2019-07-29:      https://software.intel.com/en-us/
+     against Rowhammer attacks targeting kernel memory. In USENIX                    ipp-crypto-reference-2019-example-of-using-rsa-primitive-functions,
+     Security Symposium, 2017.                                                       2019.
+[11] Guoxing Chen, Sanchuan Chen, Yuan Xiao, Yinqian Zhang, Zhiqiang            [35] Intel. Get Started with the SDK. online, accessed 2019-05-10: https:
+     Lin, and Ten H Lai. Sgxpectre: Stealing intel secrets from sgx enclaves         //software.intel.com/en-us/sgx/sdk, 2019.
+     via speculative execution. In 2019 IEEE European Symposium on              [36] Intel. Intel R 64 and IA-32 Architectures Software Developer’s Manual;
+     Security and Privacy (EuroS&P), pages 142–157. IEEE, 2019.                      Volume 2 (2A, 2B, 2C & 2D). Number 325383-070US. May 2019.
+[12] Marco Chiappetta, Erkay Savas, and Cemal Yilmaz. Real time detec-          [37] Gorka Irazoqui, Thomas Eisenbarth, and Berk Sunar. MASCAT:
+     tion of cache-based side-channel attacks using hardware performance             Stopping microarchitectural attacks before execution. ePrint 2016/1196,
+     counters. ePrint 2015/1034, 2015.                                               2017.
+[13] Jonathan Corbet. Defending against Rowhammer in the Kernel, October        [38] Yeongjin Jang, Jaehyuk Lee, Sangho Lee, and Taesoo Kim. SGX-Bomb:
+     2016. online, accessed 2019-08-01: https://lwn.net/Articles/704920/.            Locking Down the Processor via Rowhammer Attack. In SysTEX, 2017.
+[14] Victor Costan and Srinivas Devadas. Intel SGX explained. 2016.             [39] Simon Johnson.        An update on 3rd Party Attestation.          online,
+[15] Christoph Dobraunig, Maria Eichlseder, Thomas Korak, Victor Lomné,             accessed 2019-07-30: https://software.intel.com/en-us/blogs/2018/12/09/
+     and Florian Mendel. Statistical Fault Attacks on Nonce-Based Authen-            an-update-on-3rd-party-attestation, December 2018.
+     ticated Encryption Schemes. In Jung Hee Cheon and Tsuyoshi Takagi,         [40] Naghmeh Karimi, Arun Karthik Kanuparthi, Xueyang Wang, Ozgur
+     editors, ASIACRYPT 2016, pages 369–395, Berlin, Heidelberg, 2016.               Sinanoglu, and Ramesh Karri. Magic: Malicious aging in circuits/cores.
+     Springer.                                                                       ACM Transactions on Architecture and Code Optimization (TACO),
+[16] Úlfar Erlingsson, Yves Younan, and Frank Piessens. Low-level software          12(1), 2015.
+     security by example. In Handbook of Information and Communication          [41] Yoongu Kim, Ross Daly, Jeremie Kim, Chris Fallin, Ji Hye Lee,
+     Security, pages 633–658. Springer, 2010.                                        Donghyuk Lee, Chris Wilkerson, Konrad Lai, and Onur Mutlu. Flipping
+[17] Junfeng Fan and Ingrid Verbauwhede. An Updated Survey on Secure                 bits in memory without accessing them: An experimental study of
+     ECC Implementations: Attacks, Countermeasures and Cost, pages 265–              DRAM disturbance errors. In ISCA, 2014.
+     282. Springer, Berlin, Heidelberg, 2012.                                   [42] Paul Kocher, Jann Horn, Anders Fogh, Daniel Genkin, Daniel Gruss,
+[18] T. Fuhr, E. Jaulmes, V. Lomné, and A. Thillard. Fault Attacks on AES           Werner Haas, Mike Hamburg, Moritz Lipp, Stefan Mangard, Thomas
+     with Faulty Ciphertexts Only. In 2013 Workshop on Fault Diagnosis               Prescher, Michael Schwarz, and Yuval Yarom. Spectre Attacks: Ex-
+     and Tolerance in Cryptography, pages 108–118, Aug 2013.                         ploiting Speculative Execution. In S&P, 2019.
+[19] Benedikt Gierlichs, Jörn-Marc Schmidt, and Michael Tunstall. Infective    [43] Koen Koning, Herbert Bos, and Cristiano Giuffrida. Secure and efficient
+     Computation and Dummy Rounds: Fault Protection for Block Ciphers                multi-variant execution using hardware-assisted process virtualization.
+     without Check-before-Output. In Alejandro Hevia and Gregory Neven,              In 2016 46th Annual IEEE/IFIP International Conference on Depend-
+     editors, LATINCRYPT ’12, pages 305–321, Berlin, Heidelberg, 2012.               able Systems and Networks (DSN), pages 431–442. IEEE, 2016.
+     Springer.                                                                  [44] Andrew Kwong, Daniel Genkin, Daniel Gruss, and Yuval Yarom.
+[20] S. Govindavajhala and A. W. Appel. Using memory errors to attack a              RAMBleed: Reading Bits in Memory Without Accessing Them. In
+     virtual machine. In S&P 2003, pages 154–165, May 2003.                          41st IEEE Symposium on Security and Privacy (S&P), 2020.
+[21] Daniel Gruss, Moritz Lipp, Michael Schwarz, Daniel Genkin, Jonas           [45] Jaehyuk Lee, Jinsoo Jang, Yeongjin Jang, Nohyun Kwak, Yeseul Choi,
+     Juffinger, Sioli O’Connell, Wolfgang Schoechl, and Yuval Yarom. An-             Changho Choi, Taesoo Kim, Marcus Peinado, and Brent ByungHoon
+     other Flip in the Wall of Rowhammer Defenses. In S&P, 2018.                     Kang. Hacking in Darkness: Return-oriented Programming against Se-
+[22] Daniel Gruss, Clémentine Maurice, and Stefan Mangard. Rowham-                  cure Enclaves. In 26th USENIX Security Symposium (USENIX Security
+     17), pages 523–539, Vancouver, BC, 2017. USENIX Association.                      Berlin Heidelberg.
+[46] Sangho Lee, Ming-Wei Shih, Prasun Gera, Taesoo Kim, Hyesoon Kim,             [69] Jo Van Bulck, Marina Minkin, Ofir Weisse, Daniel Genkin, Baris
+     and Marcus Peinado. Inferring fine-grained control flow inside SGX                Kasikci, Frank Piessens, Mark Silberstein, Thomas F. Wenisch, Yuval
+     enclaves with branch shadowing. In USENIX Security Symposium, 2017.               Yarom, and Raoul Strackx. Foreshadow: Extracting the keys to the
+[47] Francis X McKeen, Carlos V Rozas, Uday R Savagaonkar, Simon P                     Intel SGX kingdom with transient out-of-order execution. In USENIX
+     Johnson, Vincent Scarlata, Michael A Goldsmith, Ernie Brickell,                   Security Symposium, 2018.
+     Jiang Tao Li, Howard C Herbert, Prashant Dewan, et al. Method and            [70] Jo Van Bulck, David Oswald, Eduard Marin, Abdulla Aldoseri, Flavio
+     apparatus to provide secure application execution, July 21 2015. US               Garcia, and Frank Piessens. A tale of two worlds: Assessing the
+     Patent 9,087,200.                                                                 vulnerability of enclave shielding runtimes. In Proceedings of the 26th
+[48] Microsoft. Open Enclave SDK. online, accessed 2019-05-10: https:                  ACM Conference on Computer and Communications Security (CCS’19).
+     //openenclave.io/sdk/, 2019.                                                      ACM, November 2019.
+[49] Miha Eleršič. Guide to Linux undervolting for Haswell and never            [71] Jo Van Bulck, Frank Piessens, and Raoul Strackx. SGX-Step: A practical
+     Intel CPUs. online, accessed 2019-07-29: https://github.com/mihic/                attack framework for precise enclave execution control. In Proceedings
+     linux-intel-undervolt, 2019.                                                      of the 2nd Workshop on System Software for Trusted Execution, page 4.
+[50] Ahmad Moghimi, Thomas Eisenbarth, and Berk Sunar. MemJam: A                       ACM, 2017. https://github.com/jovanbulck/sgx-step.
+     false dependency attack against constant-time crypto implementations         [72] Jo Van Bulck, Frank Piessens, and Raoul Strackx. Nemesis: Studying
+     in SGX. In CT-RSA, 2018.                                                          Microarchitectural Timing Leaks in Rudimentary CPU Interrupt Logic.
+[51] NotebookReview. The ThrottleStop Guide. online, accessed 2019-                    In Proceedings of the 25th ACM Conference on Computer and Commu-
+     07-29: http://forum.notebookreview.com/threads/the-throttlestop-guide.            nications Security (CCS’18). ACM, October 2018.
+     531329/, 2019.                                                               [73] Jo Van Bulck, Nico Weichbrodt, Rüdiger Kapitza, Frank Piessens, and
+[52] Nahmsuk Oh, Philip P Shirvani, and Edward J McCluskey. Error                      Raoul Strackx. Telling your secrets without page faults: Stealthy page
+     detection by duplicated instructions in super-scalar processors. IEEE             table-based attacks on enclaved execution. In Proceedings of the 26th
+     Transactions on Reliability, 51(1):63–75, 2002.                                   USENIX Security Symposium. USENIX Association, August 2017.
+[53] Matthias Payer. HexPADS: a platform to detect “stealth” attacks. In          [74] Victor van der Veen, Yanick Fratantonio, Martina Lindorfer, Daniel
+     ESSoS, 2016.                                                                      Gruss, Clémentine Maurice, Giovanni Vigna, Herbert Bos, Kaveh
+[54] Christian Priebe, Divya Muthukumaran, Joshua Lind, Huanzhou Zhu,                  Razavi, and Cristiano Giuffrida. Drammer: Deterministic Rowhammer
+     Shujie Cui, Vasily A Sartakov, and Peter Pietzuch. SGX-LKL: Se-                   Attacks on Mobile Platforms. In CCS, 2016.
+     curing the host OS interface for trusted execution. arXiv preprint           [75] Stephan van Schaik, Alyssa Milburn, Sebastian Österlund, Pietro Frigo,
+     arXiv:1908.11143, 2019.                                                           Giorgi Maisuradze, Kaveh Razavi, Herbert Bos, and Cristiano Giuffrida.
+[55] Kaveh Razavi, Ben Gras, Erik Bosman, Bart Preneel, Cristiano Giuf-                RIDL: Rogue In-flight Data Load. In S&P, May 2019.
+     frida, and Herbert Bos. Flip feng shui: Hammering a needle in the            [76] Stijn Volckaert, Bart Coppens, Alexios Voulimeneas, Andrei Homescu,
+     software stack. In USENIX Security Symposium, 2016.                               Per Larsen, Bjorn De Sutter, and Michael Franz. Secure and efficient
+[56] George A Reis, Jonathan Chang, Neil Vachharajani, Ram Rangan, and                 application monitoring and replication. In 2016 USENIX Annual
+     David I August. SWIFT: Software implemented fault tolerance. In                   Technical Conference (ATC16), pages 167–179, 2016.
+     Proceedings of the international symposium on Code generation and            [77] Yuan Xiao, Xiaokuan Zhang, Yinqian Zhang, and Radu Teodorescu.
+     optimization, pages 243–254. IEEE Computer Society, 2005.                         One Bit Flips, One Cloud Flops: Cross-VM Row Hammer Attacks and
+[57] RightMark Gathering. RMClock Utility. online, accessed 2019-07-29:                Privilege Escalation. In USENIX Security Symposium, 2016.
+     http://cpu.rightmark.org/products/rmclock.shtml, 2019.                       [78] Yuanzhong Xu, Weidong Cui, and Marcus Peinado. Controlled-channel
+[58] Michael Schwarz, Daniel Gruss, Samuel Weiser, Clémentine Maurice,                attacks: Deterministic side channels for untrusted operating systems. In
+     and Stefan Mangard. Malware Guard Extension: Using SGX to Conceal                 2015 IEEE Symposium on Security and Privacy, pages 640–656. IEEE,
+     Cache Attacks . In DIMVA, 2017.                                                   2015.
+[59] Michael Schwarz, Moritz Lipp, Daniel Moghimi, Jo Van Bulck, Julian           [79] Tianwei Zhang, Yinqian Zhang, and Ruby B. Lee. Cloudradar: A real-
+     Stecklina, Thomas Prescher, and Daniel Gruss. ZombieLoad: Cross-                  time side-channel attack detection system in clouds. In RAID, 2016.
+     privilege-boundary data sampling. In Proceedings of the 26th ACM Con-
+     ference on Computer and Communications Security (CCS’19). ACM,
+     November 2019.                                                                                      A PPENDIX A
+[60] Mark Seaborn and Thomas Dullien. Exploiting the DRAM rowhammer                       S CRIPT FOR C ONFIGURING CPU F REQUENCY
+     bug to gain kernel privileges. In Black Hat Briefings, 2015.
+[61] Jaebaek Seo, Byoungyoung Lee, Seong Min Kim, Ming-Wei Shih, Insik
+                                                                                  #!/bin/bash
+     Shin, Dongsu Han, and Taesoo Kim. SGX-Shield: Enabling Address
+     Space Layout Randomization for SGX Programs. In NDSS, 2017.                  if [ $# -ne 1 ] ; then
+[62] Sergei P. Skorobogatov. Copy Protection in Modern Microcontrollers,            echo "Incorrect number of arguments" >&2
+     2001. online; accessed 2019-07-29: http://www.cl.cam.ac.uk/∼sps32/             echo "Usage $0 <frequency>" >&2
+     mcu lock.html.                                                                 echo "Example $0 1.6GHz" >&2
+[63] Sergei P. Skorobogatov and Ross J. Anderson. Optical Fault Induction           exit
+     Attacks. In Burton S. Kaliski, Çetin K. Koç, and Christof Paar, editors,   fi
+     CHES 2002, pages 2–12, Berlin, Heidelberg, 2003. Springer.
+                                                                                  sudo cpupower -c all frequency-set -u $1
+[64] Adrian Tang. Security Engineering of Hardware-Software Interface.            sudo cpupower -c all frequency-set -d $1
+     PhD thesis, Columbia University, 2018.
+[65] Adrian Tang, Simha Sethumadhavan, and Salvatore Stolfo.
+     CLKSCREW: Exposing the perils of security-oblivious energy
+     management. In USENIX Security Symposium, 2017.                                                       A PPENDIX B
+[66] Florian Tramer, Fan Zhang, Huang Lin, Jean-Pierre Hubaux, Ari Juels,                          E XAMPLE FAULT FOR RSA-CRT
+     and Elaine Shi. Sealed-glass proofs: Using transparent enclaves to prove
+     and sell knowledge. In 2017 IEEE European Symposium on Security                The following 2048-bit RSA key was taken from the Intel
+     and Privacy (EuroS&P), pages 19–34. IEEE, 2017.                              example code:
+[67] Chia-Che Tsai, Donald E Porter, and Mona Vij. Graphene-SGX: A
+     practical library OS for unmodified applications on SGX. In 2017               n = 0xBBF82F090682CE9C2338AC2B9DA871F7368D07E
+     USENIX Annual Technical Conference (USENIX ATC), 2017.                       ED41043A440D6B6F07454F51FB8DFBAAF035C02AB61EA4
+[68] Michael Tunstall, Debdeep Mukhopadhyay, and Subidh Ali. Differential         8CEEB6FCD4876ED520D60E1EC4619719D8A5B8B807FAFB
+     fault analysis of the advanced encryption standard using a single fault.
+     In Claudio A. Ardagna and Jianying Zhou, editors, Information Security       8E0A3DFC737723EE6B4B7D93A2584EE6A649D060953748
+     Theory and Practice. Security and Privacy of Mobile Devices in Wireless      834B2454598394EE0AAB12D7B61A51F527A9A41F6C1687
+     Communication, pages 224–233, Berlin, Heidelberg, 2011. Springer             FE2537298CA2A8F5946F8E5FD091DBDCB
+  e = 0x11                                                        BDFADCE3333976AD53BB1D718DFC4D5A DE49E9284A625
+  d = 0xA5DAFC5341FAF289C4B988DB30C1CDF83F31251                   F72DB87B4A559E814C4
+E0668B42784813801579641B29410B3C7998D6BC465745                      This fault was obtained on the i7-8650U-A with -195 mV
+E5C392669D6870DA2C082A939E37FDCB82EC93EDAC97FF                    undervolting at 1.9 GHz.
+3AD5950ACCFBC111C76F1A9529444E56AAF68C56C092CD                      We ran the DFA implementation on four cores, knowing
+38DC3BEF5D20A939926ED4F74A13EDDFBE1A1CECC4894A                    that the fault is in byte one as follows:
+F9428C2B7B8883FE4463A4BC85B1CB3C1
+                                                                  ./dfa 4 1 fault.txt
+  The following ciphertext x decrypts to y = xd (mod n):
+  x = 0x1253E04DC0A5397BB44A7AB87E9BF2A039A33D1
+                                                                    This yields 595 key candidates for this particular example,
+E996FC82A94CCD30074C95DF763722017069E5268DA5D1
+                                                                  including the correct secret key value 0x000102030405060
+C0B4F872CF653C11DF82314A67968DFEAE28DEF04BB6D8
+                                                                  708090a0b0c0d0e0f.
+4B1C31D654A1970E5783BD6EB96A024C2CA2F4A90FE9F2
+EF5C9C140E5BB48DA9536AD8700C84FC9130ADEA74E558                                         A PPENDIX E
+D51A74DDF85D8B50DE96838D6063E0955                                              E XAMPLES OF EGETKEY FAULTS
+  y = 0xEB7A19ACE9E3006350E329504B45E2CA82310B2
+                                                                    All samples in this appendix were collected on the i3-
+6DCD87D5C68F1EEA8F55267C31B2E8BB4251F84D7E0B2C
+                                                                  7100U-C running at 2 GHz with -134 mV of undervolting.
+04626F5AFF93EDCFB25C9C2B3FF8AE10E839A2DDB4CDCF
+E4FF47728B4A1B7C1362BAAD29AB48D2869D5024121435                    KEY_ID    = 1966dd54d49f568111ae77074bf14522
+                                                                              860942817065d0cebc7370bd9e5d9549
+811591BE392F982FB3E87D095AEB40448DB972F3AC14F7                    KEY_OK    = 9ed9a757b4bfe29e90833f4b40df4fb7
+BC275195281CE32D2F1B76D4D353E2D                                   KEY_FAULT = 745a2d0054b0f7e2542c1bcd502f7ad5
+  Injecting a fault during the first half of the RSA-CRT          KEY_ID    = 728210dc53f1f22b24e79be5fc375f42
+computation on the i3-7100U-A at 1 GHz with -225 mV un-                       421f9dcb67cb6bac29a7caf9aad94cb6
+dervolting, the following faulty y 0 was obtained in one of our   KEY_OK    = 6049723afc45f7eb1728cd7eb1b7ea66
+                                                                  KEY_FAULT = 43e1ed22d58729db1e4def53a882a3f9
+experiments:
+  y 0 = 0xAA105EAFB6BDD9E5A15443729670B70F0428891                   The following correct/faulty values were obtained for a fixed
+03E023428F37B1CEFFAECC91292772652E2016AA5955DF                    key ID (a47171...). The first faulty key (760e5d...) was
+DA6FD5B685AE062A32DEA9C9E99F516370BE2ED4EF48A3                    observed numerous times over different runs, while the second
+C3513E4026E5DE3647267A83C9C245A72EA9F4D8C2B373                    faulty value (37535d...) only occured in one experiment.
+A8CE70047C922A108807197A6BC15A1DF31E06FCD5521A
+                                                                  KEY_ID    = a4717110f732e75fa4f021ae3fbb6da8
+A00ECC0B3A2A5BCDDE5A8B7B5AAD3015F                                             bbb55e1a8b38dc74e4554749b7ad141f
+                                                                  KEY_OK    = 11fea22c14125fd11de205ca3df643be
+                    A PPENDIX C                                   KEY_FAULT = 760e5d0a50d4ce4a6b5859f58c42b62c
+    F URTHER E XAMPLES FOR AES-NI AESENC FAULTS
+                                                                  KEY_ID    = a4717110f732e75fa4f021ae3fbb6da8
+                                                                              bbb55e1a8b38dc74e4554749b7ad141f
+[Enclave] plaintext: 4C96DD4E44B4278E6F49FCFC8FCFF5C9             KEY_OK    = 11fea22c14125fd11de205ca3df643be
+[Enclave] round key: BE7ED6DB9171EBBF9EA51569425D6DDE             KEY_FAULT = 37535d4ff210de92917cc931a1fe7c08
+[Enclave] ciphertext1: 0D42753C23026D11884385F373EAC66C
+[Enclave] ciphertext2: 0D40753C23026D11884385F373EAC66C
+                                                                                       A PPENDIX F
+[Enclave] plaintext: 2A89F789FAE690774FB2FC04DC8EB7BE
+[Enclave] round key: E420AFB5B6ECE976B7A55812705DC2A7                          E XAMPLES OF EREPORT FAULTS
+[Enclave] ciphertext1: A2A556F8BBE848CA125E110507DC2E0E
+[Enclave] ciphertext2: A2A756F8BBE848CA125E110507DC2E0E             All samples in this appendix were collected on the i3-
+                                                                  7100U-C running at 2 GHz with -134 mV of undervolting.
+[Enclave] plaintext: D15DBCAA47A8D62B281FFCF9CEF49F5D
+[Enclave] round key: FF27B41E3A0F2D9215F4AF61F394C3E8
+[Enclave] ciphertext1: 2203E7B64DEE0F3133FBE61E451F43FD           === Local attestation REPORT: ’REPORT_OK’ ===
+[Enclave] ciphertext2: 2201E7B64DEE0F3133FBE61E451F43FD               CPU_SVN:     0x0809ffffff0200000000000000000000
+                                                                      MISC_SEL:    0x0
+[Enclave] plaintext: A67DBE59F885B1AD4F20FE212A2F1767                 MRENCLAVE:   0x144833bab7d6d1a98154da987f2634b1
+[Enclave] round key: A4A28B5577F4D771C19B20A90B0CFA98                                682311384613dc08d7334e53291eb524
+[Enclave] ciphertext1: 70E2C1040C009C78D64952B4F5B2777A               MRSIGNER:    0xf088eb845e3f5fd691e807942a423dc6
+[Enclave] ciphertext2: 70E0C1040C009C78D64952B4F5B2777A                              5f421c35d79d5a60c019367a72e38170
+                                                                      PROD_ID/SVN: 0x0/0x0
+[Enclave] plaintext: 7815CBC04D8FB2A3B464946A9E9B5596                 DATA:        0x41414141414141414141414141414141
+[Enclave] round key: 596FA60CC6496FD3E9E2B41DF701BA3D                                41414141414141414141414141414141
+[Enclave] ciphertext1: 19C386B99889F93DC16C0D8E3FE3804A                              41414141414141414141414141414141
+[Enclave] ciphertext2: 1DC386B99889F93DC16C0D8E3FE3804A                              41414141414141414141414141414141
+                                                                      KEY_ID:      0xe754cdfebe332605944c1813fa2416ed
+                                                                                     00000000000000000000000000000000
+                                                                      MAC:         0x5ab280f46073878588ce8e537888caaa
+                       A PPENDIX D
+            RUNNING DFA AGAINST AES-NI                            === Local attestation REPORT: ’REPORT_FAULT’ ===
+                                                                      CPU_SVN:     0x0809ffffff0200000000000000000000
+  Based on the fault described in Section IV-C, the input file        MISC_SEL:    0x0
+                                                                      MRENCLAVE:   0x144833bab7d6d1a98154da987f2634b1
+fault.txt to the DFA implementation from https://github.                             682311384613dc08d7334e53291eb524
+com/Daeinar/dfa-aes should contain the following line:                MRSIGNER:    0xf088eb845e3f5fd691e807942a423dc6
+                   5f421c35d79d5a60c019367a72e38170
+    PROD_ID/SVN: 0x0/0x0                                               * enclave author is white listed, plus is optionally
+    DATA:        0x41414141414141414141414141414141                    * allowed access to the platform provisioning key.
+                   41414141414141414141414141414141                    */
+                   41414141414141414141414141414141                   if (memcmp(&(current_entry->mr_signer), mrsigner,
+                   41414141414141414141414141414141                    sizeof(sgx_measurement_t)) == 0)
+    KEY_ID:      0xe754cdfebe332605944c1813fa2416ed                   {
+                   00000000000000000000000000000000                       return (provision ? current_entry->provision_key
+    MAC:         0xb58acd215557ed3bddb7f648173d8bde                                         : 1);
+                                                                      }
+
+                                                                      return 0;
+                    A PPENDIX G                                   }
+    R EFERENCE L AUNCH E NCLAVE I MPLEMENTATION
+                                                                  int get_launch_token(size_t *it, sgx_measurement_t mrsigner
+   In this appendix, we provide the full C source code and             , int provision)
+                                                                  {
+compiled assembly for the minimalist launch enclave applica-          for (size_t i = 0; i < REF_LE_WL_SIZE; i++)
+tion scenario presented in Section V-A. We loosely based our          {
+                                                                          if (check_wl_entry(i, &mrsigner, provision))
+implementation on the open-source reference launch enclave                {
+code (psw/ae/ref_le) provided by Intel as part of its SGX                     return 1;
+                                                                          }
+SDK [35]. Our custom launch enclave enforces a simple
+launch control policy by only returning valid launch tokens for           /* NOTE: we explicitly leak the loop iteration
+                                                                           * here for simplicity; real-world adversaries
+known enclave authors. Specifically, the enclave maintains a               * could use a #PF side-channel or count
+global fixed-length array of known enclave authors (identified             * instructions w precise single-stepping
+                                                                           */
+by the respective MRSIGNER values) plus whether or not they               *it = i;
+are allowed access to the long-term platform provisioning key.        }
+After the global white list has been initialized to all zeroes,       /* For simplicity, we only return true or false and do
+our implementation should never return 1.                              not compute the actual launch token. */
+                                                                      return 0;
+                                                                  }
+/* Minimal example implementation based on <https://github.
+     com/intel/linux-sgx/blob/master/psw/ae/ref_le/ref_le.
+     cpp#L47> */                                                    For completeness, we also provide a disassembled version
+typedef struct _ref_le_white_list_entry_t                         of the relevant check_wl_entry function, as compiled with
+{                                                                 gcc v7.4.0 (optimization level -Os):
+    sgx_measurement_t           mr_signer;
+    uint8_t                     provision_key;
+                                                                  check_wl_entry:
+} ref_le_white_list_entry_t;
+                                                                      imul   $0x21,%rdi,%rdi
+                                                                      push   %rbp
+#define REF_LE_WL_SIZE       0x8D1EE
+                                                                      push   %rbx
+                                                                      lea    g_ref_le_white_list_cache(%rip),%rbx
+ref_le_white_list_entry_t g_ref_le_white_list_cache[
+                                                                      mov    %edx,%ebp
+     REF_LE_WL_SIZE] = { 0 };
+                                                                      mov    $0x20,%edx
+                                                                      sub    $0x8,%rsp
+void init_wl(void)
+                                                                      add    %rdi,%rbx
+{
+                                                                      mov    %rbx,%rdi
+    memset(g_ref_le_white_list_cache, 0x00, sizeof(
+                                                                      callq memcmp
+     ref_le_white_list_entry_t) * REF_LE_WL_SIZE);
+                                                                      xor    %edx,%edx
+}
+                                                                      test   %eax,%eax
+                                                                      jne    1f
+int check_wl_entry(size_t idx, sgx_measurement_t *mrsigner,
+                                                                      test   %ebp,%ebp
+      int provision)
+                                                                      mov    $0x1,%edx
+{
+                                                                      je     1f
+    /*
+                                                                      movzbl 0x20(%rbx),%edx
+     * XXX the following array index compiles to a                1:
+     * multiplication that can be faulted..                           mov    %edx,%eax
+     */                                                               pop    %rdx
+    ref_le_white_list_entry_t *current_entry = &
+                                                                      pop    %rbx
+     g_ref_le_white_list_cache[idx];
+                                                                      pop    %rbp
+                                                                      retq
+    /*
+     * Our exemplary launch policy requires that the
+

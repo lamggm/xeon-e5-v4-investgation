@@ -1,0 +1,171 @@
+{
+  "status": "blocked_thermal_preflight",
+  "target_ratio": 38,
+  "stress_started": false,
+  "msr_writes_this_attempt": false,
+  "samples": [
+    {
+      "elapsed_s": 0.0,
+      "temperatures_c": {
+        "Core 4": 73.0,
+        "Core 11": 70.0,
+        "Core 1": 71.0,
+        "Core 8": 71.0,
+        "Core 5": 75.0,
+        "Core 12": 70.0,
+        "Core 2": 73.0,
+        "Core 9": 72.0,
+        "Core 6": 73.0,
+        "Package id 0": 78.0,
+        "Core 13": 69.0,
+        "Core 3": 77.0,
+        "Core 10": 70.0,
+        "Core 0": 71.0,
+        "Core 14": 70.0
+      }
+    },
+    {
+      "elapsed_s": 1.0,
+      "temperatures_c": {
+        "Core 4": 71.0,
+        "Core 11": 73.0,
+        "Core 1": 73.0,
+        "Core 8": 75.0,
+        "Core 5": 72.0,
+        "Core 12": 72.0,
+        "Core 2": 72.0,
+        "Core 9": 74.0,
+        "Core 6": 71.0,
+        "Package id 0": 77.0,
+        "Core 13": 71.0,
+        "Core 3": 71.0,
+        "Core 10": 74.0,
+        "Core 0": 71.0,
+        "Core 14": 73.0
+      }
+    },
+    {
+      "elapsed_s": 2.01,
+      "temperatures_c": {
+        "Core 4": 74.0,
+        "Core 11": 79.0,
+        "Core 1": 76.0,
+        "Core 8": 80.0,
+        "Core 5": 81.0,
+        "Core 12": 75.0,
+        "Core 2": 81.0,
+        "Core 9": 76.0,
+        "Core 6": 77.0,
+        "Package id 0": 83.0,
+        "Core 13": 79.0,
+        "Core 3": 83.0,
+        "Core 10": 74.0,
+        "Core 0": 80.0,
+        "Core 14": 73.0
+      }
+    },
+    {
+      "elapsed_s": 3.01,
+      "temperatures_c": {
+        "Core 4": 75.0,
+        "Core 11": 81.0,
+        "Core 1": 74.0,
+        "Core 8": 82.0,
+        "Core 5": 84.0,
+        "Core 12": 77.0,
+        "Core 2": 77.0,
+        "Core 9": 78.0,
+        "Core 6": 84.0,
+        "Package id 0": 84.0,
+        "Core 13": 80.0,
+        "Core 3": 82.0,
+        "Core 10": 76.0,
+        "Core 0": 80.0,
+        "Core 14": 75.0
+      }
+    },
+    {
+      "elapsed_s": 4.01,
+      "temperatures_c": {
+        "Core 4": 75.0,
+        "Core 11": 81.0,
+        "Core 1": 74.0,
+        "Core 8": 83.0,
+        "Core 5": 85.0,
+        "Core 12": 78.0,
+        "Core 2": 77.0,
+        "Core 9": 79.0,
+        "Core 6": 85.0,
+        "Package id 0": 85.0,
+        "Core 13": 81.0,
+        "Core 3": 82.0,
+        "Core 10": 75.0,
+        "Core 0": 81.0,
+        "Core 14": 74.0
+      }
+    }
+  ],
+  "throttle_counter_increases": {},
+  "top_processes": [
+    {
+      "pid": "1521056",
+      "comm": "fossilize_repla",
+      "cpu_percent_one_core_100": 91.8
+    },
+    {
+      "pid": "1521055",
+      "comm": "fossilize_repla",
+      "cpu_percent_one_core_100": 91.4
+    },
+    {
+      "pid": "1521059",
+      "comm": "fossilize_repla",
+      "cpu_percent_one_core_100": 91.4
+    },
+    {
+      "pid": "1521057",
+      "comm": "fossilize_repla",
+      "cpu_percent_one_core_100": 91.0
+    },
+    {
+      "pid": "1521058",
+      "comm": "fossilize_repla",
+      "cpu_percent_one_core_100": 90.8
+    },
+    {
+      "pid": "1521053",
+      "comm": "fossilize_repla",
+      "cpu_percent_one_core_100": 90.6
+    },
+    {
+      "pid": "1521054",
+      "comm": "fossilize_repla",
+      "cpu_percent_one_core_100": 90.6
+    },
+    {
+      "pid": "26528",
+      "comm": "Hermes",
+      "cpu_percent_one_core_100": 11.1
+    },
+    {
+      "pid": "26173",
+      "comm": "Hermes",
+      "cpu_percent_one_core_100": 5.7
+    },
+    {
+      "pid": "927",
+      "comm": "hermes",
+      "cpu_percent_one_core_100": 4.9
+    },
+    {
+      "pid": "1288030",
+      "comm": "python",
+      "cpu_percent_one_core_100": 3.6
+    },
+    {
+      "pid": "2177",
+      "comm": "kwin_wayland",
+      "cpu_percent_one_core_100": 1.6
+    }
+  ]
+}

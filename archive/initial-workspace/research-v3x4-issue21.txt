@@ -1,0 +1,30 @@
+https://github.com/freecableguy/v3x4/issues/21
+Hello.
+On my ASUS X99 Deluxe II motherboard, I replaced the I7 6800K with an E5 2696v4, and I was surprised to learn that undervolting the CPU (offset mode) via the BIOS doesn't work.
+I deleted the microcode in the BIOS and added v3x4-0.10b-i406f1-rc9.efi to it. I converted it to FFS using "pbatard's efifs."
+But it doesn't work. Setting any offset mode in the BIOS doesn't change anything. HWInfo also doesn't display the undervolting.
+Could you please tell me if it's even possible to undervolt the CPU (for example, via offset mode) and have the changes displayed in HWInfo? Thank you. I need your help.
+
+![Image](https://github.com/user-attachments/assets/c9f67b94-76e9-4177-9817-08a85027547b)
+
+https://github.com/freecableguy/v3x4/issues/21#issuecomment-3721764197
+I have two E5 2680v4 CPUs in my system, but I plan to remove the motherboard and test the .EFI build in the BIOS when I have time. (https://github.com/freecableguy/v3x4/releases/tag/v3x4-0.10b-i406f1-rc9) However, I suspect it might not work because Intel is being strict with the Broadwell series regarding the MSR (Monitoring System) issue. I intend to test it on the E5 2680v4; if successful, I might upgrade both CPUs in my machine from E5 2699v3 to E5 2699v4 to better utilize them for my work.
+
+https://github.com/freecableguy/v3x4/issues/21#issuecomment-3721772439
+@DagalProject You can visit https://github.com/freecableguy/v3x4/issues/6 to get more information
+
+https://github.com/freecableguy/v3x4/issues/21#issuecomment-3954246789
+I regret to inform this exploit is limited to Haswell-E/EP (Xeon v3) only.
+Support for Broadwell-E/EP (Xeon v4) is not possible under this method.
+
+https://github.com/freecableguy/v3x4/issues/21#issuecomment-3954295373
+So, it is impossible to reduce the voltage on the processor, that’s correct.
+
+https://github.com/freecableguy/v3x4/issues/21#issuecomment-3954413656
+I couldn't say for absolute certain whether or not the driver could be used to at least affect a voltage reduction (offset).
+
+If you look under Releases, you will find RC9 for Broadwell-E/EP source code. Download that and follow the instructions in the Readme to learn how to create and compile point solutions.
+
+It's possible that undervolting can be accomplished without the ability to influence the max multiplier. This driver does both for Xeon v3. I know it won't do multiplier adjustment for Xeon v4, but perhaps will provide for basic undervolting. There has not been extensive v4 testing beyond basic applicability.
+
+Good luck and happy testing!

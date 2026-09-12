@@ -1,0 +1,3 @@
+# Preserve original evidence bytes, including CRLF and whitespace.
+archive/** -text -whitespace
+sources/** -text -whitespace

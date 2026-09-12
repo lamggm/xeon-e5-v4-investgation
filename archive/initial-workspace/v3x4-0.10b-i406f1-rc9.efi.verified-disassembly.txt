@@ -1,0 +1,97 @@
+objdump: /home/lamggm/.cache/xeon-v4-research/v3x4-0.10b-i406f1-rc9.efi: warning: ignoring section flag IMAGE_SCN_MEM_NOT_PAGED in section .text
+objdump: /home/lamggm/.cache/xeon-v4-research/v3x4-0.10b-i406f1-rc9.efi: warning: ignoring section flag IMAGE_SCN_MEM_NOT_PAGED in section .data
+
+/home/lamggm/.cache/xeon-v4-research/v3x4-0.10b-i406f1-rc9.efi:     file format pei-x86-64
+
+
+Disassembly of section .text:
+
+00000000000009df <.text+0x75f>:
+     9df:	b9 94 01 00 00       	mov    ecx,0x194
+     9e4:	0f 32                	rdmsr
+     9e6:	48 c1 e2 20          	shl    rdx,0x20
+     9ea:	48 0b c2             	or     rax,rdx
+     9ed:	48 89 05 1c 21 00 00 	mov    QWORD PTR [rip+0x211c],rax        # 0x2b10
+     9f4:	48 0f ba e0 14       	bt     rax,0x14
+     9f9:	73 10                	jae    0xa0b
+     9fb:	48 8d 0d 8e 18 00 00 	lea    rcx,[rip+0x188e]        # 0x2290
+     a02:	48 83 c4 38          	add    rsp,0x38
+     a06:	e9 e1 05 00 00       	jmp    0xfec
+     a0b:	48 69 0d 0a 21 00 00 	imul   rcx,QWORD PTR [rip+0x210a],0x198        # 0x2b20
+     a12:	98 01 00 00 
+     a16:	48 8b 05 eb 20 00 00 	mov    rax,QWORD PTR [rip+0x20eb]        # 0x2b08
+     a1d:	41 b8 f1 06 04 00    	mov    r8d,0x406f1
+     a23:	8b 54 01 7c          	mov    edx,DWORD PTR [rcx+rax*1+0x7c]
+     a27:	41 3b d0             	cmp    edx,r8d
+     a2a:	74 10                	je     0xa3c
+     a2c:	48 8d 0d bd 18 00 00 	lea    rcx,[rip+0x18bd]        # 0x22f0
+     a33:	48 83 c4 38          	add    rsp,0x38
+     a37:	e9 b0 05 00 00       	jmp    0xfec
+     a3c:	33 c0                	xor    eax,eax
+     a3e:	b9 8b 00 00 00       	mov    ecx,0x8b
+     a43:	33 d2                	xor    edx,edx
+     a45:	0f 30                	wrmsr
+     a47:	48 21 44 24 20       	and    QWORD PTR [rsp+0x20],rax
+     a4c:	8d 48 01             	lea    ecx,[rax+0x1]
+     a4f:	45 33 c9             	xor    r9d,r9d
+     a52:	45 33 c0             	xor    r8d,r8d
+     a55:	e8 26 f8 ff ff       	call   0x280
+     a5a:	b9 8b 00 00 00       	mov    ecx,0x8b
+     a5f:	0f 32                	rdmsr
+     a61:	48 c1 e2 20          	shl    rdx,0x20
+     a65:	48 0b c2             	or     rax,rdx
+     a68:	48 89 05 a1 20 00 00 	mov    QWORD PTR [rip+0x20a1],rax        # 0x2b10
+     a6f:	48 c1 e8 20          	shr    rax,0x20
+     a73:	84 c0                	test   al,al
+     a75:	74 09                	je     0xa80
+     a77:	48 8d 0d f2 18 00 00 	lea    rcx,[rip+0x18f2]        # 0x2370
+     a7e:	eb 82                	jmp    0xa02
+     a80:	e8 0b 00 00 00       	call   0xa90
+     a85:	48 83 c4 38          	add    rsp,0x38
+     a89:	e9 ee 00 00 00       	jmp    0xb7c
+     a8e:	cc                   	int3
+     a8f:	cc                   	int3
+     a90:	48 83 ec 28          	sub    rsp,0x28
+     a94:	48 69 05 81 20 00 00 	imul   rax,QWORD PTR [rip+0x2081],0x198        # 0x2b20
+     a9b:	98 01 00 00 
+     a9f:	48 8b 15 62 20 00 00 	mov    rdx,QWORD PTR [rip+0x2062]        # 0x2b08
+     aa6:	48 8d 0d 43 19 00 00 	lea    rcx,[rip+0x1943]        # 0x23f0
+     aad:	4c 8b 44 10 20       	mov    r8,QWORD PTR [rax+rdx*1+0x20]
+     ab2:	48 8b 94 10 88 01 00 	mov    rdx,QWORD PTR [rax+rdx*1+0x188]
+     ab9:	00 
+     aba:	e8 2d 05 00 00       	call   0xfec
+     abf:	4c 8b 15 42 20 00 00 	mov    r10,QWORD PTR [rip+0x2042]        # 0x2b08
+     ac6:	45 33 c0             	xor    r8d,r8d
+     ac9:	4c 69 0d 4c 20 00 00 	imul   r9,QWORD PTR [rip+0x204c],0x198        # 0x2b20
+     ad0:	98 01 00 00 
+     ad4:	41 8b c8             	mov    ecx,r8d
+     ad7:	4b 8b 44 11 20       	mov    rax,QWORD PTR [r9+r10*1+0x20]
+     adc:	48 d3 e0             	shl    rax,cl
+     adf:	48 83 c1 08          	add    rcx,0x8
+     ae3:	4c 0b c0             	or     r8,rax
+     ae6:	48 83 f9 40          	cmp    rcx,0x40
+     aea:	72 eb                	jb     0xad7
+     aec:	49 8b d0             	mov    rdx,r8
+     aef:	49 8b c0             	mov    rax,r8
+     af2:	48 c1 ea 20          	shr    rdx,0x20
+     af6:	b9 ad 01 00 00       	mov    ecx,0x1ad
+     afb:	0f 30                	wrmsr
+     afd:	49 8b d0             	mov    rdx,r8
+     b00:	b9 ae 01 00 00       	mov    ecx,0x1ae
+     b05:	48 c1 ea 20          	shr    rdx,0x20
+     b09:	0f 30                	wrmsr
+     b0b:	48 b8 00 00 00 00 00 	movabs rax,0x8000000000000000
+     b12:	00 00 80 
+     b15:	b9 af 01 00 00       	mov    ecx,0x1af
+     b1a:	4c 0b c0             	or     r8,rax
+     b1d:	49 8b d0             	mov    rdx,r8
+     b20:	49 8b c0             	mov    rax,r8
+     b23:	48 c1 ea 20          	shr    rdx,0x20
+     b27:	0f 30                	wrmsr
+     b29:	b9 20 06 00 00       	mov    ecx,0x620
+     b2e:	0f 32                	rdmsr
+     b30:	48 c1 e2 20          	shl    rdx,0x20
+     b34:	48 8d 0d 25 19 00 00 	lea    rcx,[rip+0x1925]        # 0x2460
+     b3b:	48 0b c2             	or     rax,rdx
+     b3e:	4b                   	rex.WXB
+     b3f:	8b                   	.byte 0x8b

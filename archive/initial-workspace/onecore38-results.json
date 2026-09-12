@@ -1,0 +1,87 @@
+{
+  "result": "3.8GHz not observed; register programming/activation accepted, effective-clock unlock not proven",
+  "phases": [
+    {
+      "name": "stock_1",
+      "seconds": 3,
+      "workers": 1,
+      "cpu": 2,
+      "completed": true,
+      "samples": 4,
+      "min_mhz": 3272.0,
+      "max_mhz": 3339.0,
+      "mean_mhz": 3315.0,
+      "peak_c": 73,
+      "largest_other_core_sample": {
+        "logical_cpu": "15",
+        "busy_pct": 36.69
+      }
+    },
+    {
+      "name": "override38_1",
+      "seconds": 5,
+      "workers": 1,
+      "cpu": 2,
+      "completed": true,
+      "samples": 8,
+      "min_mhz": 3204.0,
+      "max_mhz": 3330.0,
+      "mean_mhz": 3238.12,
+      "peak_c": 73,
+      "largest_other_core_sample": {
+        "logical_cpu": "23",
+        "busy_pct": 89.47
+      }
+    }
+  ],
+  "msr_evidence": [
+    {
+      "event": "staged",
+      "monotonic": 19927.972116579,
+      "raw": {
+        "0x194": "0x0000000000000000",
+        "0x1ac": "0x0000000000000000",
+        "0x1ad": "0x2020202020212326",
+        "0x1ae": "0x2020202020202020",
+        "0xce": "0xa0080c3bf2811a00"
+      },
+      "wall_time": 1789237061.836186
+    },
+    {
+      "event": "activated",
+      "monotonic": 19927.983566486,
+      "note": "Readback is not effective-clock evidence",
+      "raw": {
+        "0x194": "0x0000000000000000",
+        "0x1ac": "0x8000000000000000",
+        "0x1ad": "0x2020202020212326",
+        "0x1ae": "0x2020202020202020",
+        "0xce": "0xa0080c3bf2811a00"
+      },
+      "wall_time": 1789237061.8476357
+    },
+    {
+      "errors": [],
+      "event": "restored",
+      "monotonic": 19933.050251658,
+      "raw": {
+        "0x194": "0x0000000000000000",
+        "0x1ac": "0x0000000000000000",
+        "0x1ad": "0x2020202020212323",
+        "0x1ae": "0x2020202020202020",
+        "0xce": "0xa0080c3bf2811a00"
+      },
+      "wall_time": 1789237066.9143205
+    },
+    {
+      "event": "exit",
+      "monotonic": 19933.067693146,
+      "status": 0,
+      "wall_time": 1789237066.9317625
+    }
+  ],
+  "container_resume_verified": true,
+  "container": "/fun04-suite-build",
+  "sampling": "CPU2 busy>=80%, fully-contained 0.5s windows with first1.0s timestamps excluded",
+  "source_journal": "/home/lamggm/.hermes/workspaces/xeon-unlock-investigation/override38-7b12d82ac6774d93b5195f2dcf7b90e6.jsonl"
+}

@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/freecableguy/v3x4/issues/21",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/freecableguy/v3x4/issues/6",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/freecableguy/v3x4/releases/tag/v3x4-0.10b-i406f1-rc9",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/freecableguy/v3x4/blob/v3x4-0.10b-i406f1-rc9/v3x4.c",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 5,
+      "url": "https://github.com/BapiGso/v3x4/blob/2dc0a6b0e222e42457fe80088edc4e84a712ff81/v3x4.c",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 6,
+      "url": "https://tieba.baidu.com/p/10508828495",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 7,
+      "url": "https://tieba.baidu.com/p/8388629360",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 8,
+      "url": "https://tieba.baidu.com/p/8513439406",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 9,
+      "url": "https://www.overclock.net/threads/support-question-on-a-xeon-e5-2696-v4.1595804",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 10,
+      "url": "https://raw.githubusercontent.com/BapiGso/v3x4/2dc0a6b0e222e42457fe80088edc4e84a712ff81/README.md",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 11,
+      "url": "https://internet-lab.ru/supermicro_SYS-6018R-MT_cpu",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 12,
+      "url": "https://forums.anandtech.com/threads/what-controls-turbo-core-in-xeons.2496647/page-2",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 13,
+      "url": "https://www.chiphell.com/thread-1761505-1-1.html",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 14,
+      "url": "https://www.overclock.net/threads/intel-xeon-e5-v4.1819481",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 15,
+      "url": "https://forum.overclockers.ua/viewtopic.php?t=157324",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 16,
+      "url": "https://forum.overclockers.ua/viewtopic.php?t=148700&start=1620",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 17,
+      "url": "https://forum.overclockers.ua/viewtopic.php?t=168790&start=200",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 18,
+      "url": "https://www.chiphell.com/thread-2507602-2-1.html",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 19,
+      "url": "https://forum.corona-renderer.com/index.php?topic=12018.75",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 20,
+      "url": "https://api.github.com/repos/BapiGso/v3x4/issues?state=all&per_page=100",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 21,
+      "url": "https://api.github.com/repos/5l1v3r1/v3x4/git/trees/master?recursive=1",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 22,
+      "url": "https://github.com/freecableguy/v3x4/releases/download/v3x4-0.10b-i406f1-rc9/v3x4-0.10b-i306f2-rc9_no_ucode_lock_oc.efi",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 23,
+      "url": "https://github.com/freecableguy/v3x4/releases/download/v3x4-0.10b-i406f1-rc9/v3x4-0.10b-i406f1-rc9.efi",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 24,
+      "url": "https://github.com/freecableguy/v3x4/releases/download/v3x4-0.10b-i406f1-rc9/v3x4-0.10b-i406f1-rc9_no_ucode_check.efi",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 25,
+      "url": "https://github.com/freecableguy/v3x4/forks",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 26,
+      "url": "https://winraid.level1techs.com/t/guide-overclock-bios-mods-for-chinese-x99-mbs/104683/74",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 27,
+      "url": "https://winraid.level1techs.com/t/guide-overclock-bios-mods-for-chinese-x99-mbs/104683/75",
+      "title": "",
+      "accessed": "2026-09-12"
+    }
+  ]
+}

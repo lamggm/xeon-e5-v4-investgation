@@ -1,0 +1,66 @@
+# Xeon E5-2690 v4 — investigação de turbo acima de 3,5 GHz
+
+Repositório local de experimentos, evidências e resultados negativos. **Nenhum unlock acima de 3,5 GHz foi demonstrado até agora.**
+
+## Objetivo e critérios
+
+Superar o turbo original por frequência **efetiva** (APERF/MPERF ou `turbostat Bzy_MHz`), não apenas por escrita/readback de registradores. Primeiro provar com **um único worker fixado na CPU lógica 2**. Qualquer indício acima do stock precisa de repetição e carga com resultado computacional verificável antes de ser chamado de sucesso; um pico isolado próximo de 3500 MHz não basta.
+
+## Plataforma observada na investigação inicial
+
+- Xeon E5-2690 v4, Broadwell-EP, CPUID `406F1`, 14 núcleos / 28 threads.
+- Microcódigo `0xb000040`; placa DMI `INTEL X99-P4 V8.2`, BIOS AMI 5.11 de 2025-02-19.
+- PCI indica HM55: LPC `8086:3b09`, SMBus `8086:3b30`. Nome comercial X99 não identifica o chipset real.
+- Estado stock: `0x1AC=0`, `0x1AD=0x2020202020212323`, `0x1AE=0x2020202020202020`.
+- `0xCE` bit 28 = 1 não garante OC; `0x194` bit 20 = 0 não concede multiplicadores extras.
+
+A identidade e o estado devem ser conferidos novamente antes de cada experimento.
+
+## Resultados preservados
+
+| Ensaio | Frequência efetiva | Interpretação |
+|---|---|---|
+| 38× apenas no bin 1C | 3204–3330 MHz | Inconclusivo para ativação do bin: um worker não significa apenas um núcleo físico ativo |
+| Controle 30× uniforme nos bins 1–14 | 2999–3000 MHz | Override realmente impõe teto menor, apesar de pedidos acima de 30× |
+| 38× uniforme nos bins 1–14 | 3221–3358 MHz | Esse caminho não demonstrou aumento acima do turbo original |
+
+No ensaio controlado anterior: pico observado de 54 °C, sem aumento dos contadores de throttling e restauração verificada. **`stress --cpu` sair com código zero não valida correção aritmética**: os registros antigos de “sem erro reportado” não equivalem a estabilidade comprovada.
+
+## Organização
+
+- `archive/initial-workspace/`: cópia imutável dos scripts, journals JSONL, telemetria e relatórios da investigação anterior. Caminhos absolutos nos documentos são históricos.
+- `sources/v4-research/`: fontes e páginas capturadas, revisão de forks, EFI publicados, hashes e desassemblagem. Binários são material de auditoria, **não executar nem instalar**.
+- `sources/agent-reports/`: pesquisas E3/E5 produzidas pelos subagentes; alegações exigem conferência da fonte.
+- `scripts/`: cópias operacionais dos controladores e testes; evoluções ficam em commits separados do arquivo histórico.
+- `runs/`: novos ensaios, preflights, dry-runs, testes e relatórios.
+- `provenance.json`: origem, tamanho e SHA-256 dos artefatos importados.
+
+Leituras principais: [teste controlado](archive/initial-workspace/controlled-turbo-report.md), [registradores e próximos testes](archive/initial-workspace/registers-next-tests-report.md), [ledger de fontes](archive/initial-workspace/register-research-ledger.json), [pesquisa E5 v4](sources/v4-research/REPORT.md).
+
+## Segurança e escopo
+
+- Um worker; ratios uniformes nos bins 1–14, preservando campos 15–16. Não escalar automaticamente a carga.
+- Sem tensão extra, BCLK, alteração de BIOS, potência, proteção térmica, governor, EPB ou hotplug de CPUs.
+- Preflight <90 °C; corte >=98 °C; entre fases <80 °C; deadline de 60 s.
+- Journal com `fsync`; desativar e conferir `0x1AC` antes de restaurar `0x1AD`/`0x1AE`; leitura independente após o ensaio.
+- SIGKILL, hard hang, reset, queda de energia e I/O bloqueado podem impedir rollback por software. Não há watchdog externo.
+- Escritas MSR podem marcar `CPU_OUT_OF_SPEC`; restauração não apaga o taint histórico.
+- Não interromper builds alheios. Se houver carga pesada, identificar e coordenar a pausa antes da janela.
+- Não executar EFI RC9: a auditoria encontrou semáforo Haswell em `0x1AF`, apesar de CPUID v4; uma variante fecha OC Lock.
+- Mailbox `0x150`: validar comando GET individual e busy/status antes de consultar. Sem varredura de opcodes/SETs.
+- BCLK depende de identificar o PLL físico e a distribuição de clocks; não tentar por nome da placa.
+
+## Próxima hipótese testável
+
+Testar degraus 34×, 35× e 36×, mantendo controle 30× e referências stock. Isso delimita o comportamento perto do teto em vez de extrapolar a falha em 38×. Falhar não prova impossibilidade universal, mas elimina uma hipótese concreta.
+
+## Reprodução sem hardware
+
+```sh
+cd scripts
+python3 checks_stress38.py
+python3 checks_controlled_turbo.py
+python3 controlled_turbo.py --dry-run
+```
+
+`--execute` exige sudo e altera MSRs reais; não faz parte da validação ordinária de software. O código é específico para este host e aborta em identidade/estado incompatível. Repositório sem remote; nenhuma publicação no GitHub foi realizada.

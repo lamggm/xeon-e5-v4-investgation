@@ -1,0 +1,121 @@
+turbostat version 2026.04.21 - Len Brown <lenb@kernel.org>
+Kernel command line: BOOT_IMAGE=/@/boot/vmlinuz-linux root=UUID=REDACTED-ROOTFS-UUID-01 rw rootflags=subvol=@ loglevel=3 quiet nvidia_drm.modeset=1 nvidia_drm.fbdev=1 video=DP-2:2560x1440@60
+cpu 0 pkg 0 die 0 l3 0 node 0 lnode 0 module 0x0 core 0 ht_id 0 siblings 0 14 -1 -1
+cpu 1 pkg 0 die 0 l3 0 node 0 lnode 0 module 0x2 core 1 ht_id 0 siblings 1 15 -1 -1
+cpu 2 pkg 0 die 0 l3 0 node 0 lnode 0 module 0x4 core 2 ht_id 0 siblings 2 16 -1 -1
+cpu 3 pkg 0 die 0 l3 0 node 0 lnode 0 module 0x6 core 3 ht_id 0 siblings 3 17 -1 -1
+cpu 4 pkg 0 die 0 l3 0 node 0 lnode 0 module 0x8 core 4 ht_id 0 siblings 4 18 -1 -1
+cpu 5 pkg 0 die 0 l3 0 node 0 lnode 0 module 0xa core 5 ht_id 0 siblings 5 19 -1 -1
+cpu 6 pkg 0 die 0 l3 0 node 0 lnode 0 module 0xc core 6 ht_id 0 siblings 6 20 -1 -1
+cpu 7 pkg 0 die 0 l3 0 node 0 lnode 0 module 0x10 core 8 ht_id 0 siblings 7 21 -1 -1
+cpu 8 pkg 0 die 0 l3 0 node 0 lnode 0 module 0x12 core 9 ht_id 0 siblings 8 22 -1 -1
+cpu 9 pkg 0 die 0 l3 0 node 0 lnode 0 module 0x14 core 10 ht_id 0 siblings 9 23 -1 -1
+cpu 10 pkg 0 die 0 l3 0 node 0 lnode 0 module 0x16 core 11 ht_id 0 siblings 10 24 -1 -1
+cpu 11 pkg 0 die 0 l3 0 node 0 lnode 0 module 0x18 core 12 ht_id 0 siblings 11 25 -1 -1
+cpu 12 pkg 0 die 0 l3 0 node 0 lnode 0 module 0x1a core 13 ht_id 0 siblings 12 26 -1 -1
+cpu 13 pkg 0 die 0 l3 0 node 0 lnode 0 module 0x1c core 14 ht_id 0 siblings 13 27 -1 -1
+cpu 14 pkg 0 die 0 l3 0 node 0 lnode 0 module 0x0 core 0 ht_id 1 siblings 0 14 -1 -1
+cpu 15 pkg 0 die 0 l3 0 node 0 lnode 0 module 0x2 core 1 ht_id 1 siblings 1 15 -1 -1
+cpu 16 pkg 0 die 0 l3 0 node 0 lnode 0 module 0x4 core 2 ht_id 1 siblings 2 16 -1 -1
+cpu 17 pkg 0 die 0 l3 0 node 0 lnode 0 module 0x6 core 3 ht_id 1 siblings 3 17 -1 -1
+cpu 18 pkg 0 die 0 l3 0 node 0 lnode 0 module 0x8 core 4 ht_id 1 siblings 4 18 -1 -1
+cpu 19 pkg 0 die 0 l3 0 node 0 lnode 0 module 0xa core 5 ht_id 1 siblings 5 19 -1 -1
+cpu 20 pkg 0 die 0 l3 0 node 0 lnode 0 module 0xc core 6 ht_id 1 siblings 6 20 -1 -1
+cpu 21 pkg 0 die 0 l3 0 node 0 lnode 0 module 0x10 core 8 ht_id 1 siblings 7 21 -1 -1
+cpu 22 pkg 0 die 0 l3 0 node 0 lnode 0 module 0x12 core 9 ht_id 1 siblings 8 22 -1 -1
+cpu 23 pkg 0 die 0 l3 0 node 0 lnode 0 module 0x14 core 10 ht_id 1 siblings 9 23 -1 -1
+cpu 24 pkg 0 die 0 l3 0 node 0 lnode 0 module 0x16 core 11 ht_id 1 siblings 10 24 -1 -1
+cpu 25 pkg 0 die 0 l3 0 node 0 lnode 0 module 0x18 core 12 ht_id 1 siblings 11 25 -1 -1
+cpu 26 pkg 0 die 0 l3 0 node 0 lnode 0 module 0x1a core 13 ht_id 1 siblings 12 26 -1 -1
+cpu 27 pkg 0 die 0 l3 0 node 0 lnode 0 module 0x1c core 14 ht_id 1 siblings 13 27 -1 -1
+CPUID(0): GenuineIntel 0x14 CPUID levels
+CPUID(1): family:model:stepping 0x6:4f:1 (6:79:1) microcode 0xb000040
+CPUID(0x80000000): max_extended_levels: 0x80000008
+CPUID(1): SSE3 MONITOR SMX EIST TM2 No-HV TSC MSR ACPI-TM HT TM
+CPUID(6): APERF, TURBO, DTS, PTM, No-HWP, No-HWPnotify, No-HWPwindow, No-HWPepp, No-HWPpkg, EPB
+cpu0: MSR_IA32_MISC_ENABLE: 0x00850089 (TCC EIST MWAIT PREFETCH TURBO)
+CPUID(7): No-SGX No-Hybrid
+cpu0: MSR_PLATFORM_INFO: 0xa0080c3bf2811a00
+12 * 100.0 = 1200.0 MHz max efficiency frequency
+26 * 100.0 = 2600.0 MHz base frequency
+cpu0: MSR_TURBO_RATIO_LIMIT: 0x2020202020212323
+32 * 100.0 = 3200.0 MHz max turbo 8 active cores
+32 * 100.0 = 3200.0 MHz max turbo 7 active cores
+32 * 100.0 = 3200.0 MHz max turbo 6 active cores
+32 * 100.0 = 3200.0 MHz max turbo 5 active cores
+32 * 100.0 = 3200.0 MHz max turbo 4 active cores
+33 * 100.0 = 3300.0 MHz max turbo 3 active cores
+35 * 100.0 = 3500.0 MHz max turbo 2 active cores
+35 * 100.0 = 3500.0 MHz max turbo 1 active cores
+cpu0: MSR_CONFIG_TDP_NOMINAL: 0x0000001a (base_ratio=26)
+cpu0: MSR_CONFIG_TDP_LEVEL_1: 0xdc087000150438 (PKG_MIN_PWR_LVL1=220 PKG_MAX_PWR_LVL1=2160 LVL1_RATIO=21 PKG_TDP_LVL1=1080)
+cpu0: MSR_CONFIG_TDP_LEVEL_2: 0xdc087000000000 (PKG_MIN_PWR_LVL2=220 PKG_MAX_PWR_LVL2=2160 LVL2_RATIO=0 PKG_TDP_LVL2=0)
+cpu0: MSR_CONFIG_TDP_CONTROL: 0x00000000 ( lock=0)
+cpu0: MSR_TURBO_ACTIVATION_RATIO: 0x00000000 (MAX_NON_TURBO_RATIO=0 lock=0)
+cpu0: cpufreq driver: intel_cpufreq
+cpu0: cpufreq governor: schedutil
+cpufreq intel_pstate no_turbo: 0
+cpu0: MSR_MISC_PWR_MGMT: 0x00402000 (ENable-EIST_Coordination DISable-EPB DISable-OOB)
+cpu0: EPB: 6 (balanced)
+cpu0: MSR_IA32_POWER_CTL: 0x29040059 (C1E auto-promotion: DISabled)
+cpu0: MSR_PKG_CST_CONFIG_CONTROL: 0x00018403 (locked, pkg-cstate-limit=3 (pc6), automatic c-state conversion=on)
+/dev/cpu_dma_latency: 2000000000 usec (default)
+current_driver: intel_idle
+current_governor: menu
+current_governor_ro: menu
+cpu0: POLL: CPUIDLE CORE POLL IDLE
+cpu0: C1: MWAIT 0x00
+cpu0: C1E: MWAIT 0x01
+cpu0: C3: MWAIT 0x10
+cpu0: C6: MWAIT 0x20
+cpu0: MSR_PKGC3_IRTL: 0x00000000 (NOTvalid, 0 ns)
+cpu0: MSR_PKGC6_IRTL: 0x00000000 (NOTvalid, 0 ns)
+Uncore Frequency package0 die0: 1200 - 2700 MHz (1200 - 2700 MHz) 2700 MHz
+RAPL: 1942 sec. Joule Counter Range, at 135 Watts
+intel-rapl:0: package-0 999.4ms:135W,max:135W 7.8ms:162W,max:270W
+cpu0: MSR_RAPL_POWER_UNIT: 0x000a0e03 (0.125000 Watts, 0.000061 Joules, 0.000977 sec.)
+cpu0: MSR_PKG_POWER_INFO: 0x2f087001b80438 (135 W TDP, RAPL 55 - 270 W, 0.045898 sec.)
+cpu0: MSR_PKG_POWER_LIMIT: 0x7851000158438 (UNlocked)
+cpu0: PKG Limit #1: ENabled (135.000 Watts, 1.000000 sec, clamp ENabled)
+cpu0: PKG Limit #2: ENabled (162.000 Watts, 0.007812* sec, clamp ENabled)
+cpu0: MSR_VR_CURRENT_CONFIG: 0x10141480000510
+cpu0: PKG Limit #4: 162.000000 Watts (locked)
+cpu0: MSR_DRAM_POWER_INFO,: 0x2f010800120093 (18 W TDP, RAPL 2 - 33 W, 0.045898 sec.)
+cpu0: MSR_DRAM_POWER_LIMIT: 0x00000000 (UNlocked)
+cpu0: DRAM Limit: DISabled (0.000 Watts, 0.000977 sec, clamp DISabled)
+cpu0: MSR_IA32_TEMPERATURE_TARGET: 0x00670a00 (103 C)
+cpu0: MSR_IA32_PACKAGE_THERM_STATUS: 0x88210000 (70 C)
+cpu0: MSR_IA32_PACKAGE_THERM_INTERRUPT: 0x00000003 (103 C, 103 C)
+cpu0: MSR_IA32_THERM_STATUS: 0x88260280 (65 C +/- 1)
+cpu0: MSR_IA32_THERM_INTERRUPT: 0x00000003 (103 C, 103 C)
+cpu1: MSR_IA32_THERM_STATUS: 0x88270280 (64 C +/- 1)
+cpu1: MSR_IA32_THERM_INTERRUPT: 0x00000003 (103 C, 103 C)
+cpu2: MSR_IA32_THERM_STATUS: 0x88250280 (66 C +/- 1)
+cpu2: MSR_IA32_THERM_INTERRUPT: 0x00000003 (103 C, 103 C)
+cpu3: MSR_IA32_THERM_STATUS: 0x88230280 (68 C +/- 1)
+cpu3: MSR_IA32_THERM_INTERRUPT: 0x00000003 (103 C, 103 C)
+cpu4: MSR_IA32_THERM_STATUS: 0x88260280 (65 C +/- 1)
+cpu4: MSR_IA32_THERM_INTERRUPT: 0x00000003 (103 C, 103 C)
+cpu5: MSR_IA32_THERM_STATUS: 0x88250280 (66 C +/- 1)
+cpu5: MSR_IA32_THERM_INTERRUPT: 0x00000003 (103 C, 103 C)
+cpu6: MSR_IA32_THERM_STATUS: 0x88270280 (64 C +/- 1)
+cpu6: MSR_IA32_THERM_INTERRUPT: 0x00000003 (103 C, 103 C)
+cpu7: MSR_IA32_THERM_STATUS: 0x88250280 (66 C +/- 1)
+cpu7: MSR_IA32_THERM_INTERRUPT: 0x00000003 (103 C, 103 C)
+cpu8: MSR_IA32_THERM_STATUS: 0x88230280 (68 C +/- 1)
+cpu8: MSR_IA32_THERM_INTERRUPT: 0x00000003 (103 C, 103 C)
+cpu9: MSR_IA32_THERM_STATUS: 0x88280000 (63 C +/- 1)
+cpu9: MSR_IA32_THERM_INTERRUPT: 0x00000003 (103 C, 103 C)
+cpu10: MSR_IA32_THERM_STATUS: 0x88280280 (63 C +/- 1)
+cpu10: MSR_IA32_THERM_INTERRUPT: 0x00000003 (103 C, 103 C)
+cpu11: MSR_IA32_THERM_STATUS: 0x88280280 (63 C +/- 1)
+cpu11: MSR_IA32_THERM_INTERRUPT: 0x00000003 (103 C, 103 C)
+cpu12: MSR_IA32_THERM_STATUS: 0x88280280 (63 C +/- 1)
+cpu12: MSR_IA32_THERM_INTERRUPT: 0x00000003 (103 C, 103 C)
+cpu13: MSR_IA32_THERM_STATUS: 0x88280280 (63 C +/- 1)
+cpu13: MSR_IA32_THERM_INTERRUPT: 0x00000003 (103 C, 103 C)
+cpu0: MSR_MISC_FEATURE_CONTROL: 0x00000000 (L2-Prefetch L2-Prefetch-pair L1-Prefetch L1-IP-Prefetch)
+usec	Time_Of_Day_Seconds	APIC	X2APIC	Avg_MHz	Busy%	Bzy_MHz	TSC_MHz	IPC	IRQ	NMI	SMI	LLCMRPS	LLC%hit	POLL-	POLL	C1-	C1	C1+	C1E-	C1E	C1E+	C3-	C3	C3+	C6-	C6	C6+	POLL%	C1%	C1E%	C3%	C6%	CPU%c1	CPU%c3	CPU%c6	CoreTmp	CoreThr	PkgTmp	Pkg%pc2	Pkg%pc3	Pkg%pc6	PkgWatt	RAMWatt	PKG_%	RAM_%	UncMHz
+14193	1789233607.895425	-	-	306	16.64	1837	2602	1.10	26985	0	0	148	96.28	0	528	271	12056	5733	2108	23653	4959	5948	12147	2109	14592	24374	0	0.03	4.29	8.19	9.51	62.03	47.28	4.71	31.37	70	0	71	0.00	0.00	0.00	26.78	0.00	0.00	0.00	2700
+13136	1789233608.908732	-	-	386	22.60	1706	2602	1.03	31711	1	0	191	94.88	0	598	328	13072	6079	2753	23255	4918	6528	12959	1972	16144	25131	0	0.02	4.81	8.16	9.39	55.76	45.78	4.28	27.34	68	0	69	0.00	0.00	0.00	25.68	0.00	0.00	0.00	2200
+14598	1789233609.923680	-	-	584	26.31	2218	2601	1.04	37643	1	0	273	90.44	0	1541	540	18291	9561	3377	26575	5509	7932	16364	3051	13038	22018	0	0.08	5.74	8.76	13.11	46.72	50.90	5.73	17.06	71	0	71	0.00	0.00	0.00	30.58	0.00	0.00	0.00	2700

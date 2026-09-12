@@ -1,0 +1,63 @@
+## Achado novo mais importante: examinei os binários RC9
+
+**A divergência fonte/binário foi parcialmente resolvida por disassembly real, sem executar os EFI:**
+
+- Os **três assets** da release Broadwell comparam CPUID com **`0x406F1`**.
+- Todos escrevem ratios em `0x1AD/0x1AE` e ativam o semáforo em **`0x1AF`, bit63** — não `0x1AC`.
+- Até o arquivo chamado **`i306f2-rc9_no_ucode_lock_oc.efi`** compara **406F1**! Ele também **seta `0x194[20]` ao terminar**: fecha OC Lock, não o desbloqueia.
+- O `i406f1-rc9_no_ucode_check.efi` realmente remove a rejeição por revisão de microcode, mas conserva o caminho `1AF`.[22][23][24]
+
+No asset normal: comparação 406F1 em `0xa1d–0xa27`; `mov ecx,0x1af` em `0xb15`, seguido de `wrmsr` em `0xb27`. SHA-256:
+
+```text
+c9d3c0c3edb7e9123ae22b09f62feb299b25a29d9770429946de39bec0c98875
+```
+
+**Consequência:** não devemos mais dizer somente “a fonte da tag parece errada”. Os executáveis publicados realmente tinham alvo Broadwell, mas conservaram o semáforo Haswell. Isso enfraquece seu valor como teste definitivo da implementação correta de Broadwell; **não invalida o ensaio local**, que já usou `1AC` e teve controle de underclock obedecido.
+
+## Relatos concretos que sobreviveram à leitura
+
+- **RC9 v4 dual: negativo primário.** O autor escreveu “I have personally verified this does not work for v4 Xeon in dual configuration”. Não oferece modelo, placa, microcode ou logs completos. Sua negativa posterior é explicitamente **“under this method”**, não demonstração de impossibilidade universal.  
+  https://github.com/freecableguy/v3x4/issues/6#issuecomment-649622854  
+  https://github.com/freecableguy/v3x4/issues/21#issuecomment-3954246789
+
+- **E5-2696v4: BCLK positivo, não unlock de multiplicador.** The Veterant relata Cinebench R15 ~3045 pontos a BCLK103, RealBench a102, teto103,50 e falha em104. A thread começa com ASUS, mas posteriormente ele diz estar usando **MSI**; não atribuir o resultado à ASUS sem ressalva. Posts12–15.[9]
+
+- **E5-2620v4 dual, relato russo: turbo stock obtido sacrificando núcleos.** Supermicro SYS-6018R-MT/X10DRL-i; atualiza BIOS/IPMI, desliga HT, deixa **dois núcleos por socket**, obtém3000MHz no stress do CPU-Z. O título chama de overclock, mas não demonstra TBU dos oito núcleos originais nem acima de stock.[11]
+
+- **2680v4 + BIOS B2: falha concreta de boot**, não sucesso. WinRaid post74 relata travamento/desligamento na entrada do SO; post75 explica que B2 é destinado ao TBU v3.[26][27]
+
+**Não confirmei sucesso reproduzível de multiplicador acima do turbo stock nem 35x all-core no2690v4 retail. Também não confirmei exceção ES/QS identificada por Q-spec e CPUID.**
+
+## Código/forks e candidatos
+
+- API enumerou **27 forks diretos**; li **26 arquivos `v3x4.c`**, agrupados em **5 conteúdos distintos**; um fork retornou404. Apenas BapiGso mencionava406F1/Broadwell nesses arquivos, e nenhum continha`0x1ac`.
+- **BapiGso não traz um novo exploit demonstrado**: whitelist Broadwell experimental, desativada por padrão; mantém1AF, exige microcodezero e OC Lock limpo. Atenção: o padrão do fork já aplica **−50mV IA Core**.[5][10]
+- RC9 usa mailbox`0x150`, comando`0x01`, para obter `MaxRatio`; declara`0x02`, mas não o chama. Seu dispatcher faz uma escrita e **uma leitura imediata, sem polling busy/timeout**. Não reutilizar essa rotina como instrumento confiável sem corrigir isso.[4]
+
+**Candidatos justificáveis, não executados:**
+1. Ensaios graduais **35x/36x**, separando claramente all-core stock de acima de stock; EPB pode ser variável de política, nunca “unlock”.
+2. Instrumentar primeiro status/capacidades de mailbox com implementação model-specific e espera correta. Pedido GET ainda exige WRMSR, portanto precisa autorização.
+3. Investigar pré-OS/microcode somente com hipótese distinta e recuperação disponível. **Trocar1AF por1AC, isoladamente, já não é hipótese nova após o ensaio local.**
+4. BCLK: descobrir o PLL/topologia reais primeiro; é a classe com resultado primário positivo encontrado.
+
+**Pista chinesa não validada:** https://tieba.baidu.com/p/10508828495 aparece na busca alegando reaproveitamento de inicialização/troca de CPU e aumento de **外频 = BCLK**. Corpo inacessível por verificação Baidu, inclusive navegador. **Não tratar como sucesso nem propor troca de CPU com standby energizado.**
+
+## Artefatos e limitações
+
+Relatório completo, URLs, hashes, binários e disassemblies:
+**`/home/lamggm/.cache/xeon-v4-research/REPORT.md`**
+
+Nenhuma execução de EFI, acesso a MSR, alteração de hardware/BIOS ou arquivos principais. Apenas cache de pesquisa. Citações verificadas; bloqueios403/406 e falhas de busca limitaram parte dos fóruns.
+
+### Fontes principais
+- [4] https://github.com/freecableguy/v3x4/blob/v3x4-0.10b-i406f1-rc9/v3x4.c
+- [5] https://github.com/BapiGso/v3x4/blob/2dc0a6b0e222e42457fe80088edc4e84a712ff81/v3x4.c
+- [9] https://www.overclock.net/threads/support-question-on-a-xeon-e5-2696-v4.1595804/
+- [10] https://raw.githubusercontent.com/BapiGso/v3x4/2dc0a6b0e222e42457fe80088edc4e84a712ff81/README.md
+- [11] https://internet-lab.ru/supermicro_SYS-6018R-MT_cpu
+- [22] https://github.com/freecableguy/v3x4/releases/download/v3x4-0.10b-i406f1-rc9/v3x4-0.10b-i306f2-rc9_no_ucode_lock_oc.efi
+- [23] https://github.com/freecableguy/v3x4/releases/download/v3x4-0.10b-i406f1-rc9/v3x4-0.10b-i406f1-rc9.efi
+- [24] https://github.com/freecableguy/v3x4/releases/download/v3x4-0.10b-i406f1-rc9/v3x4-0.10b-i406f1-rc9_no_ucode_check.efi
+- [26] https://winraid.level1techs.com/t/guide-overclock-bios-mods-for-chinese-x99-mbs/104683/74
+- [27] https://winraid.level1techs.com/t/guide-overclock-bios-mods-for-chinese-x99-mbs/104683/75

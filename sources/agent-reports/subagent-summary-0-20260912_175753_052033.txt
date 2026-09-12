@@ -1,0 +1,64 @@
+## Resultado
+
+**O precedente sólido de overclock expressivo em Xeon E3 é BCLK no Skylake v5 — não desbloqueio irrestrito de multiplicador.** Há teste publicado de E3-1230v5 a **4078 MHz com BCLK de 120 MHz**.[3] Não encontrei método E3 documentado e validado que possa ser transplantado diretamente para o **E5-2690 v4, CPUID406F1**.
+
+### Matriz de métodos e transferibilidade
+
+| Método / CPU-geração | Mecanismo e registradores | Pré-requisitos / força da evidência | Adaptação ou falha no E5-2690 v4 |
+|---|---|---|---|
+| **E3 v1/v2 — alegados “+4 bins”** | Overclock limitado de turbo é capacidade de determinados SKUs, não regra de todo Sandy/Ivy. Proposta coreboot lê **0x194 bits19:17**, verifica capacidade e programa **0x1AD**.[19] | Relato com leitura real do **E3-1230v2** identifica tabela **37/37/36/35** e diferencia esse Xeon dos Core i5/i7 que permitem +4 bins. Não encontrei comprovação equivalente autorizando generalização para todos os E3v1.[1] | Não importar o significado dos bits de Sandy/Ivy para Broadwell-EP sem especificação própria. **0x194 bit20 destravado não demonstra disponibilidade de OC bins.** |
+| **E3 v3 — MCE / Enhanced Turbo** | Igualar limites por número de núcleos ativos ao turbo máximo do SKU; **não** multiplicador arbitrário. Família de controles de turbo **0x1AD/0xCE**; a sequência interna exata do BIOS citado não foi publicada. | Relato **E3-1230v3 + MSI Z87-G45**: 3,7 GHz em todos os núcleos com BIOS antigo; BIOS1.4/microcode0x9 deixou de permitir. **Obtive esse relato pelo texto indexado; corpo bloqueado.**[7] | Conceito comparável, implementação não comprovada. No **06_4F**, tabelas **0x1AD/0x1AE** e semáforo **0x1AC bit63**; overrides superiores são condicionais.[8] |
+| **E3 v4 — suposto MCE Broadwell** | Não encontrei demonstração primária convincente de turbo máximo sustentado em todos os núcleos. | Validação de **E3-1285v4**, ASUS Maximus VII Gene/Z97, microcode0x22: **36 × 102,12 MHz**. Documenta BCLK leve, não multiplicador desbloqueado nem MCE.[14] | E3 dessa validação é **modelo0x47**; alvo é **0x4F**. Compartilhar “Broadwell” e “v4” não estabelece mesmo mecanismo explorável. |
+| **E3 v5 — ASRock non-K BCLK** | Alterar referência de clock mantendo multiplicador limitado. Manual oferece **BCLK, slew rate, PLL ORT, divider e FCLK**; não publica endereço de um MSR universal de unlock.[9] | **Fatal1ty E3V5 Performance Gaming/OC, C232**, BIOS compatível. Teste E3-1230v5: **120 MHz, +50 mV, 4078 MHz**, ajustes de memória e economia de energia desabilitada.[3] | Não é outra receita para 0x1AD. Possível investigação conceitual: identificar gerador de clock e distribuição da X99-P4. **Nenhuma evidência obtida demonstra faixa semelhante nessa placa.** |
+| **Supermicro — non-K Skylake** | **SuperJet/C7H170-M**: BCLK de **100–145 MHz**, passos de5MHz, controles de tensão/memória.[22] | Teste citado usa **Core i3-6100, não Xeon**. Manual **C7C232-CB-ML** confirma suporte E3v5 e opção “OverClocking Feature”, mas menu não prova eficácia com cada SKU.[13] | Não confundir CPU suportada, opção exposta e overclock medido. Não há transplante direto de BIOS ou de registradores demonstrado. |
+| **“Multiplier unlock” via AMIBCP/microcode/ME** | Expor opções ou trocar firmware não demonstra execução acima dos multiplicadores permitidos pelo SKU. | Tópico **Xeon1230v5/MSI Krait** contém pedido de unlock, tentativas e relatos conflitantes de BCLK, **sem fechamento com multiplicador desbloqueado validado**.[10] | Não oferece implementação funcional que possa ser adaptada ao406F1. |
+
+## Trechos verificáveis mais úteis
+
+- **E3v2 — unclewebb, post15:**  
+  > “If you see the number 9 in that register, that shows the CPU supports up to +4 bins of multiplier overclocking.”  
+  O autor diferencia esse caso do Xeon efetivamente lido. **Não adoto a declaração de impossibilidade universal feita pelo fórum.**[1]
+
+- **Código coreboot, Gerrit42547, patchset5:**
+  ```c
+  const msr_t flex_ratio = rdmsr(MSR_FLEX_RATIO);
+  const uint8_t oc_bins = (flex_ratio.lo >> 17) & 0x7;
+  ```
+  O comentário cita **Sandy Bridge Processor Family BIOS Writer’s Guide, documento504790, rev.1.6.0**. Consultei também o status: **NEW**, não integrado. É evidência do tratamento desses campos naquela família, **não prova de unlock E3 nem código pronto para Broadwell**.[19]
+
+- **E3v3 — relato indexado:**  
+  > “Und so läuft mein Xeon dauerhaft mit 3.7 GHz auf allen Kernen”  
+  > “CPU Microcode Update auf 0x9”  
+  O autor associa BIOS/microcode novo à perda do procedimento. É associação relatada, não causalidade isolada por nós.[7]
+
+- **ASRock — manual, pp.50–51:**  
+  > “The CPU speed is determined by the CPU Ratio multiplied with the BCLK.”[9]
+
+- **Teste efetivo ASRock/E3v5:**  
+  > “With BCLK set to 120 MHz (up 20% from spec) and adding 50 mV to the processor, we successfully set a stable 4078 MHz clock with all power saving options disabled through the UEFI.”[3]
+
+- **Intel SDM071, tabela2-38, p.2-264:**  
+  > “An override configuration lower than the factory-set configuration is always supported. An override configuration higher than the factory-set configuration is dependent on features specific to the processor and the platform.”[8]
+
+## O que isso muda na interpretação do experimento fornecido
+
+- **30x obedecido e38x sem aumento** mostram que o caminho de override respondeu ao controle inferior, mas não entregou a configuração superior pretendida. Isso é compatível com a ressalva explícita da Intel; **não identifica um fusível específico nem prova impossibilidade universal**.[8]
+- **Ponto importante:** um worker com todos os campos em38x **não equivale** a um ensaio multicore com todos os campos no turbo máximo de fábrica,35x. Portanto, não declarar **MCE35x definitivamente refutado** por esse ensaio. Tampouco encontrei evidência de que funcionaria nesse processador.
+- O caminho de pesquisa realmente distinto é **clock externo/BCLK e firmware específico da plataforma**, não repetir que um MSR aceitou escrita. A transferibilidade depende de hardware que ainda não foi identificado; não há justificativa para crossflash ou escritas exploratórias.
+
+## Fontes
+
+[1] https://www.overclock.net/threads/xeon-e3-1230v2-3-7ghz.1400267  
+[3] https://www.tomshardware.com/reviews/asrock-fatal1ty-xeon-e3v5-performance-gaming-oc-atx-motherboard,4914-2.html  
+[7] https://extreme.pcgameshardware.de/threads/xeon-e3-1230-v3-msi-z87-g45-gaming.318007/page-2  
+[8] https://kib.kiev.ua/x86docs/Intel/SDMs/335592-071.pdf  
+[9] https://download.asrock.com/Manual/Fatal1ty%20E3V5%20Performance%20GamingOC.pdf  
+[10] https://winraid.level1techs.com/t/xeon-1230v5-msi-e3-krait-gaming-v5-help-please/33606  
+[13] https://www.supermicro.com/manuals/motherboard/C232/MNL-1906.pdf  
+[14] https://valid.x86.fr/j96l56  
+[19] https://review.coreboot.org/changes/42547/revisions/5/files/src%2Fcpu%2Fintel%2Fmodel_206ax%2Fmodel_206ax_init.c/content  
+[22] https://oc.jagatreview.com/2015/12/hands-on-review-overclocking-bclk-core-i3-6100-on-supermicro-c7h170-m/3
+
+**Entrega:** relatório em `/tmp/e3-research-report.md`, ledger em `/tmp/e3-research-citations.json`, PDFs e trechos em `/tmp/e3-*`. Verificação de referências retornou **`citations OK`**; nove fontes têm citação literal conferida. E3v3 permanece marcado como texto indexado. Nenhum acesso a MSRs, mudança de hardware ou edição de arquivos do workspace principal.
+
+[steer did not land — the subagent finished before it could be delivered: Pai confirmou HM55 LPC8086:3b09, SMBus8086:3b30 na X99-P4. Mais pista mailboxLinux GET1C Broadwell_X, mas nesta rodada leituras somente. Feche pesquisa com 2–4 melhores fontes verificáveis e conclusões para E3 vsE5v4; sem perseguir dezenas de variantes. Pai registrará URLs emledger e verificarátrechos.]
