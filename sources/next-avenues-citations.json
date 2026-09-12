@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/BapiGso/v3x4",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/freecableguy/v3x4/issues/6",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 3,
+      "url": "https://www.overclock.net/threads/intel-xeon-e5-v4.1819481",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 4,
+      "url": "https://lists.openwall.net/linux-kernel/2017/12/25/64",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 5,
+      "url": "https://winraid.level1techs.com/t/guide-overclock-bios-mods-for-chinese-x99-mbs/104683?page=7",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 6,
+      "url": "https://eletronicabr.com/en/topic/364551-bios-x99-p4-hm55-read-the-description",
+      "title": "",
+      "accessed": "2026-09-12"
+    },
+    {
+      "id": 7,
+      "url": "https://github.com/BapiGso/v3x4/blob/2dc0a6b0e222e42457fe80088edc4e84a712ff81/README.md",
+      "title": "",
+      "accessed": "2026-09-12",
+      "quotes": [
+        {
+          "text": "CPU microcode update revision must be `0x00000000` at driver execution time. If BIOS/firmware loads a microcode patch during POST, the driver aborts.",
+          "added": "2026-09-12"
+        },
+        {
+          "text": "Broadwell/v4 support is experimental only.",
+          "added": "2026-09-12"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://github.com/BapiGso/v3x4/blob/2dc0a6b0e222e42457fe80088edc4e84a712ff81/v3x4.c",
+      "title": "",
+      "accessed": "2026-09-12",
+      "quotes": [
+        {
+          "text": "#define\t\t\t\tMSR_TURBO_RATIO_LIMIT2 \t\t\t0x1AF",
+          "added": "2026-09-12"
+        }
+      ]
+    }
+  ]
+}
