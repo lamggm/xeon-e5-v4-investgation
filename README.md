@@ -50,9 +50,17 @@ Leituras principais: [teste controlado](archive/initial-workspace/controlled-tur
 - Mailbox `0x150`: validar comando GET individual e busy/status antes de consultar. Sem varredura de opcodes/SETs.
 - BCLK depende de identificar o PLL físico e a distribuição de clocks; não tentar por nome da placa.
 
-## Próxima hipótese testável
+## Ensaio mais recente — fronteira 34× / 35× / 36×
 
-Testar degraus 34×, 35× e 36×, mantendo controle 30× e referências stock. Isso delimita o comportamento perto do teto em vez de extrapolar a falha em 38×. Falhar não prova impossibilidade universal, mas elimina uma hipótese concreta.
+[Relatório completo e dados](runs/boundary-20260912/REPORT.md): controle 30× mediu 3000 MHz; 36× chegou a 3316 MHz. Não houve frequência acima de 3500 MHz. Pico de 55 °C, sem incremento de throttling e restauração independente confirmada. 34×/35× também não sustentaram os alvos; isso não localiza uma fronteira exata em 35×.
+
+```sh
+python3 scripts/checks_boundary_turbo.py
+python3 scripts/checks_controlled_safety.py
+python3 scripts/controlled_turbo.py --boundary --dry-run
+```
+
+A hipótese dos degraus próximos foi testada. A próxima trilha exige validar consultas específicas à mailbox `0x150`; BCLK continua bloqueado pela ausência de identificação do PLL. Não escalar workers nem emitir comandos mailbox não validados.
 
 ## Reprodução sem hardware
 

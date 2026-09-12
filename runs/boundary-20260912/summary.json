@@ -1,0 +1,102 @@
+{
+  "code_commit": "53702ee34c8f6ec9c945c482f2fbd2ca826e675b",
+  "journal_sha256": "42e90052fe8ff8050d9b395e419b8a15c9b4a622548982bdaaf4d4a4d758ad67",
+  "clock_evidence": [
+    {
+      "count": 3,
+      "max_mhz": 3299.0,
+      "median_mhz": 3298.0,
+      "min_mhz": 3268.0,
+      "phase": "stock_before_1"
+    },
+    {
+      "count": 8,
+      "max_mhz": 3000.0,
+      "median_mhz": 3000.0,
+      "min_mhz": 3000.0,
+      "phase": "control30_1"
+    },
+    {
+      "count": 8,
+      "max_mhz": 3276.0,
+      "median_mhz": 3245.5,
+      "min_mhz": 3204.0,
+      "phase": "candidate34_1"
+    },
+    {
+      "count": 8,
+      "max_mhz": 3315.0,
+      "median_mhz": 3266.5,
+      "min_mhz": 3236.0,
+      "phase": "candidate35_1"
+    },
+    {
+      "count": 8,
+      "max_mhz": 3316.0,
+      "median_mhz": 3258.5,
+      "min_mhz": 3215.0,
+      "phase": "candidate36_1"
+    },
+    {
+      "count": 4,
+      "max_mhz": 3298.0,
+      "median_mhz": 3277.0,
+      "min_mhz": 3223.0,
+      "phase": "stock_after_1"
+    }
+  ],
+  "peak_temp_c": 55,
+  "throttle_counters_unchanged": true,
+  "active_thermal_seen": false,
+  "start_epoch": 1789249124.9584348,
+  "end_epoch": 1789249152.0172265,
+  "phase_request_counts": {
+    "candidate34_1": {
+      "35": 91,
+      "34": 1
+    },
+    "candidate35_1": {
+      "35": 90,
+      "33": 1
+    },
+    "candidate36_1": {
+      "35": 91,
+      "34": 1
+    },
+    "control30_1": {
+      "35": 91,
+      "34": 1
+    },
+    "cooldown": {
+      "35": 13
+    },
+    "post_restore": {
+      "35": 1
+    },
+    "preflight": {
+      "12": 8,
+      "24": 1,
+      "35": 1,
+      "15": 1,
+      "13": 1
+    },
+    "stock_after_1": {
+      "35": 55,
+      "34": 1
+    },
+    "stock_before_1": {
+      "12": 1,
+      "26": 1,
+      "35": 54
+    }
+  },
+  "independent_restore_equal": {
+    "MSR_PLATFORM_INFO": true,
+    "MSR_FLEX_RATIO": true,
+    "MSR_TURBO_RATIO_LIMIT3": true,
+    "MSR_TURBO_RATIO_LIMIT": true,
+    "MSR_TURBO_RATIO_LIMIT1": true
+  },
+  "remaining_workload_pids": [],
+  "stress_output": "stress: info: [2592231] dispatching hogs: 1 cpu, 0 io, 0 vm, 0 hdd\nstress: info: [2592231] successful run completed in 3s\nstress: info: [2592499] dispatching hogs: 1 cpu, 0 io, 0 vm, 0 hdd\nstress: info: [2592499] successful run completed in 5s\nstress: info: [2592868] dispatching hogs: 1 cpu, 0 io, 0 vm, 0 hdd\nstress: info: [2592868] successful run completed in 5s\nstress: info: [2593211] dispatching hogs: 1 cpu, 0 io, 0 vm, 0 hdd\nstress: info: [2593211] successful run completed in 5s\nstress: info: [2593562] dispatching hogs: 1 cpu, 0 io, 0 vm, 0 hdd\nstress: info: [2593562] successful run completed in 5s\nstress: info: [2593943] dispatching hogs: 1 cpu, 0 io, 0 vm, 0 hdd\nstress: info: [2593943] successful run completed in 3s\n"
+}

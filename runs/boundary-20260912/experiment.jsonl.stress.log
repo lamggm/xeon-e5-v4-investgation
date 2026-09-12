@@ -1,0 +1,12 @@
+stress: info: [2592231] dispatching hogs: 1 cpu, 0 io, 0 vm, 0 hdd
+stress: info: [2592231] successful run completed in 3s
+stress: info: [2592499] dispatching hogs: 1 cpu, 0 io, 0 vm, 0 hdd
+stress: info: [2592499] successful run completed in 5s
+stress: info: [2592868] dispatching hogs: 1 cpu, 0 io, 0 vm, 0 hdd
+stress: info: [2592868] successful run completed in 5s
+stress: info: [2593211] dispatching hogs: 1 cpu, 0 io, 0 vm, 0 hdd
+stress: info: [2593211] successful run completed in 5s
+stress: info: [2593562] dispatching hogs: 1 cpu, 0 io, 0 vm, 0 hdd
+stress: info: [2593562] successful run completed in 5s
+stress: info: [2593943] dispatching hogs: 1 cpu, 0 io, 0 vm, 0 hdd
+stress: info: [2593943] successful run completed in 3s

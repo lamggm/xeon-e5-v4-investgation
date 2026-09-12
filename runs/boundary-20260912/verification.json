@@ -1,0 +1,15 @@
+{
+  "archived_git_blobs_sha256_verified": 149,
+  "phase_clock_recomputed_equal": 6,
+  "tests": {
+    "tests-original.txt": 22,
+    "tests-controlled.txt": 6,
+    "tests-boundary.txt": 2,
+    "tests-safety.txt": 16
+  },
+  "test_invocations_passed": 46,
+  "restored_count": 4,
+  "independent_restore_all_equal": true,
+  "controller_commit": "53702ee34c8f6ec9c945c482f2fbd2ca826e675b",
+  "journal_sha256": "42e90052fe8ff8050d9b395e419b8a15c9b4a622548982bdaaf4d4a4d758ad67"
+}
