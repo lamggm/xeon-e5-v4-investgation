@@ -48,8 +48,8 @@ class MSR:
     """CPU0 package MSRs only. Opening this adapter requires --execute."""
     READABLE = {0xCE, 0x194, 0x1AC, 0x1AD, 0x1AE, 0x1A2, 0x1B1, 0x690}
     ALLOWED_WRITES = {0x1AC: {0, 1 << 63},
-                      0x1AD: {0x2020202020212323, 0x1e1e1e1e1e1e1e1e, 0x2626262626262626},
-                      0x1AE: {0x2020202020202020, 0x20201e1e1e1e1e1e, 0x2020262626262626}}
+                      0x1AD: {0x2020202020212323} | {int.from_bytes(bytes([r])*8, "little") for r in (30, 34, 35, 36, 38)},
+                      0x1AE: {0x2020202020202020} | {0x2020000000000000 | int.from_bytes(bytes([r])*6, "little") for r in (30, 34, 35, 36, 38)}}
 
     def __init__(self):
         self.fd = os.open('/dev/cpu/0/msr', os.O_RDWR | os.O_CLOEXEC)
@@ -303,8 +303,8 @@ def _restore(msr, original, journal):
 
 
 def run_override(msr, journal, guard, workload, ratio=38):
-    if ratio not in (30, 38):
-        raise Abort("Only reviewed ratios 30 and 38 are permitted")
+    if type(ratio) is not int or ratio not in (30, 34, 35, 36, 38):
+        raise Abort("Only reviewed ratios 30, 34, 35, 36, 38 are permitted")
     original = snapshot(msr)
     if original != EXPECTED:
         raise Abort('Initial MSRs/capabilities differ from the reviewed snapshot')
@@ -428,7 +428,9 @@ class ProcessPool:
 
 
 def run_experiment(msr, journal, monitor, pool, identity_check, clock=time.monotonic,
-                   sleep=time.sleep, wall_clock=time.time, evidence_reader=None):
+                   sleep=time.sleep, wall_clock=time.time, evidence_reader=None, candidates=(38,)):
+    if candidates not in ((38,), (34, 35, 36)):
+        raise Abort("Only reviewed candidate sequences (38,) or (34, 35, 36) are permitted")
     if evidence_reader is None:
         evidence_reader = lambda phase: clock_evidence(pool.turbo_output.name, phase)
 
@@ -527,11 +529,12 @@ def run_experiment(msr, journal, monitor, pool, identity_check, clock=time.monot
     journal.log('control_gate', passed=obeyed, evidence=data,
                 note='Requires effective3000MHz despite software requesting >30x')
     if not obeyed:
-        raise Abort('30x control not demonstrated; restored stock; 38x NOT attempted')
+        raise Abort('30x control not demonstrated; restored stock; candidates NOT attempted')
     cooldown()
-    run_override(msr, journal, lambda: guard(initial=True),
-                 lambda: phase('candidate38_1', 5), ratio=38)
-    cooldown()
+    for ratio in candidates:
+        run_override(msr, journal, lambda: guard(initial=True),
+                     lambda: phase(f'candidate{ratio}_1', 5), ratio=ratio)
+        cooldown()
     phase('stock_after_1', 3)
     monitor.phase = 'post_restore'
     guard()
@@ -571,16 +574,17 @@ def runtime_signals():
             signal.signal(sig, handler)
 
 
-def dry_plan():
-    return {'mode':'dry-run', 'hardware_access':False, 'ratios':[30,38],
+def dry_plan(candidates=(38,)):
+    return {'mode':'dry-run', 'hardware_access':False, 'ratios':[30,*candidates],
             'worker_count':1, 'affinity_cpu':2, 'require_30x_control_before_38x':True,
-            'phases':['stock_before_1:3s','control30_1:5s','candidate38_1:5s','stock_after_1:3s'],
+            'phases':['stock_before_1:3s','control30_1:5s',
+                      *[f'candidate{r}_1:5s' for r in candidates], 'stock_after_1:3s'],
             'expected_msrs':raw(EXPECTED),
             'write_allowlist':{hex(k):[hex(v) for v in sorted(vs)] for k,vs in MSR.ALLOWED_WRITES.items()},
             'scope':'Equal limits for active-core counts1..14; fields15..16 preserved. ONE worker only.',
             'unchanged':['voltage','BCLK','BIOS','power limits','protections','governor','online CPUs','0x1AF','PERF_CTL'],
             'diagnostics':'Read-only CPU2 PERF_CTL0x199 and package clipping0x690; no log-bit clearing.',
-            'control_gate':'At least3 settled samples near3000MHz while software requests >30x, else no38x.',
+            'control_gate':'At least3 settled samples near3000MHz while software requests >30x, else no candidate.',
             'turbostat_command':TURBOSTAT, 'start_temperature':'<90C', 'stop_temperature':'>=98C',
             'between_phases':'cool below80C, at most8s per cooldown',
             'poll_seconds':.05, 'maximum_detected_poll_gap_seconds':.1, 'deadline_seconds':60,
@@ -594,9 +598,11 @@ def main(argv=None):
     modes.add_argument('--dry-run', action='store_true', help='Default: print plan; no MSR/sysfs reads or stress')
     modes.add_argument('--execute', action='store_true', help='Explicit live MSR writes and one pinned CPU worker; requires root')
     parser.add_argument('--journal', type=Path, help='New JSONL path; existing files are never overwritten')
+    parser.add_argument('--boundary', action='store_true', help='Reviewed 34x/35x/36x sequence after 30x control; still ONE worker')
     args = parser.parse_args(argv)
+    candidates = (34, 35, 36) if args.boundary else (38,)
     if not args.execute:
-        print(json.dumps(dry_plan(), indent=2))
+        print(json.dumps(dry_plan(candidates), indent=2))
         return 0
     if os.geteuid() != 0:
         print('ERROR: --execute requires authenticated root; no automatic sudo/module loading.', file=sys.stderr)
@@ -606,7 +612,7 @@ def main(argv=None):
     status = 2
     try:
         with Journal(path) as journal:
-            journal.log('start', plan=dry_plan(), execution=True)
+            journal.log('start', plan=dry_plan(candidates), execution=True)
             try:
                 with runtime_signals(), contextlib.ExitStack() as stack:
                     lockfd = os.open('/run/lock/xeon-override-stress38.lock', os.O_CREAT | os.O_RDWR | os.O_CLOEXEC | os.O_NOFOLLOW, 0o600)
@@ -627,7 +633,7 @@ def main(argv=None):
                     def identity_check():
                         if read_identity() != topology:
                             raise Abort('CPU topology changed during experiment')
-                    run_experiment(msr, journal, monitor, pool, identity_check)
+                    run_experiment(msr, journal, monitor, pool, identity_check, candidates=candidates)
                     status = 0
             except RestoreFailure as exc:
                 status = 3

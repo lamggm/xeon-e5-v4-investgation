@@ -1,0 +1,14 @@
+test_boundary_sequence_gates_candidates_and_restores_each_step (__main__.BoundaryChecks.test_boundary_sequence_gates_candidates_and_restores_each_step) ... FAIL
+
+======================================================================
+FAIL: test_boundary_sequence_gates_candidates_and_restores_each_step (__main__.BoundaryChecks.test_boundary_sequence_gates_candidates_and_restores_each_step)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_boundary_turbo.py", line 10, in test_boundary_sequence_gates_candidates_and_restores_each_step
+    self.assertIn('candidates', inspect.signature(h.run_experiment).parameters,
+AssertionError: 'candidates' not found in mappingproxy(OrderedDict([('msr', <Parameter "msr">), ('journal', <Parameter "journal">), ('monitor', <Parameter "monitor">), ('pool', <Parameter "pool">), ('identity_check', <Parameter "identity_check">), ('clock', <Parameter "clock=<built-in function monotonic>">), ('sleep', <Parameter "sleep=<built-in function sleep>">), ('wall_clock', <Parameter "wall_clock=<built-in function time>">), ('evidence_reader', <Parameter "evidence_reader=None">)])) : Missing bounded candidate sequence support
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

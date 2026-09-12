@@ -1,0 +1,28 @@
+test_boundary_cli_dry_run_and_exact_write_allowlist (__main__.BoundaryChecks.test_boundary_cli_dry_run_and_exact_write_allowlist) ... usage: checks_boundary_turbo.py [-h] [--dry-run | --execute]
+                                [--journal JOURNAL]
+checks_boundary_turbo.py: error: unrecognized arguments: --boundary
+ERROR
+test_boundary_sequence_gates_candidates_and_restores_each_step (__main__.BoundaryChecks.test_boundary_sequence_gates_candidates_and_restores_each_step) ... ok
+
+======================================================================
+ERROR: test_boundary_cli_dry_run_and_exact_write_allowlist (__main__.BoundaryChecks.test_boundary_cli_dry_run_and_exact_write_allowlist)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_boundary_turbo.py", line 73, in test_boundary_cli_dry_run_and_exact_write_allowlist
+    self.assertEqual(h.main(['--boundary', '--dry-run']), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/controlled_turbo.py", line 600, in main
+    args = parser.parse_args(argv)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lamggm/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/argparse.py", line 1877, in parse_args
+    self.error(msg % ' '.join(argv))
+  File "/home/lamggm/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/argparse.py", line 2640, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+  File "/home/lamggm/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/argparse.py", line 2627, in exit
+    _sys.exit(status)
+SystemExit: 2
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.043s
+
+FAILED (errors=1)
