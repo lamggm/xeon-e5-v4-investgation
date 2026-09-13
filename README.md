@@ -82,6 +82,12 @@ O microcódigo `0x0B000038` foi encontrado e teve checksum validado no firmware;
 
 **Consulta real autorizada GET `0x01`: completion 0, payload `0x223`, byte inferior 35 e bit 8 (gate de OcInit) = 0.** Uma única submissão no controlador `f3ce224`, sem SET/fallback. A resposta atual mantém o gate fechado mesmo se o menu fosse revelado; não prova fuse nem impossibilidade física. Controles MSR, BIOS_CNTL e online foram conferidos sem alteração. O kernel registrou novamente `CPU_OUT_OF_SPEC` pela escrita de transporte da consulta. O probe passou em 25 testes; as nove suítes isoladas passaram em 80 testes no total.
 
+## Boot opcional preparado — comparação de microcódigo
+
+[Instruções e verificações](runs/microcode-boot-20260912/LEIA-ME.md): entrada manual separada instalada em `/boot/grub/custom.cfg`, acrescentando apenas `dis_ucode_ldr` à linha Linux normal. Boot padrão, kernel, initrds, imagem de microcódigo, grub.cfg e grubenv foram preservados por comparação de hashes. A sintaxe foi validada; **não houve reboot nem medição sob a revisão anterior**. Nenhuma consulta ou carga automática foi instalada.
+
+O ZIP original da região BIOS foi entregue para salvar fora da máquina; CRC e SHA-256 do BIN foram verificados. **Backup parcial, sem ME/descritor locais**, não uma imagem de recuperação integral da SPI.
+
 ## Reprodução sem hardware
 
 ```sh

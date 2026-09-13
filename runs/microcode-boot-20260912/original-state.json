@@ -1,0 +1,41 @@
+{
+  "time": 1789267156.463344,
+  "custom_cfg_existed": false,
+  "files": {
+    "/boot/grub/grub.cfg": {
+      "sha256": "35e921037ac38a754f83111c82c2344fbbb29aa0a9afa6bad5864acaeea891c9",
+      "backup": "/home/lamggm/Projects/xeon-unlock-investigation/private/boot-preparation/originals/boot__grub__grub.cfg",
+      "bytes": 5654
+    },
+    "/etc/default/grub": {
+      "sha256": "450a63b068f5f9f3d8813515a76689b36eb14729df6ef2ebee1dbf7d7748c6a1",
+      "backup": "/home/lamggm/Projects/xeon-unlock-investigation/private/boot-preparation/originals/etc__default__grub",
+      "bytes": 2251
+    },
+    "/etc/grub.d/40_custom": {
+      "sha256": "894dd8e4ca1bb62e055f674f9390a39c4643ebdd1014702feef000c47e36a003",
+      "backup": "/home/lamggm/Projects/xeon-unlock-investigation/private/boot-preparation/originals/etc__grub.d__40_custom",
+      "bytes": 214
+    },
+    "/boot/grub/grubenv": {
+      "sha256": "474903d454ae240009798fde4f813fbed936df8063d9bb47c1fbc1609c13995d",
+      "backup": "/home/lamggm/Projects/xeon-unlock-investigation/private/boot-preparation/originals/boot__grub__grubenv",
+      "bytes": 1024
+    },
+    "/boot/vmlinuz-linux": {
+      "sha256": "1a3a02d5a982946e6cec2590171ba742e5528c647790a9ed9127879b76a124e7",
+      "bytes": 17232384,
+      "copied": false
+    },
+    "/boot/intel-ucode.img": {
+      "sha256": "a5456979ce4b12135ea76721de795af4a266706b4b57087f3e04a6ffd6093471",
+      "bytes": 15265792,
+      "copied": false
+    },
+    "/boot/initramfs-linux.img": {
+      "sha256": "d9351119bb542e902f53d05a176dc661ba61c6a63dc1b534b0c4d3f3050d0dc6",
+      "bytes": 126939149,
+      "copied": false
+    }
+  }
+}

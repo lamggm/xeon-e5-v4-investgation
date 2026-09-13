@@ -1,0 +1,8 @@
+{
+  "archive": "/home/lamggm/Downloads/BACKUP_X99-P4_V8.2_BIOS-REGION-PARTIAL_20260912.zip",
+  "archive_bytes": 3192170,
+  "archive_sha256": "324fa571756f4c8f3868b0ae19e38819ba80c24e243363756498c210e8bbfaa1",
+  "bios_sha256": "d2690fc26a3edb5ab23e7a1d1cc2375e14d3fa0c09290a86eb3eee6eff0473f1",
+  "complete_spi_backup": false,
+  "verified_crc_and_extracted_payload": true
+}

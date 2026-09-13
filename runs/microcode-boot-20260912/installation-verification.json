@@ -1,0 +1,21 @@
+{
+  "installed": "/boot/grub/custom.cfg",
+  "sha256": "a1747edfd62295e4265a6f439905812cb11cd887afae63edb2cd8315cf656784",
+  "syntax_checks_passed": true,
+  "kernel_arguments_added": [
+    "dis_ucode_ldr"
+  ],
+  "original_files_unchanged": [
+    "/boot/grub/grub.cfg",
+    "/etc/default/grub",
+    "/etc/grub.d/40_custom",
+    "/boot/grub/grubenv",
+    "/boot/vmlinuz-linux",
+    "/boot/intel-ucode.img",
+    "/boot/initramfs-linux.img"
+  ],
+  "normal_default_preserved": true,
+  "boot_scheduled": false,
+  "boot_executed": false,
+  "firmware_flash_written": false
+}
