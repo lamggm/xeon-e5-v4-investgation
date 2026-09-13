@@ -1,0 +1,25 @@
+{
+  "controller_commit": "e224250",
+  "authorized_again_after_preflight_abort": true,
+  "matrix_completed": true,
+  "effective_x36_achieved": false,
+  "microcode": "0xb000038",
+  "during_online": [
+    0,
+    2
+  ],
+  "after_online": "0-27",
+  "worker_cpu": 2,
+  "worker_count": 1,
+  "verified_workload_phases": 5,
+  "median_mhz": {
+    "stock_before": 3500,
+    "control30": 3000,
+    "candidate35": 3500,
+    "candidate36": 3500,
+    "stock_after": 3500
+  },
+  "independent_restoration_verified": true,
+  "further_hardware_action_scheduled": false,
+  "report": "REPORT.md"
+}

@@ -1,0 +1,55 @@
+set 13 13:28:40 xeon kernel: smpboot: CPU 27 is now offline
+set 13 13:28:40 xeon kernel: smpboot: CPU 26 is now offline
+set 13 13:28:40 xeon kernel: smpboot: CPU 25 is now offline
+set 13 13:28:40 xeon kernel: smpboot: CPU 24 is now offline
+set 13 13:28:41 xeon kernel: smpboot: CPU 23 is now offline
+set 13 13:28:41 xeon kernel: smpboot: CPU 22 is now offline
+set 13 13:28:41 xeon kernel: smpboot: CPU 21 is now offline
+set 13 13:28:41 xeon kernel: smpboot: CPU 20 is now offline
+set 13 13:28:41 xeon kernel: smpboot: CPU 19 is now offline
+set 13 13:28:41 xeon kernel: smpboot: CPU 18 is now offline
+set 13 13:28:42 xeon kernel: smpboot: CPU 17 is now offline
+set 13 13:28:42 xeon kernel: smpboot: CPU 16 is now offline
+set 13 13:28:42 xeon kernel: smpboot: CPU 15 is now offline
+set 13 13:28:42 xeon kernel: smpboot: CPU 14 is now offline
+set 13 13:28:42 xeon kernel: smpboot: CPU 13 is now offline
+set 13 13:28:42 xeon kernel: smpboot: CPU 12 is now offline
+set 13 13:28:43 xeon kernel: smpboot: CPU 11 is now offline
+set 13 13:28:43 xeon kernel: smpboot: CPU 10 is now offline
+set 13 13:28:43 xeon kernel: smpboot: CPU 9 is now offline
+set 13 13:28:43 xeon kernel: smpboot: CPU 8 is now offline
+set 13 13:28:43 xeon kernel: smpboot: CPU 7 is now offline
+set 13 13:28:43 xeon kernel: smpboot: CPU 6 is now offline
+set 13 13:28:44 xeon kernel: smpboot: CPU 5 is now offline
+set 13 13:28:44 xeon kernel: smpboot: CPU 4 is now offline
+set 13 13:28:44 xeon kernel: smpboot: CPU 3 is now offline
+set 13 13:28:44 xeon kernel: smpboot: CPU 1 is now offline
+set 13 13:28:48 xeon kernel: filter_write: 17 callbacks suppressed
+set 13 13:28:48 xeon kernel: msr: Write to unrecognized MSR 0x1ad by python (pid: 3034851), tainting CPU_OUT_OF_SPEC.
+set 13 13:28:48 xeon kernel: msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.
+set 13 13:29:06 xeon kernel: smpboot: Booting Node 0 Processor 1 APIC 0x2
+set 13 13:29:06 xeon kernel: smpboot: Booting Node 0 Processor 3 APIC 0x6
+set 13 13:29:07 xeon kernel: smpboot: Booting Node 0 Processor 4 APIC 0x8
+set 13 13:29:07 xeon kernel: smpboot: Booting Node 0 Processor 5 APIC 0xa
+set 13 13:29:07 xeon kernel: smpboot: Booting Node 0 Processor 6 APIC 0xc
+set 13 13:29:07 xeon kernel: smpboot: Booting Node 0 Processor 7 APIC 0x10
+set 13 13:29:07 xeon kernel: smpboot: Booting Node 0 Processor 8 APIC 0x12
+set 13 13:29:07 xeon kernel: smpboot: Booting Node 0 Processor 9 APIC 0x14
+set 13 13:29:07 xeon kernel: smpboot: Booting Node 0 Processor 10 APIC 0x16
+set 13 13:29:08 xeon kernel: smpboot: Booting Node 0 Processor 11 APIC 0x18
+set 13 13:29:08 xeon kernel: smpboot: Booting Node 0 Processor 12 APIC 0x1a
+set 13 13:29:08 xeon kernel: smpboot: Booting Node 0 Processor 13 APIC 0x1c
+set 13 13:29:08 xeon kernel: smpboot: Booting Node 0 Processor 14 APIC 0x1
+set 13 13:29:08 xeon kernel: smpboot: Booting Node 0 Processor 15 APIC 0x3
+set 13 13:29:08 xeon kernel: smpboot: Booting Node 0 Processor 16 APIC 0x5
+set 13 13:29:09 xeon kernel: smpboot: Booting Node 0 Processor 17 APIC 0x7
+set 13 13:29:09 xeon kernel: smpboot: Booting Node 0 Processor 18 APIC 0x9
+set 13 13:29:09 xeon kernel: smpboot: Booting Node 0 Processor 19 APIC 0xb
+set 13 13:29:09 xeon kernel: smpboot: Booting Node 0 Processor 20 APIC 0xd
+set 13 13:29:09 xeon kernel: smpboot: Booting Node 0 Processor 21 APIC 0x11
+set 13 13:29:09 xeon kernel: smpboot: Booting Node 0 Processor 22 APIC 0x13
+set 13 13:29:09 xeon kernel: smpboot: Booting Node 0 Processor 23 APIC 0x15
+set 13 13:29:10 xeon kernel: smpboot: Booting Node 0 Processor 24 APIC 0x17
+set 13 13:29:10 xeon kernel: smpboot: Booting Node 0 Processor 25 APIC 0x19
+set 13 13:29:10 xeon kernel: smpboot: Booting Node 0 Processor 26 APIC 0x1b
+set 13 13:29:10 xeon kernel: smpboot: Booting Node 0 Processor 27 APIC 0x1d

@@ -94,6 +94,12 @@ O ZIP original da região BIOS foi entregue para salvar fora da máquina; CRC e 
 
 [A auditoria dos executáveis ICC](sources/icc-deep-audit.md) identificou ME/HECI, não um driver de PLL local. Inicialização de API e IccPlatform têm efeitos além de leitura: não executar getters/EFI como descoberta passiva. O Intel SDM documenta `0xCE[63:48]` como reservado; o bit63 diferente entre boots não recebeu interpretação de unlock. O PLL físico permanece desconhecido. Sem novos comandos mailbox, hotplug, tensão, BCLK, NVRAM ou flash nesta rodada.
 
+## Resultado atual — fronteira sob 0x38 com dois físicos
+
+A janela de dois físicos foi posteriormente autorizada e executada. Após corrigir um validador que confundia contadores online de cpuinfo com capacidade do SKU, [o ensaio completo](runs/ucode38-two-cpu-CYK6ii17/REPORT.md) obteve **stock→3500, 30×→3000, 35×→3500, 36×→3500, stock→3500 MHz**. Um worker CPU2, somente CPU0/CPU2 online durante a carga, cinco resultados de cálculo conferidos. **36× efetivo não foi alcançado.**
+
+O resultado coincide com a fronteira anterior sob 0x40: impedir a atualização Linux não liberou 36× por esse caminho. Não prova fuse específico ou impossibilidade universal. Pico 51 °C; candidato assentado com 21,41–24,05 W e sem flags atuais de limitação no decoder, sem térmico ativo. Janela de 30,52 s; as 28 CPUs, políticas e MSRs foram restaurados e auditados independentemente. Controlador e224250; 107 testes passaram. O [aborto inicial sem escrita de ratio](runs/ucode38-two-cpu-CK4E7KGN/REPORT.md) também foi preservado. Nenhum novo mailbox, tensão, BCLK, NVRAM ou flash foi aplicado.
+
 ## Reprodução sem hardware
 
 ```sh
