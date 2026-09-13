@@ -1,0 +1,45 @@
+{
+  "controller_commit": "f3ce224dd5d34fbfcdac59001c1c510316139eec",
+  "journal_events": {
+    "start": 1,
+    "mailbox_initial": 1,
+    "mailbox_intent": 1,
+    "mailbox_result": 1,
+    "exit": 1
+  },
+  "result": {
+    "bit10_raw_flag": false,
+    "bit8_ocinit_gate": false,
+    "bit9_raw_flag": true,
+    "completion_code": 0,
+    "event": "mailbox_result",
+    "interpretation": "Bit8 is the gate OcInit tests, not verified unlock; bits7:0 and flags9/10 retained without capability claims.",
+    "monotonic": 48560.443739617,
+    "payload_bits7_0_raw": 35,
+    "raw_payload": "0x00000223",
+    "raw_response": "0x0000000000000223",
+    "responses": [
+      "0x0000000000000223"
+    ],
+    "submitted": true,
+    "success": true,
+    "wall_time": 1789265694.307809
+  },
+  "after": {
+    "time": 1789265842.9129324,
+    "controls": {
+      "0x194": "0x0",
+      "0x1ac": "0x0",
+      "0x1ad": "0x2020202020212323",
+      "0x1ae": "0x2020202020202020",
+      "0x610": "0x7851000158438",
+      "0x19a": "0x0"
+    },
+    "controls_unchanged": true,
+    "online": "0-27",
+    "bios_cntl": "08"
+  },
+  "live_journal_sha256": "9c73ebec9b34bab96997844c5933200096d9b2718180eaef4c399f4dbdfcbffb",
+  "is_effective_clock_measurement": false,
+  "above_35x_demonstrated": false
+}

@@ -57,7 +57,21 @@ No IFR extraído, a referência ao FormId `0x3F0` está sob `SuppressIf Uint64(1
 2. `IntelSetup[0x161E]=0` faz o fluxo principal sair.
 3. Quando habilitado, consulta **GET 0x01 / domínio 0**, exige transporte/completion bem-sucedidos e testa bit 8 antes dos ramos de programação. O mesmo módulo inclui ramos explícitos para `CPUID.1:EAX >> 4 == 0x406F`.
 4. A programação de ratio do domínio 0 usa comando `0x11`, em payload que também inclui tensão/modo/offset. Não há evidência de bypass da capacidade; a CPU pode recusar ou limitar o pedido.
-5. O próximo teste discriminante é **somente a consulta GET 0x01 / domínio 0**, com pedido exato `0x8000000100000000`, uma submissão, sem SET/fallback/replay. O probe está sendo preparado com testes sintéticos e exige autorização individual antes do acesso real. Nenhum resultado dessa consulta existe neste relatório inicial.
+5. A consulta discriminante **GET 0x01 / domínio 0** foi preparada com testes sintéticos, autorizada individualmente pelo usuário e executada no controlador do commit `f3ce224`, com pedido exato `0x8000000100000000`. Houve uma única submissão, sem SET/fallback/replay. Resultado real na seção abaixo.
+
+## Resultado real do GET 0x01 autorizado
+
+- **Completion 0**, resposta `0x0000000000000223`, payload `0x00000223`.
+- Byte inferior: **35**; bit 8, o gate testado por OcInit: **0**; bit 9: **1**; bit 10: **0**. Os demais campos permanecem brutos, sem promover bit 9 a suporte comprovado de tensão ou undervolt.
+- O journal contém exatamente uma intenção/submissão e uma resposta concluída; processo terminou com exit code 0. Isso é sucesso da consulta, **não sucesso de overclock**.
+- Com o microcódigo atual, a resposta mantém fechado o gate que a BIOS exige antes da programação OC. Revelar/habilitar apenas o menu não remove esse segundo gate. Não identifica sozinho fuse versus microcódigo, nem demonstra impossibilidade universal.
+- Preflight na CPU2: 44 °C. Leituras independentes posteriores confirmaram `0x194`, `0x1AC`, `0x1AD`, `0x1AE`, `0x610` e `0x19A` idênticos; online `0-27`; BIOS_CNTL `0x08`.
+- O kernel registrou a escrita GET em `0x150` como MSR não reconhecido e marcou **CPU_OUT_OF_SPEC**, taint já existente na investigação. Não se tentou apagar esse histórico. O journal da janela não contém MCE ou erro térmico; isso não é teste de estabilidade nem medição de frequência.
+- Evidências: [autorização](get01-authorization.json), [journal real](get01-live.jsonl), [preflight](get01-live-preflight.json), [controle posterior](get01-live-after.json), [kernel](get01-kernel-window.jsonl).
+
+### Validação de software
+
+O pai repetiu **25 testes do probe e 80 testes no total**, executando cada uma das nove suítes em seu próprio interpretador. A descoberta conjunta num único processo produziu cinco falhas/cinco erros também reproduzidos no HEAD anterior; `checks_controlled_safety` substitui globalmente `legacy.h`, contaminando os testes antigos subsequentes. As nove execuções isoladas passaram sem falhas. Logs RED/GREEN sintéticos foram preservados sem normalizar espaços de saída; não são dados de hardware. [Resumo isolado](parent-isolated-summary.json).
 
 **Não habilitar o menu inteiro como experimento.** Esse gate pode liberar escritas de tensão, SMBus, uncore, straps e reset. O código também contém uma anomalia em que o construtor de `0x14` cai em `0x15`; não transportar supostos getters indiscriminadamente. A existência de uma função não prova que ela seja segura nem suportada pelo SKU.
 

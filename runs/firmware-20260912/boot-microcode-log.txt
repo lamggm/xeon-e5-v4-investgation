@@ -1,0 +1,3 @@
+2026-09-12T09:45:34-03:00 archlinux kernel: x86/CPU: Model not found in latest microcode list
+2026-09-12T09:45:34-03:00 archlinux kernel: microcode: Current revision: 0x0b000040
+2026-09-12T09:45:34-03:00 archlinux kernel: microcode: Updated early from: 0x0b000038

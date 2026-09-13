@@ -80,6 +80,8 @@ O IFR contém menu OC suprimido por constante; `OcInit` usa uma rota distinta de
 
 O microcódigo `0x0B000038` foi encontrado e teve checksum validado no firmware; o log confirma atualização Linux para `0x0B000040`. Retirar apenas o patch Linux não deixa a CPU sem microcódigo carregado pelo firmware.
 
+**Consulta real autorizada GET `0x01`: completion 0, payload `0x223`, byte inferior 35 e bit 8 (gate de OcInit) = 0.** Uma única submissão no controlador `f3ce224`, sem SET/fallback. A resposta atual mantém o gate fechado mesmo se o menu fosse revelado; não prova fuse nem impossibilidade física. Controles MSR, BIOS_CNTL e online foram conferidos sem alteração. O kernel registrou novamente `CPU_OUT_OF_SPEC` pela escrita de transporte da consulta. O probe passou em 25 testes; as nove suítes isoladas passaram em 80 testes no total.
+
 ## Reprodução sem hardware
 
 ```sh
