@@ -1,6 +1,8 @@
 # GET01 comparison preparation — firmware microcode 0x0B000038
 
-## Status: blocked before hardware submission
+## Historical preparation status: blocked before hardware submission
+
+**Update:** authentication and the authorized single submission were subsequently completed. See [LIVE-RESULT.md](LIVE-RESULT.md) and status.json. The remaining text documents the earlier preparation/blocker, not the current execution state.
 
 User explicitly authorized preparation/validation and one GET01 submission on CPU2, MSR 0x150, request 0x8000000100000000. No SET, clocks, voltage, hotplug, NVRAM or flash.
 

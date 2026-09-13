@@ -1,0 +1,24 @@
+{
+  "ucode40_payload": "0x00000223",
+  "ucode38_payload": "0x00000223",
+  "payload_equal": true,
+  "both_gate_closed": true,
+  "intent_count": 1,
+  "exit_status": 0,
+  "after_checks": {
+    "bios_cntl_unchanged": true,
+    "controls_unchanged": true,
+    "identity_unchanged": true,
+    "policies_unchanged": true,
+    "throttles_unchanged": true
+  },
+  "taint_xor": 4,
+  "platform_info_xor_vs_prior_boot": "0x8000000000000000",
+  "controller_commit": "b7926ecad7aadcb0ae34a7713adea6e1c1c35d8b",
+  "hashes": {
+    "before-live.jsonl": "f2ae499e03990f6a72fd2e7b7909bef86fc4441662f21f475622521ea0a76a92",
+    "get01-live.jsonl": "3248b67f50ba866dc82670e48a030ad60cd4d1a683a8aa10d5061d4b74a633fb",
+    "after-live.jsonl": "94d46dc267918d01d70e2cdb4b443a8a4ae131ee4011cd09f189f98cfaec7d95",
+    "kernel-after.log": "1531e1198ca484f5ca9911f0b7d01eb1cc420507ce158f4d5d5d349b61a3f85b"
+  }
+}

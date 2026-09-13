@@ -1,14 +1,11 @@
 {
-  "hardware_submission_attempted": false,
-  "authorization_consumed": false,
-  "blocker": "sudo authentication unavailable; graphical askpass timed out without password",
-  "before_snapshot_created": false,
-  "live_journal_created": false,
-  "transport_and_legacy_asts_unchanged": {
-    "Mailbox": true,
-    "query": true,
-    "read_host_identity": true,
-    "dry_plan": true
-  },
-  "controller_sha256": "f46cb78adf369d846d483f0c4ff7a7d966b1cb70d1b51e4aa19b771d5124c8c1"
+  "hardware_submission_attempted": true,
+  "authorization_consumed": true,
+  "blocker": null,
+  "live_journal": "get01-live.jsonl",
+  "result": "completion 0, payload 0x223, OcInit bit8 false; identical to microcode 0x0B000040",
+  "independent_after_checks_passed": true,
+  "kernel_side_effect": "CPU_OUT_OF_SPEC; taint 12288 -> 12292",
+  "report": "LIVE-RESULT.md",
+  "retry_authorized": false
 }

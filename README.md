@@ -84,7 +84,7 @@ O microcódigo `0x0B000038` foi encontrado e teve checksum validado no firmware;
 
 ## Boot opcional preparado — comparação de microcódigo
 
-[Instruções e verificações](runs/microcode-boot-20260912/LEIA-ME.md): entrada manual separada instalada em `/boot/grub/custom.cfg`, acrescentando apenas `dis_ucode_ldr` à linha Linux normal. Boot padrão, kernel, initrds, imagem de microcódigo, grub.cfg e grubenv foram preservados por comparação de hashes. A sintaxe foi validada; **não houve reboot nem medição sob a revisão anterior**. Nenhuma consulta ou carga automática foi instalada.
+[Preparação original](runs/microcode-boot-20260912/LEIA-ME.md): entrada manual separada em `/boot/grub/custom.cfg`, acrescentando apenas `dis_ucode_ldr`, sem alterar o boot padrão. Posteriormente o usuário iniciou por essa entrada; **`0x0B000038` foi confirmado nos 28 CPUs e uma nova consulta GET01 explicitamente autorizada retornou o mesmo `0x223`, bit8=0**. [Resultado A/B e auditoria](runs/microcode-get01-20260913/LIVE-RESULT.md). Nenhum SET ou teste de frequência foi feito nessa revisão. Controles/políticas/BIOS_CNTL e contadores térmicos permaneceram iguais antes/depois; taint CPU_OUT_OF_SPEC foi registrado. O bit63 de `0xCE` difere entre boots, sem interpretação de unlock. Controlador `b7926ec`, 85 testes; autorização de consulta consumida. Nenhum reboot automático foi instalado ou executado.
 
 O ZIP original da região BIOS foi entregue para salvar fora da máquina; CRC e SHA-256 do BIN foram verificados. **Backup parcial, sem ME/descritor locais**, não uma imagem de recuperação integral da SPI.
 
