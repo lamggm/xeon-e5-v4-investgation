@@ -1,0 +1,31 @@
+
+runs/bclk-preparation/metrology/fixed-smoke/benchmark_worker:     formato de ficheiro elf64-x86-64
+
+
+Desmontagem da secção .init:
+
+Desmontagem da secção .plt:
+
+Desmontagem da secção .text:
+
+0000000000001980 <scalar_block>:
+    1980:	8b 05 2a 27 00 00    	mov    0x272a(%rip),%eax        # 40b0 <seed>
+    1986:	b9 00 10 00 00       	mov    $0x1000,%ecx
+    198b:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+    1992:	00 00 00 
+    1995:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    199c:	00 00 00 00 
+    19a0:	89 c2                	mov    %eax,%edx
+    19a2:	c1 e2 0d             	shl    $0xd,%edx
+    19a5:	31 d0                	xor    %edx,%eax
+    19a7:	89 c2                	mov    %eax,%edx
+    19a9:	c1 ea 11             	shr    $0x11,%edx
+    19ac:	31 c2                	xor    %eax,%edx
+    19ae:	89 d0                	mov    %edx,%eax
+    19b0:	c1 e0 05             	shl    $0x5,%eax
+    19b3:	31 d0                	xor    %edx,%eax
+    19b5:	83 e9 01             	sub    $0x1,%ecx
+    19b8:	75 e6                	jne    19a0 <scalar_block+0x20>
+    19ba:	c3                   	ret
+
+Desmontagem da secção .fini:

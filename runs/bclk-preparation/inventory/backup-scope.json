@@ -1,0 +1,14 @@
+[
+  {
+    "artifact": "mapped-rom-read1.bin",
+    "bytes": 8388608,
+    "sha256": "d2690fc26a3edb5ab23e7a1d1cc2375e14d3fa0c09290a86eb3eee6eff0473f1",
+    "scope": "BIOS region only; not full local SPI"
+  },
+  {
+    "artifact": "mapped-rom-read2.bin",
+    "bytes": 8388608,
+    "sha256": "d2690fc26a3edb5ab23e7a1d1cc2375e14d3fa0c09290a86eb3eee6eff0473f1",
+    "scope": "BIOS region only; not full local SPI"
+  }
+]

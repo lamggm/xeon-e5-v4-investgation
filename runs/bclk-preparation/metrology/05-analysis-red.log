@@ -1,0 +1,17 @@
+test_real_fixed_worker_wall_and_thread_throughput (__main__.AnalyzerTests.test_real_fixed_worker_wall_and_thread_throughput) ... FAIL
+
+======================================================================
+FAIL: test_real_fixed_worker_wall_and_thread_throughput (__main__.AnalyzerTests.test_real_fixed_worker_wall_and_thread_throughput)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 105, in test_real_fixed_worker_wall_and_thread_throughput
+    run = self.analyze(worker.stdout)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 97, in analyze
+    self.assertTrue(script.exists(), "offline analyzer missing")
+AssertionError: False is not true : offline analyzer missing
+
+----------------------------------------------------------------------
+Ran 1 test in 0.186s
+
+FAILED (failures=1)

@@ -1,0 +1,12 @@
+test_failed_table_restore_independent_audit_or_owned_cleanup_withholds_online (checks_recovery_state.RecoveryTests.test_failed_table_restore_independent_audit_or_owned_cleanup_withholds_online) ... ok
+test_handled_signals_during_mutation_and_restore_defer_reonline_until_verified (checks_recovery_state.RecoveryTests.test_handled_signals_during_mutation_and_restore_defer_reonline_until_verified) ... ok
+test_legacy_main_also_withholds_online_after_real_restore_failure (checks_recovery_state.RecoveryTests.test_legacy_main_also_withholds_online_after_real_restore_failure) ... ok
+test_partial_apply_and_failed_readback_restore_before_reonline (checks_recovery_state.RecoveryTests.test_partial_apply_and_failed_readback_restore_before_reonline) ... ok
+test_real_inner_disable_failure_must_not_reonline_from_outer_entry (checks_recovery_state.RecoveryTests.test_real_inner_disable_failure_must_not_reonline_from_outer_entry) ... ok
+test_safety_suite_import_and_execution_restore_legacy_module (checks_recovery_state.RecoveryTests.test_safety_suite_import_and_execution_restore_legacy_module) ... ok
+test_verified_restoration_and_no_mutation_allow_topology_restore (checks_recovery_state.RecoveryTests.test_verified_restoration_and_no_mutation_allow_topology_restore) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.506s
+
+OK

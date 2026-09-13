@@ -1,0 +1,19 @@
+{
+  "command": [
+    "<HOME>/.hermes/hermes-agent/venv/bin/python",
+    "-m",
+    "unittest",
+    "-v",
+    "checks_recovery_state.RecoveryTests.test_two_failed_journals_after_verified_recovery_abort_both_entrypoints"
+  ],
+  "environment": {
+    "PYTHONPATH": "scripts",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "exit_code": 0,
+  "sha256": {
+    "scripts/ucode38_two_cpu_probe.py": "6141d6b58a65469da9b959d960d88ca5a11fc0c5c33bebeb9aea971c79ff21c6",
+    "scripts/two_core_probe.py": "c0b0684f689ed54aff6f8bc7945acb4f707bf44ecdd943504e37c642dd0ef18b",
+    "scripts/checks_recovery_state.py": "667e217a842dcc41ebbc1d21aa830e6effa7e460e022eaed79a9d6363901b396"
+  }
+}

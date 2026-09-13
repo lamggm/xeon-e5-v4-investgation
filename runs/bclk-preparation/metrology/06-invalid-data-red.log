@@ -1,0 +1,803 @@
+test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) ... 
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='\n') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='not json') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='[]') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='null') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"x":NaN}') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"x":Infinity}') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"x":1,"x":2}') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": NaN, "thread_start_ns": ') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 0, "thread_start_ns": 57') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "summary", "version": "scalar-batch-v1", "mode": "fixed", "requested_duration_ns": 0, "samp') ... FAIL
+  test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type":"batch","seq":0,"wall_start_ns":54313372184987,"wall_end_ns":54313372221963,"thread_start_ns') ... FAIL
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 1 != 2 : Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 34, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 29, in main
+    print(json.dumps(analyze(args.input.read_text()), indent=2, allow_nan=False))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 21, in analyze
+    "whole_phase": throughput(rows[-1]), "settled_window": None,
+                              ~~~~^^^^
+IndexError: list index out of range
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 1 != 2 : Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 34, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 29, in main
+    print(json.dumps(analyze(args.input.read_text()), indent=2, allow_nan=False))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 19, in analyze
+    rows = [json.loads(line) for line in text.splitlines()]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 19, in <listcomp>
+    rows = [json.loads(line) for line in text.splitlines()]
+            ^^^^^^^^^^^^^^^^
+  File "<HOME>/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='not json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 1 != 2 : Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 34, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 29, in main
+    print(json.dumps(analyze(args.input.read_text()), indent=2, allow_nan=False))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 19, in analyze
+    rows = [json.loads(line) for line in text.splitlines()]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 19, in <listcomp>
+    rows = [json.loads(line) for line in text.splitlines()]
+            ^^^^^^^^^^^^^^^^
+  File "<HOME>/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='[]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 1 != 2 : Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 34, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 29, in main
+    print(json.dumps(analyze(args.input.read_text()), indent=2, allow_nan=False))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 21, in analyze
+    "whole_phase": throughput(rows[-1]), "settled_window": None,
+                   ^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 10, in throughput
+    wall = row["wall_end_ns"] - row["wall_start_ns"]
+           ~~~^^^^^^^^^^^^^^^
+TypeError: list indices must be integers or slices, not str
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='null')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 1 != 2 : Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 34, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 29, in main
+    print(json.dumps(analyze(args.input.read_text()), indent=2, allow_nan=False))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 21, in analyze
+    "whole_phase": throughput(rows[-1]), "settled_window": None,
+                   ^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 10, in throughput
+    wall = row["wall_end_ns"] - row["wall_start_ns"]
+           ~~~^^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"x":NaN}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 1 != 2 : Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 34, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 29, in main
+    print(json.dumps(analyze(args.input.read_text()), indent=2, allow_nan=False))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 21, in analyze
+    "whole_phase": throughput(rows[-1]), "settled_window": None,
+                   ^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 10, in throughput
+    wall = row["wall_end_ns"] - row["wall_start_ns"]
+           ~~~^^^^^^^^^^^^^^^
+KeyError: 'wall_end_ns'
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"x":Infinity}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 1 != 2 : Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 34, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 29, in main
+    print(json.dumps(analyze(args.input.read_text()), indent=2, allow_nan=False))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 21, in analyze
+    "whole_phase": throughput(rows[-1]), "settled_window": None,
+                   ^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 10, in throughput
+    wall = row["wall_end_ns"] - row["wall_start_ns"]
+           ~~~^^^^^^^^^^^^^^^
+KeyError: 'wall_end_ns'
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"x":1,"x":2}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 1 != 2 : Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 34, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 29, in main
+    print(json.dumps(analyze(args.input.read_text()), indent=2, allow_nan=False))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 21, in analyze
+    "whole_phase": throughput(rows[-1]), "settled_window": None,
+                   ^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 10, in throughput
+    wall = row["wall_end_ns"] - row["wall_start_ns"]
+           ~~~^^^^^^^^^^^^^^^
+KeyError: 'wall_end_ns'
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 0 != 2 : {
+  "schema": "benchmark-analysis-v1",
+  "input_sha256": "ab6764050eacd52d4f4f7a829983522c4ddee1a010ae9909e179835e6405cc09",
+  "whole_phase": {
+    "blocks": 7,
+    "wall_start_ns": 54313372184987,
+    "wall_end_ns": 54313372262760,
+    "thread_start_ns": 575855,
+    "thread_end_ns": 652243,
+    "wall_seconds": 7.7773e-05,
+    "thread_seconds": 7.6388e-05,
+    "wall_blocks_per_second": 90005.52891106167,
+    "thread_blocks_per_second": 91637.42996282139
+  },
+  "settled_window": null,
+  "limitations": [
+    "external_telemetry_not_aligned",
+    "timebase_not_independently_validated",
+    "collector_interference_not_measured"
+  ]
+}
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 0 != 2 : {
+  "schema": "benchmark-analysis-v1",
+  "input_sha256": "521cad29600a8951ccb05a2d2d18bc0e1ac98e776ff5d55fbf25f6c491f41f71",
+  "whole_phase": {
+    "blocks": 7,
+    "wall_start_ns": 54313372184987,
+    "wall_end_ns": 54313372262760,
+    "thread_start_ns": 575855,
+    "thread_end_ns": 652243,
+    "wall_seconds": 7.7773e-05,
+    "thread_seconds": 7.6388e-05,
+    "wall_blocks_per_second": 90005.52891106167,
+    "thread_blocks_per_second": 91637.42996282139
+  },
+  "settled_window": null,
+  "limitations": [
+    "external_telemetry_not_aligned",
+    "timebase_not_independently_validated",
+    "collector_interference_not_measured"
+  ]
+}
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 0 != 2 : {
+  "schema": "benchmark-analysis-v1",
+  "input_sha256": "24c27658fd84aa79a1ddef7d906768f73599af8b90610a0d365bef36f8cff8fc",
+  "whole_phase": {
+    "blocks": 7,
+    "wall_start_ns": 54313372184987,
+    "wall_end_ns": 54313372262760,
+    "thread_start_ns": 575855,
+    "thread_end_ns": 652243,
+    "wall_seconds": 7.7773e-05,
+    "thread_seconds": 7.6388e-05,
+    "wall_blocks_per_second": 90005.52891106167,
+    "thread_blocks_per_second": 91637.42996282139
+  },
+  "settled_window": null,
+  "limitations": [
+    "external_telemetry_not_aligned",
+    "timebase_not_independently_validated",
+    "collector_interference_not_measured"
+  ]
+}
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 0 != 2 : {
+  "schema": "benchmark-analysis-v1",
+  "input_sha256": "7fc47e893881046de5633953f77bf64664deb5535dd3de7d56433417b9f7c4af",
+  "whole_phase": {
+    "blocks": 7,
+    "wall_start_ns": 54313372184987,
+    "wall_end_ns": 54313372262760,
+    "thread_start_ns": 575855,
+    "thread_end_ns": 652243,
+    "wall_seconds": 7.7773e-05,
+    "thread_seconds": 7.6388e-05,
+    "wall_blocks_per_second": 90005.52891106167,
+    "thread_blocks_per_second": 91637.42996282139
+  },
+  "settled_window": null,
+  "limitations": [
+    "external_telemetry_not_aligned",
+    "timebase_not_independently_validated",
+    "collector_interference_not_measured"
+  ]
+}
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 0 != 2 : {
+  "schema": "benchmark-analysis-v1",
+  "input_sha256": "feb1215aa6735843d29ae7af772ef95f0b4d4b60489ddd0c4c8901c7f643b6f7",
+  "whole_phase": {
+    "blocks": 7,
+    "wall_start_ns": 54313372184987,
+    "wall_end_ns": 54313372262760,
+    "thread_start_ns": 575855,
+    "thread_end_ns": 652243,
+    "wall_seconds": 7.7773e-05,
+    "thread_seconds": 7.6388e-05,
+    "wall_blocks_per_second": 90005.52891106167,
+    "thread_blocks_per_second": 91637.42996282139
+  },
+  "settled_window": null,
+  "limitations": [
+    "external_telemetry_not_aligned",
+    "timebase_not_independently_validated",
+    "collector_interference_not_measured"
+  ]
+}
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": NaN, "thread_start_ns": ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 0 != 2 : {
+  "schema": "benchmark-analysis-v1",
+  "input_sha256": "2148c90a014f7259ba91f5b931b9ac5de23dad321033d09610f3c851e2768ed2",
+  "whole_phase": {
+    "blocks": 7,
+    "wall_start_ns": 54313372184987,
+    "wall_end_ns": 54313372262760,
+    "thread_start_ns": 575855,
+    "thread_end_ns": 652243,
+    "wall_seconds": 7.7773e-05,
+    "thread_seconds": 7.6388e-05,
+    "wall_blocks_per_second": 90005.52891106167,
+    "thread_blocks_per_second": 91637.42996282139
+  },
+  "settled_window": null,
+  "limitations": [
+    "external_telemetry_not_aligned",
+    "timebase_not_independently_validated",
+    "collector_interference_not_measured"
+  ]
+}
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 0, "thread_start_ns": 57')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 0 != 2 : {
+  "schema": "benchmark-analysis-v1",
+  "input_sha256": "9a919d13e95c39837aaaa7f06eca2299e8f3dbad490d1d2db1b842f6021e2654",
+  "whole_phase": {
+    "blocks": 7,
+    "wall_start_ns": 54313372184987,
+    "wall_end_ns": 54313372262760,
+    "thread_start_ns": 575855,
+    "thread_end_ns": 652243,
+    "wall_seconds": 7.7773e-05,
+    "thread_seconds": 7.6388e-05,
+    "wall_blocks_per_second": 90005.52891106167,
+    "thread_blocks_per_second": 91637.42996282139
+  },
+  "settled_window": null,
+  "limitations": [
+    "external_telemetry_not_aligned",
+    "timebase_not_independently_validated",
+    "collector_interference_not_measured"
+  ]
+}
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 0 != 2 : {
+  "schema": "benchmark-analysis-v1",
+  "input_sha256": "4b983177a3b9811a124701007ab4b6df6d32cc008362aa610a7bdbdaf02e9f77",
+  "whole_phase": {
+    "blocks": 7,
+    "wall_start_ns": 54313372184987,
+    "wall_end_ns": 54313372262760,
+    "thread_start_ns": 575855,
+    "thread_end_ns": 652243,
+    "wall_seconds": 7.7773e-05,
+    "thread_seconds": 7.6388e-05,
+    "wall_blocks_per_second": 90005.52891106167,
+    "thread_blocks_per_second": 91637.42996282139
+  },
+  "settled_window": null,
+  "limitations": [
+    "external_telemetry_not_aligned",
+    "timebase_not_independently_validated",
+    "collector_interference_not_measured"
+  ]
+}
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 0 != 2 : {
+  "schema": "benchmark-analysis-v1",
+  "input_sha256": "31e11fe1a866a51dba7831f70a7079bdbd0425ac3cef83458bda88b948fa5a39",
+  "whole_phase": {
+    "blocks": 7,
+    "wall_start_ns": 54313372184987,
+    "wall_end_ns": 54313372262760,
+    "thread_start_ns": 575855,
+    "thread_end_ns": 652243,
+    "wall_seconds": 7.7773e-05,
+    "thread_seconds": 7.6388e-05,
+    "wall_blocks_per_second": 90005.52891106167,
+    "thread_blocks_per_second": 91637.42996282139
+  },
+  "settled_window": null,
+  "limitations": [
+    "external_telemetry_not_aligned",
+    "timebase_not_independently_validated",
+    "collector_interference_not_measured"
+  ]
+}
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 0 != 2 : {
+  "schema": "benchmark-analysis-v1",
+  "input_sha256": "057bf21a7e1acc65602bf742ea72149fd67502efd77a6ecab26c13b816803263",
+  "whole_phase": {
+    "blocks": 7,
+    "wall_start_ns": 54313372184987,
+    "wall_end_ns": 54313372262760,
+    "thread_start_ns": 575855,
+    "thread_end_ns": 652243,
+    "wall_seconds": 7.7773e-05,
+    "thread_seconds": 7.6388e-05,
+    "wall_blocks_per_second": 90005.52891106167,
+    "thread_blocks_per_second": 91637.42996282139
+  },
+  "settled_window": null,
+  "limitations": [
+    "external_telemetry_not_aligned",
+    "timebase_not_independently_validated",
+    "collector_interference_not_measured"
+  ]
+}
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 0 != 2 : {
+  "schema": "benchmark-analysis-v1",
+  "input_sha256": "809390c3cf6ba703d663ec53cc51d4f24da2bf89fec179598b8e31f14759d2ab",
+  "whole_phase": {
+    "blocks": 7,
+    "wall_start_ns": 54313372184987,
+    "wall_end_ns": 54313372262760,
+    "thread_start_ns": 575855,
+    "thread_end_ns": 652243,
+    "wall_seconds": 7.7773e-05,
+    "thread_seconds": 7.6388e-05,
+    "wall_blocks_per_second": 90005.52891106167,
+    "thread_blocks_per_second": 91637.42996282139
+  },
+  "settled_window": null,
+  "limitations": [
+    "external_telemetry_not_aligned",
+    "timebase_not_independently_validated",
+    "collector_interference_not_measured"
+  ]
+}
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 0 != 2 : {
+  "schema": "benchmark-analysis-v1",
+  "input_sha256": "314bffea30883b5a81e29dce295cf30c2ec30e2e4a5e89560ea8d107d67f19b7",
+  "whole_phase": {
+    "blocks": 8,
+    "wall_start_ns": 54313372184987,
+    "wall_end_ns": 54313372262760,
+    "thread_start_ns": 575855,
+    "thread_end_ns": 652243,
+    "wall_seconds": 7.7773e-05,
+    "thread_seconds": 7.6388e-05,
+    "wall_blocks_per_second": 102863.46161264191,
+    "thread_blocks_per_second": 104728.49138608159
+  },
+  "settled_window": null,
+  "limitations": [
+    "external_telemetry_not_aligned",
+    "timebase_not_independently_validated",
+    "collector_interference_not_measured"
+  ]
+}
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 0 != 2 : {
+  "schema": "benchmark-analysis-v1",
+  "input_sha256": "7592e6ae1f4bbb6c0636817f2619e53f9d0a2a7bed2c1ce1114b926aa102fd98",
+  "whole_phase": {
+    "blocks": 7,
+    "wall_start_ns": 54313372184987,
+    "wall_end_ns": 54313372262760,
+    "thread_start_ns": 575855,
+    "thread_end_ns": 652243,
+    "wall_seconds": 7.7773e-05,
+    "thread_seconds": 7.6388e-05,
+    "wall_blocks_per_second": 90005.52891106167,
+    "thread_blocks_per_second": 91637.42996282139
+  },
+  "settled_window": null,
+  "limitations": [
+    "external_telemetry_not_aligned",
+    "timebase_not_independently_validated",
+    "collector_interference_not_measured"
+  ]
+}
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 0 != 2 : {
+  "schema": "benchmark-analysis-v1",
+  "input_sha256": "d4230ee0b8d73b8df302c15bbaabae219f250af8298efba628aeff708591ab14",
+  "whole_phase": {
+    "blocks": 7,
+    "wall_start_ns": 54313372184987,
+    "wall_end_ns": 54313372262760,
+    "thread_start_ns": 575855,
+    "thread_end_ns": 652243,
+    "wall_seconds": 7.7773e-05,
+    "thread_seconds": 7.6388e-05,
+    "wall_blocks_per_second": 90005.52891106167,
+    "thread_blocks_per_second": 91637.42996282139
+  },
+  "settled_window": null,
+  "limitations": [
+    "external_telemetry_not_aligned",
+    "timebase_not_independently_validated",
+    "collector_interference_not_measured"
+  ]
+}
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 0 != 2 : {
+  "schema": "benchmark-analysis-v1",
+  "input_sha256": "1c1628b887ea980dbce46f51a7fbc1df6af284a9235587eea5802d3a90e9a03f",
+  "whole_phase": {
+    "blocks": 7,
+    "wall_start_ns": 54313372184987,
+    "wall_end_ns": 54313372262760,
+    "thread_start_ns": 575855,
+    "thread_end_ns": 652243,
+    "wall_seconds": 7.7773e-05,
+    "thread_seconds": 7.6388e-05,
+    "wall_blocks_per_second": 90005.52891106167,
+    "thread_blocks_per_second": 91637.42996282139
+  },
+  "settled_window": null,
+  "limitations": [
+    "external_telemetry_not_aligned",
+    "timebase_not_independently_validated",
+    "collector_interference_not_measured"
+  ]
+}
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 0 != 2 : {
+  "schema": "benchmark-analysis-v1",
+  "input_sha256": "5982016f811d83ef38c850c5df6f19a87e24dd62a0c6dc2bab268e8599a4c276",
+  "whole_phase": {
+    "blocks": 7,
+    "wall_start_ns": 54313372184987,
+    "wall_end_ns": 54313372262760,
+    "thread_start_ns": 575855,
+    "thread_end_ns": 652243,
+    "wall_seconds": 7.7773e-05,
+    "thread_seconds": 7.6388e-05,
+    "wall_blocks_per_second": 90005.52891106167,
+    "thread_blocks_per_second": 91637.42996282139
+  },
+  "settled_window": null,
+  "limitations": [
+    "external_telemetry_not_aligned",
+    "timebase_not_independently_validated",
+    "collector_interference_not_measured"
+  ]
+}
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 0 != 2 : {
+  "schema": "benchmark-analysis-v1",
+  "input_sha256": "00dd925c5ba3cd5ef3cf085ff37bd85fa5ed6f1239d760b2ab083f19e15598e6",
+  "whole_phase": {
+    "blocks": 7,
+    "wall_start_ns": 54313372184987,
+    "wall_end_ns": 54313372262760,
+    "thread_start_ns": 575855,
+    "thread_end_ns": 652243,
+    "wall_seconds": 7.7773e-05,
+    "thread_seconds": 7.6388e-05,
+    "wall_blocks_per_second": 90005.52891106167,
+    "thread_blocks_per_second": 91637.42996282139
+  },
+  "settled_window": null,
+  "limitations": [
+    "external_telemetry_not_aligned",
+    "timebase_not_independently_validated",
+    "collector_interference_not_measured"
+  ]
+}
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "batch", "seq": 0, "wall_start_ns": 54313372184987, "wall_end_ns": 54313372221963, "thread_')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 0 != 2 : {
+  "schema": "benchmark-analysis-v1",
+  "input_sha256": "4deaa1c4f4367ec24754f60f933901dae04922e4bd9997e7b04bdf9ac4d01126",
+  "whole_phase": {
+    "blocks": 1,
+    "wall_start_ns": 54313372251024,
+    "wall_end_ns": 54313372261169,
+    "thread_start_ns": 640526,
+    "thread_end_ns": 650661,
+    "wall_seconds": 1.0145e-05,
+    "thread_seconds": 1.0135e-05,
+    "wall_blocks_per_second": 98570.72449482503,
+    "thread_blocks_per_second": 98667.9822397632
+  },
+  "settled_window": null,
+  "limitations": [
+    "external_telemetry_not_aligned",
+    "timebase_not_independently_validated",
+    "collector_interference_not_measured"
+  ]
+}
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type": "summary", "version": "scalar-batch-v1", "mode": "fixed", "requested_duration_ns": 0, "samp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 0 != 2 : {
+  "schema": "benchmark-analysis-v1",
+  "input_sha256": "ed191071164b393e9979ad866ed31dc52bd827a150bb228a812494aa1695fc29",
+  "whole_phase": {
+    "blocks": 7,
+    "wall_start_ns": 54313372184987,
+    "wall_end_ns": 54313372262760,
+    "thread_start_ns": 575855,
+    "thread_end_ns": 652243,
+    "wall_seconds": 7.7773e-05,
+    "thread_seconds": 7.6388e-05,
+    "wall_blocks_per_second": 90005.52891106167,
+    "thread_blocks_per_second": 91637.42996282139
+  },
+  "settled_window": null,
+  "limitations": [
+    "external_telemetry_not_aligned",
+    "timebase_not_independently_validated",
+    "collector_interference_not_measured"
+  ]
+}
+
+
+======================================================================
+FAIL: test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) (text='{"type":"batch","seq":0,"wall_start_ns":54313372184987,"wall_end_ns":54313372221963,"thread_start_ns')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 123, in test_malformed_nonfinite_empty_or_inconsistent_streams_rejected
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 0 != 2 : {
+  "schema": "benchmark-analysis-v1",
+  "input_sha256": "470465c10e08b0c4e99b877a20a621dade0dab37918331a71f04251fa8f62487",
+  "whole_phase": {
+    "blocks": 7,
+    "wall_start_ns": 54313372184987,
+    "wall_end_ns": 54313372262760,
+    "thread_start_ns": 575855,
+    "thread_end_ns": 652243,
+    "wall_seconds": 7.7773e-05,
+    "thread_seconds": 7.6388e-05,
+    "wall_blocks_per_second": 90005.52891106167,
+    "thread_blocks_per_second": 91637.42996282139
+  },
+  "settled_window": null,
+  "limitations": [
+    "external_telemetry_not_aligned",
+    "timebase_not_independently_validated",
+    "collector_interference_not_measured"
+  ]
+}
+
+
+----------------------------------------------------------------------
+Ran 1 test in 1.552s
+
+FAILED (failures=28)

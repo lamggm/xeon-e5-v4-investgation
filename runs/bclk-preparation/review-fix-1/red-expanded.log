@@ -1,0 +1,33 @@
+test_two_failed_journals_after_verified_recovery_abort_both_entrypoints (checks_recovery_state.RecoveryTests.test_two_failed_journals_after_verified_recovery_abort_both_entrypoints) ... 
+  test_two_failed_journals_after_verified_recovery_abort_both_entrypoints (checks_recovery_state.RecoveryTests.test_two_failed_journals_after_verified_recovery_abort_both_entrypoints) (entrypoint='ucode38', events=('hotplug_restored', 'final_audit')) ... FAIL
+  test_two_failed_journals_after_verified_recovery_abort_both_entrypoints (checks_recovery_state.RecoveryTests.test_two_failed_journals_after_verified_recovery_abort_both_entrypoints) (entrypoint='legacy', events=('hotplug_restored', 'final_audit')) ... FAIL
+  test_two_failed_journals_after_verified_recovery_abort_both_entrypoints (checks_recovery_state.RecoveryTests.test_two_failed_journals_after_verified_recovery_abort_both_entrypoints) (entrypoint='legacy', events=('restored', 'final_audit')) ... FAIL
+
+======================================================================
+FAIL: test_two_failed_journals_after_verified_recovery_abort_both_entrypoints (checks_recovery_state.RecoveryTests.test_two_failed_journals_after_verified_recovery_abort_both_entrypoints) (entrypoint='ucode38', events=('hotplug_restored', 'final_audit'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/scripts/checks_recovery_state.py", line 261, in test_two_failed_journals_after_verified_recovery_abort_both_entrypoints
+    self.assertEqual(status, 2, 'verified restoration with failed evidence must abort, not report uncertainty')
+AssertionError: 3 != 2 : verified restoration with failed evidence must abort, not report uncertainty
+
+======================================================================
+FAIL: test_two_failed_journals_after_verified_recovery_abort_both_entrypoints (checks_recovery_state.RecoveryTests.test_two_failed_journals_after_verified_recovery_abort_both_entrypoints) (entrypoint='legacy', events=('hotplug_restored', 'final_audit'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/scripts/checks_recovery_state.py", line 263, in test_two_failed_journals_after_verified_recovery_abort_both_entrypoints
+    self.assertIn('restoration independently verified', abort['error'])
+AssertionError: 'restoration independently verified' not found in 'synthetic disk full: final_audit'
+
+======================================================================
+FAIL: test_two_failed_journals_after_verified_recovery_abort_both_entrypoints (checks_recovery_state.RecoveryTests.test_two_failed_journals_after_verified_recovery_abort_both_entrypoints) (entrypoint='legacy', events=('restored', 'final_audit'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/scripts/checks_recovery_state.py", line 261, in test_two_failed_journals_after_verified_recovery_abort_both_entrypoints
+    self.assertEqual(status, 2, 'verified restoration with failed evidence must abort, not report uncertainty')
+AssertionError: 3 != 2 : verified restoration with failed evidence must abort, not report uncertainty
+
+----------------------------------------------------------------------
+Ran 1 test in 0.085s
+
+FAILED (failures=3)

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "scope": "allowlisted read-only inventory; not live-experiment authorization",
+  "cpu": {
+    "models": [
+      "Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz"
+    ],
+    "microcodes": [
+      "0xb000038"
+    ],
+    "online_mask": "0-27"
+  },
+  "boot": {
+    "linux_microcode_loader_disabled": true
+  },
+  "kernel": "7.2.3-arch1-2",
+  "dmi": {
+    "board_vendor": "INTEL",
+    "board_name": "X99-P4",
+    "board_version": "V8.2",
+    "bios_vendor": "American Megatrends Inc.",
+    "bios_version": "5.11",
+    "bios_date": "02/19/2025"
+  },
+  "timebase": {
+    "current_clocksource": "tsc",
+    "available_clocksources": "tsc hpet acpi_pm",
+    "independence_validated": false
+  },
+  "physical_pll": null,
+  "unavailable": []
+}

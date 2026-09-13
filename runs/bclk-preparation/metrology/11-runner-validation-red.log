@@ -1,0 +1,18 @@
+test_runner_duration_validation_and_failure_artifacts (__main__.RunnerTests.test_runner_duration_validation_and_failure_artifacts) ... FAIL
+
+======================================================================
+FAIL: test_runner_duration_validation_and_failure_artifacts (__main__.RunnerTests.test_runner_duration_validation_and_failure_artifacts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 189, in test_runner_duration_validation_and_failure_artifacts
+    self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+AssertionError: 2 != 0 : usage: benchmark_runner.py [-h] --out OUT --source-sha256 SOURCE_SHA256
+                           [--blocks BLOCKS] [--batch BATCH]
+                           [--timeout TIMEOUT]
+benchmark_runner.py: error: unrecognized arguments: --seconds 0.005
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.058s
+
+FAILED (failures=1)

@@ -1,0 +1,11 @@
+{
+  "vendor": "0x10de",
+  "device": "0x2d05",
+  "current_link_speed": "2.5 GT/s PCIe",
+  "current_link_width": "8",
+  "max_link_speed": "32.0 GT/s PCIe",
+  "max_link_width": "16",
+  "scope": "Unloaded GPU snapshot; link power management may change speed",
+  "lpc": "00:1f.0 ISA bridge [0601]: Intel Corporation HM55 Chipset LPC Interface Controller [8086:3b09] (rev 06)",
+  "smbus": "00:1f.3 SMBus [0c05]: Intel Corporation 5 Series/3400 Series Chipset SMBus Controller [8086:3b30] (rev 06)"
+}

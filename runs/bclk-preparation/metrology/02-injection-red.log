@@ -1,0 +1,14 @@
+test_injected_compute_error_is_not_success (__main__.WorkerTests.test_injected_compute_error_is_not_success) ... FAIL
+
+======================================================================
+FAIL: test_injected_compute_error_is_not_success (__main__.WorkerTests.test_injected_compute_error_is_not_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 37, in test_injected_compute_error_is_not_success
+    self.assertEqual(run.returncode, 3)
+AssertionError: 2 != 3
+
+----------------------------------------------------------------------
+Ran 1 test in 0.140s
+
+FAILED (failures=1)

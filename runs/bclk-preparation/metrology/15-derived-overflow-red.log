@@ -1,0 +1,39 @@
+test_historical_derived_overflow_is_cleanly_refused (__main__.AnalyzerTests.test_historical_derived_overflow_is_cleanly_refused) ... FAIL
+
+======================================================================
+FAIL: test_historical_derived_overflow_is_cleanly_refused (__main__.AnalyzerTests.test_historical_derived_overflow_is_cleanly_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 106, in test_historical_derived_overflow_is_cleanly_refused
+    self.assertEqual(run.returncode, 2, run.stdout + run.stderr)
+AssertionError: 1 != 2 : Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 151, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/analyze_performance.py", line 146, in main
+    print(json.dumps(report, indent=2, allow_nan=False))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "<HOME>/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "<HOME>/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "<HOME>/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "<HOME>/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "<HOME>/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 398, in _iterencode_dict
+    yield _floatstr(value)
+          ^^^^^^^^^^^^^^^^
+  File "<HOME>/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 240, in floatstr
+    raise ValueError(
+ValueError: Out of range float values are not JSON compliant: inf
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.057s
+
+FAILED (failures=1)

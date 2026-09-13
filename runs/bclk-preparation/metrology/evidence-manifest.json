@@ -1,0 +1,506 @@
+{
+  "base_head": "f7172db755203ec42dbb600f7bca80eeec7c4541",
+  "historical_worker_matches_HEAD": true,
+  "historical_worker_sha256": "15130d91bbf529a2705457eac5009b43f8473dd1f44023d7e07c61c6b743a246",
+  "files": [
+    {
+      "path": "scripts/benchmark_worker.c",
+      "bytes": 4471,
+      "sha256": "33b0da3425cf30df6aaf88ffed722a792beb4f40a18eca1b419b8404cbbd9c06",
+      "stage": true
+    },
+    {
+      "path": "scripts/benchmark_runner.py",
+      "bytes": 6709,
+      "sha256": "5e7f4cf8bce1719fae4e0859b23ed76a747c0738126092dd4ab66efb1bea3fb9",
+      "stage": true
+    },
+    {
+      "path": "scripts/analyze_performance.py",
+      "bytes": 8783,
+      "sha256": "564e49cc9830aa5173596654488bf4492fd9ce5b12730dfc27a5075c346d6d14",
+      "stage": true
+    },
+    {
+      "path": "scripts/checks_benchmark_metrology.py",
+      "bytes": 20886,
+      "sha256": "37886c3e5e083ea796304dcb7e2dfb2a5d5586390c867262f41e6ade0296353d",
+      "stage": true
+    },
+    {
+      "path": "docs/benchmark-protocol.md",
+      "bytes": 11294,
+      "sha256": "d4d30f9710fe6ba1fbc65403393ac93bb572b6b9eab6c64258f74fdad8769a39",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/01-fixed-green.log",
+      "bytes": 197,
+      "sha256": "f762f080afc0ee25dd710656d30f9939857c2146ec63e947a2fe7b21f99fa104",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/01-fixed-red.log",
+      "bytes": 1039,
+      "sha256": "8d7fba3fe0b73931ad6a3fb19e48faf02ebb9263a3198a514469b9e38859a185",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/02-injection-green.log",
+      "bytes": 314,
+      "sha256": "b9b59680a56817bc7a5e7c2be3afef6ed9f0681e2c5fb605cd8e4580219f40cd",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/02-injection-red.log",
+      "bytes": 759,
+      "sha256": "dead3f30134b014fc163b38739bfa4b9e8477adf7ed22c2384dcfe3a5a9d6b77",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/03-duration-green.log",
+      "bytes": 432,
+      "sha256": "9559a970647c64d57d689bba413ad2958e644bb4c3cc135de3847c0334953db6",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/03-duration-red.log",
+      "bytes": 779,
+      "sha256": "c2666d7f58679120311a152deb2b530b51d0d335181cf735f7be14b1374979ac",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/04-validation-green.log",
+      "bytes": 548,
+      "sha256": "58a9f9487ea4e3a9944fa0e9140cb646a7d25c2cdf9d89d429fb87c9459922e3",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/04-validation-red.log",
+      "bytes": 2391,
+      "sha256": "8525dbcb6113f09c1acdc1eacbaa8f70c07d47a9562722ce1f3760b7afc23084",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/05-analysis-green.log",
+      "bytes": 680,
+      "sha256": "8974d1f1035a91bd1043139f051a83d6cab5c528f796b96ddd562787d0dc05f8",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/05-analysis-red.log",
+      "bytes": 1074,
+      "sha256": "f9760ad947b257cc7d367d70dabbc8f05b950f59d75b1eaf27b0c2e7f61a628b",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/06-invalid-data-green.log",
+      "bytes": 840,
+      "sha256": "b3d9f6d7559948f4e245fe7962e9c193c1b0425f63c964f1533f008a50a1374a",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/06-invalid-data-red.log",
+      "bytes": 48580,
+      "sha256": "9da7ad2f310a1f67a186c53e8be3e034e189f9859499bbb0d32827b79eeca25b",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/07-alignment-green.log",
+      "bytes": 980,
+      "sha256": "daae202aced13157eb1bafdab2e292e6248ce4dad257f4b87db1a756abc44600",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/07-alignment-red.log",
+      "bytes": 993,
+      "sha256": "54354a9389f719bdd454e0ef92912fa242eb34a78b09be6b09bec604eaba0cc9",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/08-historical-green.log",
+      "bytes": 1116,
+      "sha256": "d9250267b8a292aa0386343015052c19dd106c40f3fa32b1726ef186d716176f",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/08-historical-red.log",
+      "bytes": 1057,
+      "sha256": "c64f35ded037cc9e8069b6150fb28065990547a5718b145c8fa2552a5bd47161",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/09-runner-green.log",
+      "bytes": 1256,
+      "sha256": "56261ce5aa7a1ba79ef6d47f7aabaca5f822ae527e1cb55b7a3dc04a6cf75017",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/09-runner-red.log",
+      "bytes": 1197,
+      "sha256": "a77e3f91e8a2f7b0659399b097d32d2f09f59a549f0ae83d06cc21285ec79ca6",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/10-timeout-green.log",
+      "bytes": 1369,
+      "sha256": "0b68aeb938eb5a778109660d57ea88e106c339bc268b7b32e7b0d58cd0847862",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/10-timeout-red.log",
+      "bytes": 844,
+      "sha256": "46781f0f0e605cbf709a78d507f56bb6993e4f19f1eb8ea366ee317365c29678",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/11-runner-validation-green.log",
+      "bytes": 1507,
+      "sha256": "84dc2c81a6e8caff6d7709ddb76fed352b0bcf61a0b74c011bad9208133206d3",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/11-runner-validation-red.log",
+      "bytes": 1091,
+      "sha256": "951f9f3d170cf1b122b2c3720d805d53aad2ffd7959be34771092f70f03101bd",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/12-accounting-green.log",
+      "bytes": 1667,
+      "sha256": "f8ef4c669c452f99e0d2647ce890d6ed2ad3f14d264e08d8fe79542052ef5072",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/12-accounting-red.log",
+      "bytes": 2671,
+      "sha256": "2108751eb8aa01892c85a5ef85aa3d25b2b280626a42808940f9dba483b7b8b1",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/13-provenance-green.log",
+      "bytes": 1818,
+      "sha256": "8cae3b38dbaf97bae562bb8b33fc0d2b7c2fd8020618151c5dbe2edf8f8faa5f",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/13-provenance-red.log",
+      "bytes": 3251,
+      "sha256": "027b6608bcbb1ef1838d28989f1f828ee6b6eb241097dbc74917cad2ba550901",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/14-reaped-group-green.log",
+      "bytes": 1938,
+      "sha256": "0f609486764f6d2e5aea8a167724316f4abd379f4e1862ca170704955575e0d4",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/14-reaped-group-red.log",
+      "bytes": 1025,
+      "sha256": "90302a27682244aaf246ea1f920c99baa32c0066c12f3a1254c8cbcdb7687ce1",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/15-derived-overflow-green.log",
+      "bytes": 2074,
+      "sha256": "8e66a720c795b43c66ade4688d09ef66e4685f217adb55a66e9914da1f9b15b7",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/15-derived-overflow-red.log",
+      "bytes": 2545,
+      "sha256": "3b416c568c8d8c579287bd6a462a74e48cca53c495d2e3935d8c5995d47835c1",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/REPORT.md",
+      "bytes": 4997,
+      "sha256": "5f589806a14345ae462eb4de42e15507f205533e7237da6ea314e6ce9fc625c9",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/aligned-smoke.json",
+      "bytes": 1412,
+      "sha256": "ae3206dd4596bcceba80b04019df7c6b4c18f41a1c4d467688e03b78744142af",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/duration-smoke/benchmark_worker",
+      "bytes": 17216,
+      "sha256": "ef23835bb6e9aa25acd27b965b809a404ad8aca0ab5d89e0656c55795ad079a5",
+      "stage": false
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/duration-smoke/benchmark_worker.c",
+      "bytes": 4471,
+      "sha256": "33b0da3425cf30df6aaf88ffed722a792beb4f40a18eca1b419b8404cbbd9c06",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/duration-smoke/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/duration-smoke/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/duration-smoke/compiler-version.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/duration-smoke/compiler-version.stdout",
+      "bytes": 228,
+      "sha256": "bdf8abcd8e56cec825a021925617afad1e7e258c738cc61d6325c7250da733cd",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/duration-smoke/manifest.json",
+      "bytes": 3151,
+      "sha256": "c5f5a740bdcabe0778c490a2a107d1e1642aa85ab8f2b3f94095f9f6cd10aefc",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/duration-smoke/worker.jsonl",
+      "bytes": 21889,
+      "sha256": "739b42e9187bea3bdb47d0eb11401bc0c3101fbfbe45345692458f9da43fb7ba",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/duration-smoke/worker.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/duration-smoke.log",
+      "bytes": 93,
+      "sha256": "346e10494d5893a6b4bc97ccb2be9342bcc30d34cb62d8ede5480d45a9eb0a2a",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/final-suite.log",
+      "bytes": 2210,
+      "sha256": "0167392c0e66d2ef25deb56a29afa81abeb1521df67828b8c599a914479af1c2",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/fixed-smoke/benchmark_worker",
+      "bytes": 17216,
+      "sha256": "ef23835bb6e9aa25acd27b965b809a404ad8aca0ab5d89e0656c55795ad079a5",
+      "stage": false
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/fixed-smoke/benchmark_worker.c",
+      "bytes": 4471,
+      "sha256": "33b0da3425cf30df6aaf88ffed722a792beb4f40a18eca1b419b8404cbbd9c06",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/fixed-smoke/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/fixed-smoke/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/fixed-smoke/compiler-version.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/fixed-smoke/compiler-version.stdout",
+      "bytes": 228,
+      "sha256": "bdf8abcd8e56cec825a021925617afad1e7e258c738cc61d6325c7250da733cd",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/fixed-smoke/manifest.json",
+      "bytes": 3137,
+      "sha256": "4043b19a83ecf6b7cc422d1e16c32164f851028b9aac5f2894992bf3f910c1cc",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/fixed-smoke/worker.jsonl",
+      "bytes": 1010,
+      "sha256": "d63326ed43d511b4c5eef3b714ceb04491804d11bffeef896591b1fd9ddcf864",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/fixed-smoke/worker.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/fixed-smoke.log",
+      "bytes": 90,
+      "sha256": "374826bc238c510f781e74de811c64a920b6d868608434b475be9a7a7fb85917",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/historical-analysis.json",
+      "bytes": 1913,
+      "sha256": "852bc59d1a994a03d81c841f00a04fb1a4892bf28fa9bb6e829d7de0ada49675",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/injected-smoke/benchmark_worker",
+      "bytes": 17216,
+      "sha256": "ef23835bb6e9aa25acd27b965b809a404ad8aca0ab5d89e0656c55795ad079a5",
+      "stage": false
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/injected-smoke/benchmark_worker.c",
+      "bytes": 4471,
+      "sha256": "33b0da3425cf30df6aaf88ffed722a792beb4f40a18eca1b419b8404cbbd9c06",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/injected-smoke/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/injected-smoke/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/injected-smoke/compiler-version.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/injected-smoke/compiler-version.stdout",
+      "bytes": 228,
+      "sha256": "bdf8abcd8e56cec825a021925617afad1e7e258c738cc61d6325c7250da733cd",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/injected-smoke/manifest.json",
+      "bytes": 2169,
+      "sha256": "e2e1003af7226b75d1b5a3f18c6166f2f04a84592924bf3c6710f6216602d448",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/injected-smoke/worker.jsonl",
+      "bytes": 76,
+      "sha256": "a38b0f316e8cc2e9a990424e633626ded57036032772c2c40b73b356b64ae559",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/injected-smoke/worker.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/injected-smoke.log",
+      "bytes": 104,
+      "sha256": "da101bf5dfad082de64b0587266c284f5f96d82e42e2b48cb361435145d39817",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/invocations.json",
+      "bytes": 1931,
+      "sha256": "eab555721e71e6b30cdf8f56930defbef10e251bbc97b3c6852a221da4e4588c",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/partial-window-refusal.json",
+      "bytes": 111,
+      "sha256": "779d3f49e3434a13149f7e152915d9535a110b8fe44eafb476a18a5f592beb9c",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/sanitization.json",
+      "bytes": 4191,
+      "sha256": "5800c9a9b6bbfeb8fec06a986e38688dbf1607c3f2652d5ac3ea2038e09e34a5",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/scalar-disassembly.log",
+      "bytes": 1147,
+      "sha256": "c72d2444e9af1531fb03b475276d30c037ed4b73dfb9f2674c90ae0e25c9b2c0",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/timeout-smoke/benchmark_worker",
+      "bytes": 17216,
+      "sha256": "ef23835bb6e9aa25acd27b965b809a404ad8aca0ab5d89e0656c55795ad079a5",
+      "stage": false
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/timeout-smoke/benchmark_worker.c",
+      "bytes": 4471,
+      "sha256": "33b0da3425cf30df6aaf88ffed722a792beb4f40a18eca1b419b8404cbbd9c06",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/timeout-smoke/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/timeout-smoke/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/timeout-smoke/compiler-version.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/timeout-smoke/compiler-version.stdout",
+      "bytes": 228,
+      "sha256": "bdf8abcd8e56cec825a021925617afad1e7e258c738cc61d6325c7250da733cd",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/timeout-smoke/manifest.json",
+      "bytes": 2145,
+      "sha256": "dbedf14b94c9b52037f0e4fc7717e22cc2917d967b4f0c2d72d5052617ff536a",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/timeout-smoke/worker.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/timeout-smoke/worker.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stage": true
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/timeout-smoke.log",
+      "bytes": 97,
+      "sha256": "6e10edc4609d93de50dd4cd0214319af2f6528fef66409f0646fbe22fcb47b02",
+      "stage": true
+    }
+  ],
+  "note": "Manifest excludes itself; stage=false binaries retained locally only."
+}

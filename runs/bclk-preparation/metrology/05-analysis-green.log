@@ -1,0 +1,10 @@
+test_real_fixed_worker_wall_and_thread_throughput (__main__.AnalyzerTests.test_real_fixed_worker_wall_and_thread_throughput) ... ok
+test_duration_is_bounded_with_batch_samples (__main__.WorkerTests.test_duration_is_bounded_with_batch_samples) ... ok
+test_fixed_work_independent_result (__main__.WorkerTests.test_fixed_work_independent_result) ... ok
+test_injected_compute_error_is_not_success (__main__.WorkerTests.test_injected_compute_error_is_not_success) ... ok
+test_invalid_counts_and_durations_rejected (__main__.WorkerTests.test_invalid_counts_and_durations_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 5.580s
+
+OK

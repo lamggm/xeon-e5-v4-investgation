@@ -1,0 +1,42 @@
+test_verified_hardware_with_failed_log_is_not_reported_as_uncertain (checks_recovery_state.RecoveryTests.test_verified_hardware_with_failed_log_is_not_reported_as_uncertain) ...
+  test_verified_hardware_with_failed_log_is_not_reported_as_uncertain (checks_recovery_state.RecoveryTests.test_verified_hardware_with_failed_log_is_not_reported_as_uncertain) (seam='restored') ... FAIL
+  test_verified_hardware_with_failed_log_is_not_reported_as_uncertain (checks_recovery_state.RecoveryTests.test_verified_hardware_with_failed_log_is_not_reported_as_uncertain) (seam='pre_reactivation_ratio_verified') ... FAIL
+  test_verified_hardware_with_failed_log_is_not_reported_as_uncertain (checks_recovery_state.RecoveryTests.test_verified_hardware_with_failed_log_is_not_reported_as_uncertain) (seam='hotplug_restored') ... FAIL
+test_verified_hardware_with_failed_log_is_not_reported_as_uncertain (checks_recovery_state.RecoveryTests.test_verified_hardware_with_failed_log_is_not_reported_as_uncertain) ... FAIL
+
+======================================================================
+FAIL: test_verified_hardware_with_failed_log_is_not_reported_as_uncertain (checks_recovery_state.RecoveryTests.test_verified_hardware_with_failed_log_is_not_reported_as_uncertain) (seam='restored')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/checks_recovery_state.py", line 224, in test_verified_hardware_with_failed_log_is_not_reported_as_uncertain
+    self.assertNotIsInstance(error, h.RestoreFailure)
+AssertionError: RestoreFailure("restore journal: OSError('synthetic disk full')") is an instance of <class 'controlled_turbo.RestoreFailure'>
+
+======================================================================
+FAIL: test_verified_hardware_with_failed_log_is_not_reported_as_uncertain (checks_recovery_state.RecoveryTests.test_verified_hardware_with_failed_log_is_not_reported_as_uncertain) (seam='pre_reactivation_ratio_verified')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/checks_recovery_state.py", line 224, in test_verified_hardware_with_failed_log_is_not_reported_as_uncertain
+    self.assertNotIsInstance(error, h.RestoreFailure)
+AssertionError: RestoreFailure("pre-reactivation journal/audit: OSError('synthetic disk full')") is an instance of <class 'controlled_turbo.RestoreFailure'>
+
+======================================================================
+FAIL: test_verified_hardware_with_failed_log_is_not_reported_as_uncertain (checks_recovery_state.RecoveryTests.test_verified_hardware_with_failed_log_is_not_reported_as_uncertain) (seam='hotplug_restored')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/checks_recovery_state.py", line 224, in test_verified_hardware_with_failed_log_is_not_reported_as_uncertain
+    self.assertNotIsInstance(error, h.RestoreFailure)
+AssertionError: RestoreFailure("hotplug journal: OSError('synthetic disk full')") is an instance of <class 'controlled_turbo.RestoreFailure'>
+
+======================================================================
+FAIL: test_verified_hardware_with_failed_log_is_not_reported_as_uncertain (checks_recovery_state.RecoveryTests.test_verified_hardware_with_failed_log_is_not_reported_as_uncertain)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/checks_recovery_state.py", line 228, in test_verified_hardware_with_failed_log_is_not_reported_as_uncertain
+    self.assertEqual(status, 2, 'failed evidence is an abort, not uncertain hardware')
+AssertionError: 3 != 2 : failed evidence is an abort, not uncertain hardware
+
+----------------------------------------------------------------------
+Ran 1 test in 0.111s
+
+FAILED (failures=4)

@@ -1,0 +1,9 @@
+{
+  "command": "python3 -B scripts/benchmark_runner.py --source-sha256 33b0da3425cf30df6aaf88ffed722a792beb4f40a18eca1b419b8404cbbd9c06 --blocks 7 --batch 3 --out private/review/parent-smoke",
+  "exit_code": 0,
+  "result": {
+    "status": "ok",
+    "manifest": "private/review/parent-smoke/manifest.json"
+  },
+  "scope": "tiny unprivileged correctness smoke, not stability/OC benchmark"
+}

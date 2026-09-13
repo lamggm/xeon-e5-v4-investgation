@@ -1,0 +1,6 @@
+test_two_failed_journals_after_verified_recovery_abort_both_entrypoints (checks_recovery_state.RecoveryTests.test_two_failed_journals_after_verified_recovery_abort_both_entrypoints) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.084s
+
+OK

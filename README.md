@@ -2,6 +2,10 @@
 
 Repositório de experimentos, evidências e resultados negativos. **Nenhum unlock acima de 3,5 GHz foi demonstrado até agora.**
 
+## Preparação de BCLK — bloqueada para hardware
+
+Estado e evidências atuais: [BCLK_READINESS.md](BCLK_READINESS.md). A preparação de recuperação/metrologia não autoriza BCLK: ainda faltam identidade física do PLL, distribuição de clocks, recuperação validada e os demais gates. Os resultados históricos abaixo permanecem inalterados.
+
 ## Objetivo e critérios
 
 Superar o turbo original por frequência **efetiva** (APERF/MPERF ou `turbostat Bzy_MHz`), não apenas por escrita/readback de registradores. Primeiro provar com **um único worker fixado na CPU lógica 2**. Qualquer indício acima do stock precisa de repetição e carga com resultado computacional verificável antes de ser chamado de sucesso; um pico isolado próximo de 3500 MHz não basta.

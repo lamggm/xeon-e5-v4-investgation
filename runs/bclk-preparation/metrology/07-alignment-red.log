@@ -1,0 +1,16 @@
+test_window_requires_exact_supported_batch_boundaries (__main__.AnalyzerTests.test_window_requires_exact_supported_batch_boundaries) ... FAIL
+
+======================================================================
+FAIL: test_window_requires_exact_supported_batch_boundaries (__main__.AnalyzerTests.test_window_requires_exact_supported_batch_boundaries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 108, in test_window_requires_exact_supported_batch_boundaries
+    self.assertEqual(run.returncode, 0, run.stderr)
+AssertionError: 2 != 0 : usage: analyze_performance.py [-h] input
+analyze_performance.py: error: unrecognized arguments: --window 54398524364939 54398524449821 --clock CLOCK_MONOTONIC
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.243s
+
+FAILED (failures=1)

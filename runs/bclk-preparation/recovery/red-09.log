@@ -1,0 +1,51 @@
+test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition (checks_recovery_state.RecoveryTests.test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition) ...
+  test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition (checks_recovery_state.RecoveryTests.test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition) (fault=None) ... FAIL
+  test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition (checks_recovery_state.RecoveryTests.test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition) (fault='disable') ... FAIL
+  test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition (checks_recovery_state.RecoveryTests.test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition) (fault='policy') ... FAIL
+  test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition (checks_recovery_state.RecoveryTests.test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition) (fault='topology') ... FAIL
+  test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition (checks_recovery_state.RecoveryTests.test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition) (fault='affinity') ... FAIL
+
+======================================================================
+FAIL: test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition (checks_recovery_state.RecoveryTests.test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition) (fault=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/checks_recovery_state.py", line 338, in test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition
+    self.assertTrue(audits, 'legacy entrypoint did not finalize recovery state')
+AssertionError: [] is not true : legacy entrypoint did not finalize recovery state
+
+======================================================================
+FAIL: test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition (checks_recovery_state.RecoveryTests.test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition) (fault='disable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/checks_recovery_state.py", line 338, in test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition
+    self.assertTrue(audits, 'legacy entrypoint did not finalize recovery state')
+AssertionError: [] is not true : legacy entrypoint did not finalize recovery state
+
+======================================================================
+FAIL: test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition (checks_recovery_state.RecoveryTests.test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition) (fault='policy')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/checks_recovery_state.py", line 338, in test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition
+    self.assertTrue(audits, 'legacy entrypoint did not finalize recovery state')
+AssertionError: [] is not true : legacy entrypoint did not finalize recovery state
+
+======================================================================
+FAIL: test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition (checks_recovery_state.RecoveryTests.test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition) (fault='topology')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/checks_recovery_state.py", line 338, in test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition
+    self.assertTrue(audits, 'legacy entrypoint did not finalize recovery state')
+AssertionError: [] is not true : legacy entrypoint did not finalize recovery state
+
+======================================================================
+FAIL: test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition (checks_recovery_state.RecoveryTests.test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition) (fault='affinity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/checks_recovery_state.py", line 338, in test_legacy_entrypoint_finishes_or_fails_each_recovery_postcondition
+    self.assertTrue(audits, 'legacy entrypoint did not finalize recovery state')
+AssertionError: [] is not true : legacy entrypoint did not finalize recovery state
+
+----------------------------------------------------------------------
+Ran 1 test in 0.130s
+
+FAILED (failures=5)

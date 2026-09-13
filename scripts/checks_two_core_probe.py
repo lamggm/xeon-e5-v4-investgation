@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 from checks_controlled_turbo import Journal
 import controlled_turbo as h
+from safety_state import RecoveryState
 
 class HotplugTests(unittest.TestCase):
     def load(self):
@@ -29,7 +30,7 @@ class HotplugTests(unittest.TestCase):
                     failed[0]=True;raise OSError('synthetic failure AFTER hotplug')
             b.set_online=partial
             def run():
-                with m.offline_window(b,j):
+                with m.offline_window(b,j,recovery=RecoveryState(h.EXPECTED, lambda: h.EXPECTED.copy())):
                     self.assertEqual(b.online(),{0,2,14,16})
                     b.config={'governor':'powersave'}
                     if fail=='work':raise h.Abort('synthetic workload failure')
@@ -42,7 +43,7 @@ class HotplugTests(unittest.TestCase):
             self.assertIn('hotplug_restored',[e['event'] for e in j.events])
         b=Backend();b.cpus.remove(7)
         with self.assertRaises(h.Abort):
-            with m.offline_window(b,Journal()):self.fail('must not enter')
+            with m.offline_window(b,Journal(),recovery=RecoveryState(h.EXPECTED, lambda: h.EXPECTED.copy())):self.fail('must not enter')
         self.assertEqual(b.writes,[])
 
     def test_entry_point_and_abort_restore_use_real_signatures_without_hardware(self):

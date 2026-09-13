@@ -1,0 +1,89 @@
+[
+  {
+    "command": [
+      "python",
+      "scripts/benchmark_runner.py",
+      "--out",
+      "runs/bclk-preparation/metrology/fixed-smoke",
+      "--source-sha256",
+      "33b0da3425cf30df6aaf88ffed722a792beb4f40a18eca1b419b8404cbbd9c06",
+      "--blocks",
+      "7",
+      "--batch",
+      "3"
+    ],
+    "returncode": 0,
+    "expected": 0
+  },
+  {
+    "command": [
+      "python",
+      "scripts/benchmark_runner.py",
+      "--out",
+      "runs/bclk-preparation/metrology/duration-smoke",
+      "--source-sha256",
+      "33b0da3425cf30df6aaf88ffed722a792beb4f40a18eca1b419b8404cbbd9c06",
+      "--seconds",
+      "0.005",
+      "--batch",
+      "4"
+    ],
+    "returncode": 0,
+    "expected": 0
+  },
+  {
+    "command": [
+      "python",
+      "scripts/benchmark_runner.py",
+      "--out",
+      "runs/bclk-preparation/metrology/injected-smoke",
+      "--source-sha256",
+      "33b0da3425cf30df6aaf88ffed722a792beb4f40a18eca1b419b8404cbbd9c06",
+      "--blocks",
+      "1",
+      "--inject-error"
+    ],
+    "returncode": 2,
+    "expected": 2
+  },
+  {
+    "command": [
+      "python",
+      "scripts/benchmark_runner.py",
+      "--out",
+      "runs/bclk-preparation/metrology/timeout-smoke",
+      "--source-sha256",
+      "33b0da3425cf30df6aaf88ffed722a792beb4f40a18eca1b419b8404cbbd9c06",
+      "--blocks",
+      "7",
+      "--timeout",
+      "0.000001"
+    ],
+    "returncode": 2,
+    "expected": 2
+  },
+  {
+    "command": [
+      "python",
+      "scripts/analyze_performance.py",
+      "runs/bclk-preparation/metrology/fixed-smoke/worker.jsonl",
+      "--window",
+      "55063927060562",
+      "55063927092413"
+    ],
+    "returncode": 0,
+    "expected": 0
+  },
+  {
+    "command": [
+      "python",
+      "scripts/analyze_performance.py",
+      "runs/bclk-preparation/metrology/fixed-smoke/worker.jsonl",
+      "--window",
+      "55063927060563",
+      "55063927092413"
+    ],
+    "returncode": 2,
+    "expected": 2
+  }
+]

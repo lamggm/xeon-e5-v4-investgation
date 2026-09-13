@@ -12,6 +12,7 @@ from unittest import mock
 import controlled_turbo as h
 from checks_controlled_turbo import FakeMSR, Journal
 import ucode38_two_cpu_probe as p
+from safety_state import RecoveryState
 
 ORIGINAL = copy.deepcopy(p.u.EXPECTED)
 
@@ -65,7 +66,8 @@ class Checks(unittest.TestCase):
                     raise OSError('synthetic failure after offline write')
             backend.set_online = write
             def run():
-                with p.offline_window(backend, journal, clock=lambda: 1):
+                with p.offline_window(backend, journal, clock=lambda: 1,
+                                      recovery=RecoveryState(ORIGINAL, lambda: ORIGINAL.copy())):
                     self.assertEqual(backend.online(), {0, 2})
                     backend.config = {'changed': 'synthetic'}
                     if mode == 'body':
@@ -87,7 +89,8 @@ class Checks(unittest.TestCase):
             order.append(('write', cpu, state))
             original_write(cpu, state)
         backend.set_online = ordered_write
-        with p.offline_window(backend, Journal(), clock=lambda: 1, preflight=preflight):
+        with p.offline_window(backend, Journal(), clock=lambda: 1, preflight=preflight,
+                              recovery=RecoveryState(ORIGINAL, lambda: ORIGINAL.copy())):
             pass
         self.assertEqual(order[0], ('preflight', set(range(28))))
         self.assertEqual(order[1][0], 'write')

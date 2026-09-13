@@ -1,0 +1,33 @@
+test_pending_signal_cannot_replace_uncertain_recovery_failure (checks_recovery_state.RecoveryTests.test_pending_signal_cannot_replace_uncertain_recovery_failure) ...
+  test_pending_signal_cannot_replace_uncertain_recovery_failure (checks_recovery_state.RecoveryTests.test_pending_signal_cannot_replace_uncertain_recovery_failure) (controller='two_core_probe', signal=<Signals.SIGINT: 2>) ... FAIL
+  test_pending_signal_cannot_replace_uncertain_recovery_failure (checks_recovery_state.RecoveryTests.test_pending_signal_cannot_replace_uncertain_recovery_failure) (controller='two_core_probe', signal=<Signals.SIGTERM: 15>) ... FAIL
+  test_pending_signal_cannot_replace_uncertain_recovery_failure (checks_recovery_state.RecoveryTests.test_pending_signal_cannot_replace_uncertain_recovery_failure) (controller='two_core_probe', signal=<Signals.SIGALRM: 14>) ... FAIL
+
+======================================================================
+FAIL: test_pending_signal_cannot_replace_uncertain_recovery_failure (checks_recovery_state.RecoveryTests.test_pending_signal_cannot_replace_uncertain_recovery_failure) (controller='two_core_probe', signal=<Signals.SIGINT: 2>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/checks_recovery_state.py", line 231, in test_pending_signal_cannot_replace_uncertain_recovery_failure
+    self.assertIsInstance(error, h.RestoreFailure)
+AssertionError: Abort('Interrupted by SIGINT') is not an instance of <class 'controlled_turbo.RestoreFailure'>
+
+======================================================================
+FAIL: test_pending_signal_cannot_replace_uncertain_recovery_failure (checks_recovery_state.RecoveryTests.test_pending_signal_cannot_replace_uncertain_recovery_failure) (controller='two_core_probe', signal=<Signals.SIGTERM: 15>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/checks_recovery_state.py", line 231, in test_pending_signal_cannot_replace_uncertain_recovery_failure
+    self.assertIsInstance(error, h.RestoreFailure)
+AssertionError: Abort('Interrupted by SIGTERM') is not an instance of <class 'controlled_turbo.RestoreFailure'>
+
+======================================================================
+FAIL: test_pending_signal_cannot_replace_uncertain_recovery_failure (checks_recovery_state.RecoveryTests.test_pending_signal_cannot_replace_uncertain_recovery_failure) (controller='two_core_probe', signal=<Signals.SIGALRM: 14>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/checks_recovery_state.py", line 231, in test_pending_signal_cannot_replace_uncertain_recovery_failure
+    self.assertIsInstance(error, h.RestoreFailure)
+AssertionError: Abort('Interrupted by SIGALRM') is not an instance of <class 'controlled_turbo.RestoreFailure'>
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+FAILED (failures=3)

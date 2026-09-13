@@ -1,0 +1,21 @@
+test_historical_derived_overflow_is_cleanly_refused (__main__.AnalyzerTests.test_historical_derived_overflow_is_cleanly_refused) ... ok
+test_malformed_nonfinite_empty_or_inconsistent_streams_rejected (__main__.AnalyzerTests.test_malformed_nonfinite_empty_or_inconsistent_streams_rejected) ... ok
+test_real_fixed_worker_wall_and_thread_throughput (__main__.AnalyzerTests.test_real_fixed_worker_wall_and_thread_throughput) ... ok
+test_real_historical_comparison_is_whole_phase_only (__main__.AnalyzerTests.test_real_historical_comparison_is_whole_phase_only) ... ok
+test_window_requires_exact_supported_batch_boundaries (__main__.AnalyzerTests.test_window_requires_exact_supported_batch_boundaries) ... ok
+test_normal_child_is_not_signaled_after_reap (__main__.RunnerTests.test_normal_child_is_not_signaled_after_reap) ... ok
+test_overhead_accounting_does_not_claim_interference_measurement (__main__.RunnerTests.test_overhead_accounting_does_not_claim_interference_measurement) ... ok
+test_reviewed_local_source_provenance_and_fixed_result (__main__.RunnerTests.test_reviewed_local_source_provenance_and_fixed_result) ... ok
+test_runner_duration_validation_and_failure_artifacts (__main__.RunnerTests.test_runner_duration_validation_and_failure_artifacts) ... ok
+test_timeout_kills_and_reaps_owned_child (__main__.RunnerTests.test_timeout_kills_and_reaps_owned_child) ... ok
+test_toolchain_provenance_and_missing_compiler_are_explicit (__main__.RunnerTests.test_toolchain_provenance_and_missing_compiler_are_explicit) ... ok
+test_wait_exception_cleans_up_owned_child_regression (__main__.RunnerTests.test_wait_exception_cleans_up_owned_child_regression) ... ok
+test_duration_is_bounded_with_batch_samples (__main__.WorkerTests.test_duration_is_bounded_with_batch_samples) ... ok
+test_fixed_work_independent_result (__main__.WorkerTests.test_fixed_work_independent_result) ... ok
+test_injected_compute_error_is_not_success (__main__.WorkerTests.test_injected_compute_error_is_not_success) ... ok
+test_invalid_counts_and_durations_rejected (__main__.WorkerTests.test_invalid_counts_and_durations_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 11.008s
+
+OK

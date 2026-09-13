@@ -1,0 +1,43 @@
+{
+  "schema": "benchmark-analysis-v1",
+  "input_sha256": "d63326ed43d511b4c5eef3b714ceb04491804d11bffeef896591b1fd9ddcf864",
+  "accounting": {
+    "clock_gettime_calls": 10,
+    "sampling_overhead_isolated": false,
+    "note": "batch intervals include timing, checking and buffering; tail excludes serialization",
+    "sample_wall_ns": 61641,
+    "tail_wall_ns": 1229,
+    "sample_thread_ns": 60489,
+    "tail_thread_ns": 1203
+  },
+  "whole_phase": {
+    "blocks": 7,
+    "wall_start_ns": 55063927030772,
+    "wall_end_ns": 55063927093642,
+    "thread_start_ns": 552908,
+    "thread_end_ns": 614600,
+    "wall_seconds": 6.287e-05,
+    "thread_seconds": 6.1692e-05,
+    "wall_blocks_per_second": 111340.86209638938,
+    "thread_blocks_per_second": 113466.9000842897
+  },
+  "settled_window": {
+    "blocks": 4,
+    "wall_start_ns": 55063927060562,
+    "wall_end_ns": 55063927092413,
+    "thread_start_ns": 581486,
+    "thread_end_ns": 613397,
+    "wall_seconds": 3.1851e-05,
+    "thread_seconds": 3.1911e-05,
+    "wall_blocks_per_second": 125584.75401086308,
+    "thread_blocks_per_second": 125348.62586568894,
+    "alignment": "exact_worker_batch_bounds",
+    "settling": "caller_selected_not_independently_confirmed",
+    "external_telemetry_aligned": false
+  },
+  "limitations": [
+    "external_telemetry_not_aligned",
+    "timebase_not_independently_validated",
+    "collector_interference_not_measured"
+  ]
+}

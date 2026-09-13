@@ -1,0 +1,17 @@
+test_fixed_work_independent_result (__main__.WorkerTests.test_fixed_work_independent_result) ... FAIL
+
+======================================================================
+FAIL: test_fixed_work_independent_result (__main__.WorkerTests.test_fixed_work_independent_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 36, in test_fixed_work_independent_result
+    run = self.run_worker("--blocks", 7, "--batch", 3)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 28, in run_worker
+    self.assertTrue(SOURCE.exists(), "new benchmark worker missing")
+AssertionError: False is not true : new benchmark worker missing
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

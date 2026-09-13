@@ -1,0 +1,8 @@
+test_legacy_main_also_withholds_online_after_real_restore_failure (checks_recovery_state.RecoveryTests.test_legacy_main_also_withholds_online_after_real_restore_failure) ... ok
+test_real_inner_disable_failure_must_not_reonline_from_outer_entry (checks_recovery_state.RecoveryTests.test_real_inner_disable_failure_must_not_reonline_from_outer_entry) ... ok
+test_safety_suite_import_and_execution_restore_legacy_module (checks_recovery_state.RecoveryTests.test_safety_suite_import_and_execution_restore_legacy_module) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.131s
+
+OK

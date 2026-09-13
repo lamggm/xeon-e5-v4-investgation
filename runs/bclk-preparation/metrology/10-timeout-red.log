@@ -1,0 +1,14 @@
+test_timeout_kills_and_reaps_owned_child (__main__.RunnerTests.test_timeout_kills_and_reaps_owned_child) ... FAIL
+
+======================================================================
+FAIL: test_timeout_kills_and_reaps_owned_child (__main__.RunnerTests.test_timeout_kills_and_reaps_owned_child)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 187, in test_timeout_kills_and_reaps_owned_child
+    self.assertTrue(hasattr(runner, "bounded"), "owned-group timeout helper missing")
+AssertionError: False is not true : owned-group timeout helper missing
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)

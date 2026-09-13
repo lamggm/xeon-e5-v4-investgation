@@ -1,0 +1,13 @@
+F.
+======================================================================
+FAIL: test_board_and_timebase_inventory_does_not_claim_physical_identity (__main__.InventoryTests.test_board_and_timebase_inventory_does_not_claim_physical_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/checks_inventory.py", line 48, in test_board_and_timebase_inventory_does_not_claim_physical_identity
+    self.assertIn('dmi', result)
+AssertionError: 'dmi' not found in {'schema_version': 1, 'scope': 'allowlisted read-only inventory; not live-experiment authorization', 'cpu': {'models': [], 'microcodes': [], 'online_mask': None}, 'boot': {'linux_microcode_loader_disabled': None}, 'unavailable': ['/proc/cpuinfo', '/proc/cmdline', '/sys/devices/system/cpu/online']}
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+FAILED (failures=1)

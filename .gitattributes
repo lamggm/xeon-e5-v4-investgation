@@ -5,3 +5,9 @@ runs/microcode-get01-20260913/*.log -text -whitespace
 runs/ucode38-ratio-20260913/**/*.log -text -whitespace
 runs/ucode38-two-cpu-*/**/*.log -text -whitespace
 runs/ucode38-two-cpu-preparation-*/linux-*-reference.c -text -whitespace
+# Preserve genuine new test/compiler/disassembly output, not code whitespace.
+runs/bclk-preparation/**/*.log -text -whitespace
+runs/bclk-preparation/**/*.stdout -text -whitespace
+runs/bclk-preparation/**/*.stderr -text -whitespace
+# A unified-diff blank context line is a literal space, not code whitespace.
+runs/bclk-preparation/review-fix-1/fix.patch -text -whitespace

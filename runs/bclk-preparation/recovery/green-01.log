@@ -1,0 +1,6 @@
+test_real_inner_disable_failure_must_not_reonline_from_outer_entry (checks_recovery_state.RecoveryTests.test_real_inner_disable_failure_must_not_reonline_from_outer_entry) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.021s
+
+OK

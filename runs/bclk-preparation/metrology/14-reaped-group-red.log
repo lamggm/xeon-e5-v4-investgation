@@ -1,0 +1,17 @@
+test_normal_child_is_not_signaled_after_reap (__main__.RunnerTests.test_normal_child_is_not_signaled_after_reap) ... FAIL
+
+======================================================================
+FAIL: test_normal_child_is_not_signaled_after_reap (__main__.RunnerTests.test_normal_child_is_not_signaled_after_reap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 266, in test_normal_child_is_not_signaled_after_reap
+    killpg.assert_not_called()
+  File "<HOME>/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 900, in assert_not_called
+    raise AssertionError(msg)
+AssertionError: Expected 'killpg' to not have been called. Called 1 times.
+Calls: [call(3597212, <Signals.SIGKILL: 9>)].
+
+----------------------------------------------------------------------
+Ran 1 test in 0.102s
+
+FAILED (failures=1)

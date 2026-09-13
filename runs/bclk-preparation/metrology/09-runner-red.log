@@ -1,0 +1,17 @@
+test_reviewed_local_source_provenance_and_fixed_result (__main__.RunnerTests.test_reviewed_local_source_provenance_and_fixed_result) ... FAIL
+
+======================================================================
+FAIL: test_reviewed_local_source_provenance_and_fixed_result (__main__.RunnerTests.test_reviewed_local_source_provenance_and_fixed_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 188, in test_reviewed_local_source_provenance_and_fixed_result
+    run = self.runner(out, "--source-sha256", digest, "--blocks", 7, "--batch", 3)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 180, in runner
+    self.assertTrue(script.exists(), "reviewed-source runner missing")
+AssertionError: False is not true : reviewed-source runner missing
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)

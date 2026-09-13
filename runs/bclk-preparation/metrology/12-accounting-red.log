@@ -1,0 +1,14 @@
+test_overhead_accounting_does_not_claim_interference_measurement (__main__.RunnerTests.test_overhead_accounting_does_not_claim_interference_measurement) ... FAIL
+
+======================================================================
+FAIL: test_overhead_accounting_does_not_claim_interference_measurement (__main__.RunnerTests.test_overhead_accounting_does_not_claim_interference_measurement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 190, in test_overhead_accounting_does_not_claim_interference_measurement
+    self.assertIn("accounting", manifest, "runner accounting missing")
+AssertionError: 'accounting' not found in {'schema': 'benchmark-run-v1', 'status': 'ok', 'source_sha256': '33b0da3425cf30df6aaf88ffed722a792beb4f40a18eca1b419b8404cbbd9c06', 'binary_sha256': 'ef23835bb6e9aa25acd27b965b809a404ad8aca0ab5d89e0656c55795ad079a5', 'flags': ['-std=c11', '-O2', '-Wall', '-Wextra', '-Werror', '-fno-tree-vectorize', '-fno-tree-slp-vectorize', '-mno-avx', '-mno-avx2'], 'compiler_version': 'gcc (GCC) 16.2.1 20260810\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n', 'compiler': '/usr/bin/gcc', 'compile_command': ['/usr/bin/gcc', '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror', '-fno-tree-vectorize', '-fno-tree-slp-vectorize', '-mno-avx', '-mno-avx2', 'benchmark_worker.c', '-o', 'benchmark_worker'], 'worker_command': ['./benchmark_worker', '--blocks', '7', '--batch', '3'], 'worker_version': 'scalar-batch-v1', 'worker_sha256': '4d091ca8045a9cdba84802848abf59ebcc61b41578d8c1c915b9d71032a144e5', 'analysis': {'schema': 'benchmark-analysis-v1', 'input_sha256': '4d091ca8045a9cdba84802848abf59ebcc61b41578d8c1c915b9d71032a144e5', 'whole_phase': {'blocks': 7, 'wall_start_ns': 54782274636879, 'wall_end_ns': 54782274714708, 'thread_start_ns': 666110, 'thread_end_ns': 742284, 'wall_seconds': 7.7829e-05, 'thread_seconds': 7.6174e-05, 'wall_blocks_per_second': 89940.76758020789, 'thread_blocks_per_second': 91894.87226612755}, 'settled_window': None, 'limitations': ['external_telemetry_not_aligned', 'timebase_not_independently_validated', 'collector_interference_not_measured']}, 'worker_process': {'returncode': 0, 'timed_out': False, 'pid': 3585689}, 'timeout_seconds': 2} : runner accounting missing
+
+----------------------------------------------------------------------
+Ran 1 test in 0.291s
+
+FAILED (failures=1)

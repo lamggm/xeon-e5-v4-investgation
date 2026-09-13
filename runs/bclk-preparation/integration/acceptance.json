@@ -1,0 +1,284 @@
+{
+  "passed": true,
+  "shuffle_seed": 20260913,
+  "modules": [
+    "checks_benchmark_metrology",
+    "checks_boundary_turbo",
+    "checks_controlled_safety",
+    "checks_controlled_turbo",
+    "checks_diagnostic_probe",
+    "checks_inventory",
+    "checks_mailbox_get01",
+    "checks_mailbox_get1c",
+    "checks_mailbox_ucode38",
+    "checks_recovery_state",
+    "checks_stress38",
+    "checks_two_core_probe",
+    "checks_ucode38_ratio",
+    "checks_ucode38_two_cpu",
+    "checks_verified_worker"
+  ],
+  "isolated_test_count": 139,
+  "runs": [
+    {
+      "name": "checks_benchmark_metrology",
+      "command": [
+        "python",
+        "scripts/checks_benchmark_metrology.py"
+      ],
+      "exit_code": 0,
+      "test_count": 16,
+      "seconds": 11.10186,
+      "log": "runs/bclk-preparation/integration/acceptance-checks_benchmark_metrology.log"
+    },
+    {
+      "name": "checks_boundary_turbo",
+      "command": [
+        "python",
+        "scripts/checks_boundary_turbo.py"
+      ],
+      "exit_code": 0,
+      "test_count": 2,
+      "seconds": 0.133068,
+      "log": "runs/bclk-preparation/integration/acceptance-checks_boundary_turbo.log"
+    },
+    {
+      "name": "checks_controlled_safety",
+      "command": [
+        "python",
+        "scripts/checks_controlled_safety.py"
+      ],
+      "exit_code": 0,
+      "test_count": 16,
+      "seconds": 0.215515,
+      "log": "runs/bclk-preparation/integration/acceptance-checks_controlled_safety.log"
+    },
+    {
+      "name": "checks_controlled_turbo",
+      "command": [
+        "python",
+        "scripts/checks_controlled_turbo.py"
+      ],
+      "exit_code": 0,
+      "test_count": 6,
+      "seconds": 0.172581,
+      "log": "runs/bclk-preparation/integration/acceptance-checks_controlled_turbo.log"
+    },
+    {
+      "name": "checks_diagnostic_probe",
+      "command": [
+        "python",
+        "scripts/checks_diagnostic_probe.py"
+      ],
+      "exit_code": 0,
+      "test_count": 4,
+      "seconds": 0.129131,
+      "log": "runs/bclk-preparation/integration/acceptance-checks_diagnostic_probe.log"
+    },
+    {
+      "name": "checks_inventory",
+      "command": [
+        "python",
+        "scripts/checks_inventory.py"
+      ],
+      "exit_code": 0,
+      "test_count": 2,
+      "seconds": 0.069683,
+      "log": "runs/bclk-preparation/integration/acceptance-checks_inventory.log"
+    },
+    {
+      "name": "checks_mailbox_get01",
+      "command": [
+        "python",
+        "scripts/checks_mailbox_get01.py"
+      ],
+      "exit_code": 0,
+      "test_count": 25,
+      "seconds": 1.345274,
+      "log": "runs/bclk-preparation/integration/acceptance-checks_mailbox_get01.log"
+    },
+    {
+      "name": "checks_mailbox_get1c",
+      "command": [
+        "python",
+        "scripts/checks_mailbox_get1c.py"
+      ],
+      "exit_code": 0,
+      "test_count": 1,
+      "seconds": 0.087805,
+      "log": "runs/bclk-preparation/integration/acceptance-checks_mailbox_get1c.log"
+    },
+    {
+      "name": "checks_mailbox_ucode38",
+      "command": [
+        "python",
+        "scripts/checks_mailbox_ucode38.py"
+      ],
+      "exit_code": 0,
+      "test_count": 5,
+      "seconds": 0.201406,
+      "log": "runs/bclk-preparation/integration/acceptance-checks_mailbox_ucode38.log"
+    },
+    {
+      "name": "checks_recovery_state",
+      "command": [
+        "python",
+        "scripts/checks_recovery_state.py"
+      ],
+      "exit_code": 0,
+      "test_count": 16,
+      "seconds": 0.981917,
+      "log": "runs/bclk-preparation/integration/acceptance-checks_recovery_state.log"
+    },
+    {
+      "name": "checks_stress38",
+      "command": [
+        "python",
+        "scripts/checks_stress38.py"
+      ],
+      "exit_code": 0,
+      "test_count": 22,
+      "seconds": 0.226825,
+      "log": "runs/bclk-preparation/integration/acceptance-checks_stress38.log"
+    },
+    {
+      "name": "checks_two_core_probe",
+      "command": [
+        "python",
+        "scripts/checks_two_core_probe.py"
+      ],
+      "exit_code": 0,
+      "test_count": 3,
+      "seconds": 0.164628,
+      "log": "runs/bclk-preparation/integration/acceptance-checks_two_core_probe.log"
+    },
+    {
+      "name": "checks_ucode38_ratio",
+      "command": [
+        "python",
+        "scripts/checks_ucode38_ratio.py"
+      ],
+      "exit_code": 0,
+      "test_count": 13,
+      "seconds": 0.375333,
+      "log": "runs/bclk-preparation/integration/acceptance-checks_ucode38_ratio.log"
+    },
+    {
+      "name": "checks_ucode38_two_cpu",
+      "command": [
+        "python",
+        "scripts/checks_ucode38_two_cpu.py"
+      ],
+      "exit_code": 0,
+      "test_count": 7,
+      "seconds": 0.163198,
+      "log": "runs/bclk-preparation/integration/acceptance-checks_ucode38_two_cpu.log"
+    },
+    {
+      "name": "checks_verified_worker",
+      "command": [
+        "python",
+        "scripts/checks_verified_worker.py"
+      ],
+      "exit_code": 0,
+      "test_count": 1,
+      "seconds": 0.182283,
+      "log": "runs/bclk-preparation/integration/acceptance-checks_verified_worker.log"
+    },
+    {
+      "name": "combined",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "checks_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "test_count": 139,
+      "seconds": 13.599253,
+      "log": "runs/bclk-preparation/integration/acceptance-combined.log"
+    },
+    {
+      "name": "reversed",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "-v",
+        "checks_verified_worker",
+        "checks_ucode38_two_cpu",
+        "checks_ucode38_ratio",
+        "checks_two_core_probe",
+        "checks_stress38",
+        "checks_recovery_state",
+        "checks_mailbox_ucode38",
+        "checks_mailbox_get1c",
+        "checks_mailbox_get01",
+        "checks_inventory",
+        "checks_diagnostic_probe",
+        "checks_controlled_turbo",
+        "checks_controlled_safety",
+        "checks_boundary_turbo",
+        "checks_benchmark_metrology"
+      ],
+      "exit_code": 0,
+      "test_count": 139,
+      "seconds": 13.949447,
+      "log": "runs/bclk-preparation/integration/acceptance-reversed.log"
+    },
+    {
+      "name": "shuffled",
+      "command": [
+        "python",
+        "runs/bclk-preparation/recovery/verify_suites.py",
+        "--shuffled-child"
+      ],
+      "exit_code": 0,
+      "test_count": 139,
+      "seconds": 14.406614,
+      "log": "runs/bclk-preparation/integration/acceptance-shuffled.log"
+    }
+  ],
+  "source_sha256": {
+    "scripts/analyze_performance.py": "564e49cc9830aa5173596654488bf4492fd9ce5b12730dfc27a5075c346d6d14",
+    "scripts/benchmark_runner.py": "5e7f4cf8bce1719fae4e0859b23ed76a747c0738126092dd4ab66efb1bea3fb9",
+    "scripts/checks_benchmark_metrology.py": "37886c3e5e083ea796304dcb7e2dfb2a5d5586390c867262f41e6ade0296353d",
+    "scripts/checks_boundary_turbo.py": "d89d5e2b5c8780ba792f9eba54fe346ecffa01ef6e423d93ec86b99dcab1424c",
+    "scripts/checks_controlled_safety.py": "c395c7ce11212d9d4e9d69129e6aaecaca52a6b5a0e91ad5a108d586b8525b3e",
+    "scripts/checks_controlled_turbo.py": "4f1bdc031e7fc3eeaed5d9823ccd38c60773b2acbffeb4a3fe58ed591ef768af",
+    "scripts/checks_diagnostic_probe.py": "096deda2b82b3a70621656f600ae317a81ad0a302c31304fc111ed5a4fe21e35",
+    "scripts/checks_inventory.py": "8ffaf7913d3be0c2e2f6b94ffb059d9766ee35d66cf341190c890656d58c0850",
+    "scripts/checks_mailbox_get01.py": "a61ca960bba18f63424877e4ca378370180184b7d70d2c972264b6a9f9d973fb",
+    "scripts/checks_mailbox_get1c.py": "7c38b0202eb7b0034e09508076628053a355538a9d1a4ee29a43394d36e0804a",
+    "scripts/checks_mailbox_ucode38.py": "228f5d1cca753b51f17a0b27980e93721559378f2a50c8b748d361b56b656157",
+    "scripts/checks_recovery_state.py": "b96b53bbcac50e141bf9210d74b1e33dcd85f6b24eb798b9062ecae999669e8f",
+    "scripts/checks_stress38.py": "de0a2c5a5828723fa56360ce1715723d9383c2a27c8bdfbdfc1d2e28e6129bb1",
+    "scripts/checks_two_core_probe.py": "8917bb4c2d3e72954283fcb614386daf1eca24c8a6e1cdb6074aa6d13432c49d",
+    "scripts/checks_ucode38_ratio.py": "dcf6f46d92199780044e012aeae573ccaa8b962268ae4dab5d1087911b87e1a8",
+    "scripts/checks_ucode38_two_cpu.py": "cfa8000fb78b3d5c1d239b94ecdd8bada7039c1527b55db571bd14df62d3cf04",
+    "scripts/checks_verified_worker.py": "984735d7f789a08cbf97426c3085351668220d335227b8e853d9c5c30a4620c7",
+    "scripts/collect_inventory.py": "03820a5dd5334286a7f01574d0ccf3a9c19892f57e914b0f75a7800f608ebc4e",
+    "scripts/controlled_turbo.py": "c26a0633add9f98e9bfb58caccbf1677db62b358955b759d7967c930c675ae20",
+    "scripts/diagnostic_probe.py": "4025d8d3c2563d719032b5215d25fe1b9d1754fdf9332cb8c0ca255baf326867",
+    "scripts/mailbox_get01.py": "f46cb78adf369d846d483f0c4ff7a7d966b1cb70d1b51e4aa19b771d5124c8c1",
+    "scripts/mailbox_get1c.py": "29d910a7533a6cda016a05613c5df444a3984fc5c70a47cdbbed01a7b07aaa38",
+    "scripts/override_stress38.py": "33ab69570a94d917663db27f6dca7ca12d212b0895d5739b3bd1d0f5a4ad7615",
+    "scripts/override_stress38_tests_source.py": "55cbf426e42a0e73c8152757080cf41545a4f82925583f55ba022ff38a2c1be8",
+    "scripts/read_clock_msrs.py": "ea6b55b2ded09810e543a7494e2b02240e9e2f792291167580cc81662a9c9583",
+    "scripts/safety_state.py": "68ba0a934db8151a0cc00bb62820d5a4ead618e73c7e080173b332e49a50c55e",
+    "scripts/staged_ratio_probe.py": "58cf41f67e5bdcbad0d6a95211d06a7bfdc9906a18e631cc055197fd98574bf1",
+    "scripts/two_core_probe.py": "c9454ccdbb7ed2ed9d602363aeddaaefbc096cd72793984da6648b9bc2bd4cfe",
+    "scripts/ucode38_ratio_probe.py": "7597dcf9016aeb670ae5180d3484d17dba3062c857a22aed428bcba1fe6cd961",
+    "scripts/ucode38_two_cpu_probe.py": "1bf2f6334678e35c06a1abd27c23d8288d861af0abeaa9b05006b595067aa682",
+    "scripts/verified_worker.c": "15130d91bbf529a2705457eac5009b43f8473dd1f44023d7e07c61c6b743a246",
+    "scripts/verified_worker": "dbadaa9642afd30167b8badb6e8b084603dbd4dce692ea6f7156fd15a629e6f2"
+  },
+  "scope": "Integrated offline fake-hardware regressions, benign children and small unprivileged arithmetic correctness/timing tests; no hardware configuration experiment",
+  "redaction": "absolute worktree/home path prefixes replaced; no synthetic results substituted",
+  "invocation_note": "Imported recovery verifier with EVIDENCE overridden to integration directory; original recovery evidence unchanged"
+}

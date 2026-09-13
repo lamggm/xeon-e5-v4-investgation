@@ -1,0 +1,105 @@
+test_pending_signal_cannot_replace_uncertain_recovery_failure (checks_recovery_state.RecoveryTests.test_pending_signal_cannot_replace_uncertain_recovery_failure) ...
+  test_pending_signal_cannot_replace_uncertain_recovery_failure (checks_recovery_state.RecoveryTests.test_pending_signal_cannot_replace_uncertain_recovery_failure) (controller='two_core_probe', signal=<Signals.SIGINT: 2>) ... ERROR
+  test_pending_signal_cannot_replace_uncertain_recovery_failure (checks_recovery_state.RecoveryTests.test_pending_signal_cannot_replace_uncertain_recovery_failure) (controller='two_core_probe', signal=<Signals.SIGTERM: 15>) ... ERROR
+  test_pending_signal_cannot_replace_uncertain_recovery_failure (checks_recovery_state.RecoveryTests.test_pending_signal_cannot_replace_uncertain_recovery_failure) (controller='two_core_probe', signal=<Signals.SIGALRM: 14>) ... ERROR
+
+======================================================================
+ERROR: test_pending_signal_cannot_replace_uncertain_recovery_failure (checks_recovery_state.RecoveryTests.test_pending_signal_cannot_replace_uncertain_recovery_failure) (controller='two_core_probe', signal=<Signals.SIGINT: 2>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/controlled_turbo.py", line 356, in block_signals
+    yield
+  File "<WORKTREE>/scripts/two_core_probe.py", line 62, in offline_window
+    recovery.require_safe(journal)
+  File "<WORKTREE>/scripts/safety_state.py", line 63, in require_safe
+    raise h.RestoreFailure(message)
+controlled_turbo.RestoreFailure: CPU reactivation withheld: independent ratio/control read: OSError('synthetic independent recovery read failed')
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/checks_recovery_state.py", line 226, in test_pending_signal_cannot_replace_uncertain_recovery_failure
+    with controller.offline_window(backend, journal, recovery=recovery):
+  File "<HOME>/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "<WORKTREE>/scripts/two_core_probe.py", line 61, in offline_window
+    with h.block_signals():
+  File "<HOME>/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "<WORKTREE>/scripts/controlled_turbo.py", line 358, in block_signals
+    signal.pthread_sigmask(signal.SIG_SETMASK, previous)
+  File "<HOME>/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/signal.py", line 71, in pthread_sigmask
+    sigs_set = _signal.pthread_sigmask(how, mask)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORKTREE>/scripts/controlled_turbo.py", line 578, in interrupted
+    raise Abort(f'Interrupted by {signal.Signals(number).name}')
+controlled_turbo.Abort: Interrupted by SIGINT
+
+======================================================================
+ERROR: test_pending_signal_cannot_replace_uncertain_recovery_failure (checks_recovery_state.RecoveryTests.test_pending_signal_cannot_replace_uncertain_recovery_failure) (controller='two_core_probe', signal=<Signals.SIGTERM: 15>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/controlled_turbo.py", line 356, in block_signals
+    yield
+  File "<WORKTREE>/scripts/two_core_probe.py", line 62, in offline_window
+    recovery.require_safe(journal)
+  File "<WORKTREE>/scripts/safety_state.py", line 63, in require_safe
+    raise h.RestoreFailure(message)
+controlled_turbo.RestoreFailure: CPU reactivation withheld: independent ratio/control read: OSError('synthetic independent recovery read failed')
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/checks_recovery_state.py", line 226, in test_pending_signal_cannot_replace_uncertain_recovery_failure
+    with controller.offline_window(backend, journal, recovery=recovery):
+  File "<HOME>/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "<WORKTREE>/scripts/two_core_probe.py", line 61, in offline_window
+    with h.block_signals():
+  File "<HOME>/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "<WORKTREE>/scripts/controlled_turbo.py", line 358, in block_signals
+    signal.pthread_sigmask(signal.SIG_SETMASK, previous)
+  File "<HOME>/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/signal.py", line 71, in pthread_sigmask
+    sigs_set = _signal.pthread_sigmask(how, mask)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORKTREE>/scripts/controlled_turbo.py", line 578, in interrupted
+    raise Abort(f'Interrupted by {signal.Signals(number).name}')
+controlled_turbo.Abort: Interrupted by SIGTERM
+
+======================================================================
+ERROR: test_pending_signal_cannot_replace_uncertain_recovery_failure (checks_recovery_state.RecoveryTests.test_pending_signal_cannot_replace_uncertain_recovery_failure) (controller='two_core_probe', signal=<Signals.SIGALRM: 14>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/controlled_turbo.py", line 356, in block_signals
+    yield
+  File "<WORKTREE>/scripts/two_core_probe.py", line 62, in offline_window
+    recovery.require_safe(journal)
+  File "<WORKTREE>/scripts/safety_state.py", line 63, in require_safe
+    raise h.RestoreFailure(message)
+controlled_turbo.RestoreFailure: CPU reactivation withheld: independent ratio/control read: OSError('synthetic independent recovery read failed')
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/checks_recovery_state.py", line 226, in test_pending_signal_cannot_replace_uncertain_recovery_failure
+    with controller.offline_window(backend, journal, recovery=recovery):
+  File "<HOME>/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "<WORKTREE>/scripts/two_core_probe.py", line 61, in offline_window
+    with h.block_signals():
+  File "<HOME>/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "<WORKTREE>/scripts/controlled_turbo.py", line 358, in block_signals
+    signal.pthread_sigmask(signal.SIG_SETMASK, previous)
+  File "<HOME>/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/signal.py", line 71, in pthread_sigmask
+    sigs_set = _signal.pthread_sigmask(how, mask)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORKTREE>/scripts/controlled_turbo.py", line 578, in interrupted
+    raise Abort(f'Interrupted by {signal.Signals(number).name}')
+controlled_turbo.Abort: Interrupted by SIGALRM
+
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+FAILED (errors=3)

@@ -1,0 +1,14 @@
+test_failed_final_log_cannot_hide_uncertain_hardware (checks_recovery_state.RecoveryTests.test_failed_final_log_cannot_hide_uncertain_hardware) ... FAIL
+
+======================================================================
+FAIL: test_failed_final_log_cannot_hide_uncertain_hardware (checks_recovery_state.RecoveryTests.test_failed_final_log_cannot_hide_uncertain_hardware)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/checks_recovery_state.py", line 153, in test_failed_final_log_cannot_hide_uncertain_hardware
+    self.assertIsInstance(error, h.RestoreFailure, 'journal error hid uncertain hardware')
+AssertionError: OSError('synthetic disk full') is not an instance of <class 'controlled_turbo.RestoreFailure'> : journal error hid uncertain hardware
+
+----------------------------------------------------------------------
+Ran 1 test in 0.022s
+
+FAILED (failures=1)

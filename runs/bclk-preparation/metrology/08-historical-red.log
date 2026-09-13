@@ -1,0 +1,17 @@
+test_real_historical_comparison_is_whole_phase_only (__main__.AnalyzerTests.test_real_historical_comparison_is_whole_phase_only) ... FAIL
+
+======================================================================
+FAIL: test_real_historical_comparison_is_whole_phase_only (__main__.AnalyzerTests.test_real_historical_comparison_is_whole_phase_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 107, in test_real_historical_comparison_is_whole_phase_only
+    self.assertEqual(run.returncode, 0, run.stderr)
+AssertionError: 2 != 0 : usage: analyze_performance.py [-h] [--window START_NS END_NS] [--clock CLOCK]
+                              input
+analyze_performance.py: error: unrecognized arguments: --labels stock-before,30x,35x,36x,stock-after --compare 35x 36x
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.055s
+
+FAILED (failures=1)

@@ -16,6 +16,7 @@ import controlled_turbo as h
 import diagnostic_probe as d
 import ucode38_ratio_probe as u
 from mailbox_get01 import read_host_identity_ucode38
+from safety_state import RecoveryState
 
 SYS = Path('/sys/devices/system/cpu')
 KEEP = {0, 2}
@@ -68,7 +69,7 @@ class Backend:
 
 
 @h.contextlib.contextmanager
-def offline_window(backend, journal, clock=time.monotonic, preflight=None):
+def offline_window(backend, journal, clock=time.monotonic, preflight=None, *, recovery):
     original = backend.online()
     if original != FULL:
         raise h.Abort('Expected all CPUs0-27 online before reduced window')
@@ -99,6 +100,7 @@ def offline_window(backend, journal, clock=time.monotonic, preflight=None):
         pending_signal = None
         previous_mask = h.signal.pthread_sigmask(h.signal.SIG_BLOCK, h.SIGNALS)
         try:
+            recovery.require_safe(journal, body_error)
             for cpu in sorted(original):
                 try:
                     if cpu not in backend.online():
@@ -107,12 +109,14 @@ def offline_window(backend, journal, clock=time.monotonic, preflight=None):
                     errors.append(f'cpu{cpu}: {exc!r}')
             try:
                 backend.restore_settings(settings)
+                recovery.policies_restored = True
             except BaseException as exc:
                 errors.append(f'policies: {exc!r}')
             try:
                 online = backend.online()
                 if online != original:
                     errors.append(f'online mismatch: {sorted(online)}')
+                recovery.topology_restored = online == original
             except BaseException as exc:
                 online = set()
                 errors.append(f'online audit: {exc!r}')
@@ -121,7 +125,7 @@ def offline_window(backend, journal, clock=time.monotonic, preflight=None):
                 errors.append(f'reduced/restoration window exceeded 60s: {elapsed:.6f}')
             try:
                 journal.log('hotplug_restored', online=sorted(online), errors=errors,
-                            seconds=elapsed)
+                            seconds=elapsed, recovery=recovery.report())
             except BaseException as exc:
                 errors.append(f'hotplug journal: {exc!r}')
         finally:
@@ -361,8 +365,9 @@ def execute_live(args, journal, original_affinity):
         h.Monitor(full_sensor, journal, time.monotonic() + 60).check(initial=True)
 
         window_error = None
+        recovery = RecoveryState(initial_msr, lambda: h.snapshot(msr))
         try:
-            with offline_window(backend, journal, preflight=affinity_preflight):
+            with offline_window(backend, journal, preflight=affinity_preflight, recovery=recovery):
                 os.sched_setaffinity(0, {0})
                 reduced_identity(identity_before)
                 sensor = ReducedSensors(msr)
@@ -372,6 +377,7 @@ def execute_live(args, journal, original_affinity):
                 turbo = stack.enter_context(open(str(args.journal) + '.turbostat.log', 'x'))
                 worker = stack.enter_context(open(str(args.journal) + '.worker.log', 'x'))
                 pool = u.Pool(turbo, worker, journal)
+                recovery.pool = pool
                 body_error = None
                 try:
                     def identity_check():
@@ -402,12 +408,28 @@ def execute_live(args, journal, original_affinity):
             settings_before, original_affinity)
         if affinity_error is not None:
             audit_errors.insert(0, f'affinity restoration: {affinity_error!r}')
-        journal.log('final_audit', passed=not audit_errors, errors=audit_errors,
-                    observed=observed, original_error=repr(window_error))
+        recovery.affinity_restored = observed.get('affinity') == sorted(original_affinity)
+        recovery.topology_restored = observed.get('online') == sorted(FULL)
+        recovery.policies_restored = observed.get('cpu_settings') == settings_before
+        recovery.ratios_verified = observed.get('ratios') == h.raw(initial_msr)
+        recovery.independent_read_complete = 'read_error' not in observed.get('ratios', {'read_error': None})
+        recovery.finish(audit_errors)
+        try:
+            journal.log('final_audit', passed=not audit_errors, errors=audit_errors,
+                        observed=observed, original_error=repr(window_error),
+                        recovery=recovery.report())
+        except BaseException as exc:
+            if recovery.state != 'RESTORED_VERIFIED':
+                raise h.RestoreFailure('; '.join(audit_errors) +
+                    f'; final audit journal: {exc!r}; original error: {window_error!r}') from exc
+            raise h.Abort('Experiment failed; restoration independently verified; ' +
+                          f'final audit journal: {exc!r}; original error: {window_error!r}') from exc
         if audit_errors:
             raise h.RestoreFailure('; '.join(audit_errors) +
                                    (f'; original error: {window_error!r}' if window_error else ''))
         if window_error is not None:
+            if isinstance(window_error, h.RestoreFailure) and recovery.state == 'RESTORED_VERIFIED':
+                raise h.Abort('Experiment failed; restoration independently verified: ' + repr(window_error)) from window_error
             raise window_error
 
 

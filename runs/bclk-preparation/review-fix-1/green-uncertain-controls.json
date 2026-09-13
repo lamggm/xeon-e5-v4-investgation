@@ -1,0 +1,12 @@
+{
+  "command": [
+    "<HOME>/.hermes/hermes-agent/venv/bin/python",
+    "-c",
+    "from checks_recovery_state import RecoveryTests\nimport controlled_turbo as h\nimport ucode38_two_cpu_probe as p\nimport two_core_probe as legacy\nt = RecoveryTests()\nfor name in (\"ucode38\", \"legacy\"):\n    if name == \"ucode38\":\n        backend, msr, journal, pool, phases, status = t.run_outer(\"disable\", \"final_audit\", via_main=True)\n        failure_event = \"fatal_restore_failure\"\n        keep = p.KEEP\n    else:\n        backend, msr, journal, status = t.run_legacy(\"disable\", log_events=(\"final_audit\",))\n        failure_event = \"restore_failure\"\n        keep = legacy.KEEP\n    t.assertEqual(status, 3)\n    t.assertEqual(backend.online(), keep)\n    t.assertFalse(any(state for _, state in backend.writes))\n    t.assertEqual(msr.values[0x1AC], 1 << 63)\n    audit = [e for e in journal.events if e[\"event\"] == \"final_audit\"][-1]\n    t.assertEqual(audit[\"recovery\"][\"state\"], \"FAILED_UNCERTAIN\")\n    failure = [e for e in journal.events if e[\"event\"] == failure_event][-1]\n    for message in (\"synthetic persistent disable failure\", \"synthetic disk full: final_audit\", \"CPU reactivation withheld\"):\n        t.assertIn(message, failure[\"error\"])\n    print(name, \"PASS: status=3, FAILED_UNCERTAIN, topology expansion withheld, original and journal errors preserved\")\n"
+  ],
+  "environment": {
+    "PYTHONPATH": "scripts",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "exit_code": 0
+}

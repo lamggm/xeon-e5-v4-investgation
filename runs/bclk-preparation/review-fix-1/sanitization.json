@@ -1,0 +1,114 @@
+{
+  "transformation": "Exact local home-prefix replacement with <HOME> only; no numeric results changed",
+  "bookkeeping": "baseline/prestage/concurrent-index/stage-verification originals retained privately, not published",
+  "files": [
+    {
+      "path": "runs/bclk-preparation/review-fix-1/REPORT.md",
+      "before_sha256": "62b041251d1dd7eedf46f17015b9f766ce6c032b7533af76ff2ee88ac1f1d2d7",
+      "after_sha256": "5550425d351e2a7efe6e008954587737f9eaf77675aebad62a4fe83418201acd",
+      "changed": true
+    },
+    {
+      "path": "runs/bclk-preparation/review-fix-1/fix.patch",
+      "before_sha256": "d61239b9786860d2780771b0eab8143c87016dcadbd6d8cea02393fc5559d4c4",
+      "after_sha256": "d61239b9786860d2780771b0eab8143c87016dcadbd6d8cea02393fc5559d4c4",
+      "changed": false
+    },
+    {
+      "path": "runs/bclk-preparation/review-fix-1/green-checks_controlled_safety.log",
+      "before_sha256": "0a811dea522ef1bc0519fc16dd0b844ad96d46be469e5e52c30b590e46a800c1",
+      "after_sha256": "0a811dea522ef1bc0519fc16dd0b844ad96d46be469e5e52c30b590e46a800c1",
+      "changed": false
+    },
+    {
+      "path": "runs/bclk-preparation/review-fix-1/green-checks_controlled_turbo.log",
+      "before_sha256": "9b59cd55c9d8fa74f06142550e1508f709af895a8bf84435cb033bb91ac4486e",
+      "after_sha256": "9b59cd55c9d8fa74f06142550e1508f709af895a8bf84435cb033bb91ac4486e",
+      "changed": false
+    },
+    {
+      "path": "runs/bclk-preparation/review-fix-1/green-checks_diagnostic_probe.log",
+      "before_sha256": "f7182f122a94dd7480a28f5e02a2723a7c2c8c1525a4dbfab9d0666306bfa479",
+      "after_sha256": "f7182f122a94dd7480a28f5e02a2723a7c2c8c1525a4dbfab9d0666306bfa479",
+      "changed": false
+    },
+    {
+      "path": "runs/bclk-preparation/review-fix-1/green-checks_recovery_state.log",
+      "before_sha256": "49d5a69aa1b9be8743adea6712d4519a30c84ec0c0060cdb0268d7f804229622",
+      "after_sha256": "49d5a69aa1b9be8743adea6712d4519a30c84ec0c0060cdb0268d7f804229622",
+      "changed": false
+    },
+    {
+      "path": "runs/bclk-preparation/review-fix-1/green-checks_two_core_probe.log",
+      "before_sha256": "45923e0613d5ec32d0f05ba4e0f5e6eae11590346f98237330a590b6a6693475",
+      "after_sha256": "45923e0613d5ec32d0f05ba4e0f5e6eae11590346f98237330a590b6a6693475",
+      "changed": false
+    },
+    {
+      "path": "runs/bclk-preparation/review-fix-1/green-checks_ucode38_ratio.log",
+      "before_sha256": "b3aa2afcc4b25ac52b05121b32cf6ebbc0ed54357c4a8a2410e1e52e2c9fa1c8",
+      "after_sha256": "b3aa2afcc4b25ac52b05121b32cf6ebbc0ed54357c4a8a2410e1e52e2c9fa1c8",
+      "changed": false
+    },
+    {
+      "path": "runs/bclk-preparation/review-fix-1/green-checks_ucode38_two_cpu.log",
+      "before_sha256": "c7dd5a40e672e04878b1c46fbe5f60741b13c46ec5f1fd4aa046dda9ddb19671",
+      "after_sha256": "c7dd5a40e672e04878b1c46fbe5f60741b13c46ec5f1fd4aa046dda9ddb19671",
+      "changed": false
+    },
+    {
+      "path": "runs/bclk-preparation/review-fix-1/green-regression.json",
+      "before_sha256": "4d4f06c5007f9459f68a5c81c4dcd17af0facede21a1d5952d36b56294e59e56",
+      "after_sha256": "cab9fd196fd778e77219b3cbcea145a9085b6bc1208cc6c6e4dc2f6b10eb679b",
+      "changed": true
+    },
+    {
+      "path": "runs/bclk-preparation/review-fix-1/green-regression.log",
+      "before_sha256": "3b1aa595c19bc14103adef9faba58a18b04c81788f016da27c91bcad8d56c844",
+      "after_sha256": "3b1aa595c19bc14103adef9faba58a18b04c81788f016da27c91bcad8d56c844",
+      "changed": false
+    },
+    {
+      "path": "runs/bclk-preparation/review-fix-1/green-suites.json",
+      "before_sha256": "4d6ac8fe6fb8fb8a69cfbf392f049d1b7c77b40aa0ec7577f5aedd7d4c0ec616",
+      "after_sha256": "a496bd3e102e24e8311a546b628c8450f2be51cc715f1b86c39123ef9de19f0f",
+      "changed": true
+    },
+    {
+      "path": "runs/bclk-preparation/review-fix-1/green-uncertain-controls.json",
+      "before_sha256": "948c466ad0d733132aedbea1a85d0e47cef04807d6c73fc80d80d5cc577b70b4",
+      "after_sha256": "7f5f467977fade0cf34e8efa73f113cc2fbab02ac126c15ae1d839fd0a73e7e0",
+      "changed": true
+    },
+    {
+      "path": "runs/bclk-preparation/review-fix-1/green-uncertain-controls.log",
+      "before_sha256": "52229966c5406fd70d37e42be82e689b17f6cf897f55501329a8edf35aeb5ee8",
+      "after_sha256": "52229966c5406fd70d37e42be82e689b17f6cf897f55501329a8edf35aeb5ee8",
+      "changed": false
+    },
+    {
+      "path": "runs/bclk-preparation/review-fix-1/red-expanded.json",
+      "before_sha256": "1de6e76bca300459881f879d41fd097026c23e31c20f3a2d01b166811f90410d",
+      "after_sha256": "e0137606ff25e02a9f1ecec07927a5eca9ae7149c23b40157850758ae65f152e",
+      "changed": true
+    },
+    {
+      "path": "runs/bclk-preparation/review-fix-1/red-expanded.log",
+      "before_sha256": "d175a9d57274886a4e6956565489c3920c8f7e8fadc1f4fef6e877104807e2f2",
+      "after_sha256": "6759048538d713b029bab178cbb23fa6292b24bcd8cbe79d6b88af574ad9f43d",
+      "changed": true
+    },
+    {
+      "path": "runs/bclk-preparation/review-fix-1/red.json",
+      "before_sha256": "4058fd75079526e3bffc54903cf487886c9fdb1b72f0ab874f6f30c459a85da7",
+      "after_sha256": "ecd87a9c3b7cff1bb4b2d7b3850fd90e165cab8d99e14181aed36c3db881dcdf",
+      "changed": true
+    },
+    {
+      "path": "runs/bclk-preparation/review-fix-1/red.log",
+      "before_sha256": "ee0a5a7e76555fcdca38e88875d19997facbaf32309e308f325d1c59a5711fc0",
+      "after_sha256": "0ad0ae0b39aea74e6b3980d7f1a43cabb9003b104775cb4e000c1ecacfedc65e",
+      "changed": true
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+test_two_failed_journals_after_verified_recovery_abort_both_entrypoints (checks_recovery_state.RecoveryTests.test_two_failed_journals_after_verified_recovery_abort_both_entrypoints) ... 
+  test_two_failed_journals_after_verified_recovery_abort_both_entrypoints (checks_recovery_state.RecoveryTests.test_two_failed_journals_after_verified_recovery_abort_both_entrypoints) (entrypoint='ucode38') ... FAIL
+  test_two_failed_journals_after_verified_recovery_abort_both_entrypoints (checks_recovery_state.RecoveryTests.test_two_failed_journals_after_verified_recovery_abort_both_entrypoints) (entrypoint='legacy') ... FAIL
+
+======================================================================
+FAIL: test_two_failed_journals_after_verified_recovery_abort_both_entrypoints (checks_recovery_state.RecoveryTests.test_two_failed_journals_after_verified_recovery_abort_both_entrypoints) (entrypoint='ucode38')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/scripts/checks_recovery_state.py", line 259, in test_two_failed_journals_after_verified_recovery_abort_both_entrypoints
+    self.assertEqual(status, 2, 'verified restoration with failed evidence must abort, not report uncertainty')
+AssertionError: 3 != 2 : verified restoration with failed evidence must abort, not report uncertainty
+
+======================================================================
+FAIL: test_two_failed_journals_after_verified_recovery_abort_both_entrypoints (checks_recovery_state.RecoveryTests.test_two_failed_journals_after_verified_recovery_abort_both_entrypoints) (entrypoint='legacy')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/scripts/checks_recovery_state.py", line 261, in test_two_failed_journals_after_verified_recovery_abort_both_entrypoints
+    self.assertIn('restoration independently verified', abort['error'])
+AssertionError: 'restoration independently verified' not found in 'synthetic disk full: final_audit'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.063s
+
+FAILED (failures=2)

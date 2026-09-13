@@ -1,0 +1,91 @@
+{
+  "environment": {
+    "PYTHONPATH": "scripts",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "results": [
+    {
+      "command": [
+        "<HOME>/.hermes/hermes-agent/venv/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "checks_recovery_state"
+      ],
+      "exit_code": 0,
+      "tests": 17
+    },
+    {
+      "command": [
+        "<HOME>/.hermes/hermes-agent/venv/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "checks_two_core_probe"
+      ],
+      "exit_code": 0,
+      "tests": 3
+    },
+    {
+      "command": [
+        "<HOME>/.hermes/hermes-agent/venv/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "checks_ucode38_two_cpu"
+      ],
+      "exit_code": 0,
+      "tests": 7
+    },
+    {
+      "command": [
+        "<HOME>/.hermes/hermes-agent/venv/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "checks_controlled_turbo"
+      ],
+      "exit_code": 0,
+      "tests": 6
+    },
+    {
+      "command": [
+        "<HOME>/.hermes/hermes-agent/venv/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "checks_controlled_safety"
+      ],
+      "exit_code": 0,
+      "tests": 16
+    },
+    {
+      "command": [
+        "<HOME>/.hermes/hermes-agent/venv/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "checks_ucode38_ratio"
+      ],
+      "exit_code": 0,
+      "tests": 13
+    },
+    {
+      "command": [
+        "<HOME>/.hermes/hermes-agent/venv/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "checks_diagnostic_probe"
+      ],
+      "exit_code": 0,
+      "tests": 4
+    }
+  ],
+  "total_tests": 66,
+  "sha256": {
+    "scripts/ucode38_two_cpu_probe.py": "6141d6b58a65469da9b959d960d88ca5a11fc0c5c33bebeb9aea971c79ff21c6",
+    "scripts/two_core_probe.py": "c0b0684f689ed54aff6f8bc7945acb4f707bf44ecdd943504e37c642dd0ef18b",
+    "scripts/checks_recovery_state.py": "667e217a842dcc41ebbc1d21aa830e6effa7e460e022eaed79a9d6363901b396"
+  }
+}

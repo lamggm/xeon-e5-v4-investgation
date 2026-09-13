@@ -1,0 +1,7 @@
+test_boundary_cli_dry_run_and_exact_write_allowlist (__main__.BoundaryChecks.test_boundary_cli_dry_run_and_exact_write_allowlist) ... ok
+test_boundary_sequence_gates_candidates_and_restores_each_step (__main__.BoundaryChecks.test_boundary_sequence_gates_candidates_and_restores_each_step) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.039s
+
+OK

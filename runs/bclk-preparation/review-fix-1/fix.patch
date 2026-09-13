@@ -1,0 +1,137 @@
+diff --git a/scripts/checks_recovery_state.py b/scripts/checks_recovery_state.py
+index 8e21dfd..fe2758c 100644
+--- a/scripts/checks_recovery_state.py
++++ b/scripts/checks_recovery_state.py
+@@ -57,7 +57,7 @@ class RecoveryTests(unittest.TestCase):
+         finally:
+             legacy.h = original
+ 
+-    def run_outer(self, fault=None, seam=None, signum=None):
++    def run_outer(self, fault=None, seam=None, signum=None, via_main=False):
+         """Real execute_live -> run_experiment -> run_override -> restore/hotplug."""
+         backend, msr, journal = Backend(), FakeMSR(), Journal()
+         msr.values = p.u.EXPECTED.copy()
+@@ -107,9 +107,9 @@ class RecoveryTests(unittest.TestCase):
+         log = journal.log
+         def injected_log(event, **data):
+             log(event, **data)
+-            if (fault == 'log' or fault == 'disable') and event == seam:
++            if (fault == 'log' or fault == 'disable') and event in (seam if isinstance(seam, tuple) else (seam,)):
+                 triggered.append(True)
+-                raise OSError('synthetic disk full')
++                raise OSError('synthetic disk full: ' + event)
+         journal.log = injected_log
+         class Sensor:
+             inventory = {}
+@@ -170,9 +170,17 @@ class RecoveryTests(unittest.TestCase):
+                 mock.patch.object(os, 'sched_getaffinity', return_value={0} if fault == 'affinity' else set(range(28))),
+             ]
+             for patch in patches: stack.enter_context(patch)
++            if via_main:
++                stack.enter_context(mock.patch.object(os, 'geteuid', return_value=0))
++                stack.enter_context(mock.patch.object(h, 'Journal', autospec=True,
++                                                     return_value=contextlib.nullcontext(journal)))
+             error = None
+             try:
+-                p.execute_live(type('Args', (), {'journal': Path(tmp)/'journal'})(), journal, set(range(28)))
++                if via_main:
++                    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
++                        error = p.main(['--execute', '--authorized-hotplug', '--journal', str(Path(tmp)/'journal')])
++                else:
++                    p.execute_live(type('Args', (), {'journal': Path(tmp)/'journal'})(), journal, set(range(28)))
+             except BaseException as exc:
+                 error = exc
+         return backend, msr, journal, pool, phases, error
+@@ -227,6 +235,37 @@ class RecoveryTests(unittest.TestCase):
+         backend, msr, journal, status = self.run_legacy('restore_log')
+         self.assertEqual(status, 2, 'failed evidence is an abort, not uncertain hardware')
+ 
++    def test_two_failed_journals_after_verified_recovery_abort_both_entrypoints(self):
++        for entrypoint, events in (
++                ('ucode38', ('hotplug_restored', 'final_audit')),
++                ('legacy', ('hotplug_restored', 'final_audit')),
++                ('legacy', ('restored', 'final_audit'))):
++            with self.subTest(entrypoint=entrypoint, events=events):
++                if entrypoint == 'ucode38':
++                    backend, msr, journal, pool, phases, status = self.run_outer('log', events, via_main=True)
++                    expected = p.u.EXPECTED
++                    self.assertTrue(pool.closed)
++                else:
++                    backend, msr, journal, status = self.run_legacy(None, log_events=events)
++                    expected = h.EXPECTED
++                audit = [e for e in journal.events if e['event'] == 'final_audit'][-1]
++                self.assertTrue(audit['passed'])
++                self.assertEqual(audit['recovery']['state'], 'RESTORED_VERIFIED')
++                self.assertEqual(audit['recovery']['errors'], [])
++                for field in ('owned_stopped', 'ratios_verified', 'independent_read_complete',
++                              'topology_restored', 'policies_restored', 'affinity_restored'):
++                    self.assertTrue(audit['recovery'][field], field)
++                self.assertEqual(msr.values, expected)
++                self.assertEqual(backend.online(), set(range(28)))
++                self.assertEqual(backend.settings(), {'all_cpu_policies': 'original'})
++                self.assertEqual(status, 2, 'verified restoration with failed evidence must abort, not report uncertainty')
++                abort = [e for e in journal.events if e['event'] == 'abort'][-1]
++                self.assertIn('restoration independently verified', abort['error'])
++                for event in events:
++                    self.assertIn('synthetic disk full: ' + event, abort['error'])
++                self.assertFalse(any(e['event'] in ('restore_failure', 'fatal_restore_failure') for e in journal.events))
++                self.assertEqual(journal.events[-1]['status'], 2)
++
+     def test_failed_final_log_cannot_hide_uncertain_hardware(self):
+         backend, msr, journal, pool, phases, error = self.run_outer('disable', 'final_audit')
+         self.assertEqual(backend.online(), p.KEEP)
+@@ -302,14 +341,15 @@ class RecoveryTests(unittest.TestCase):
+                 self.assertEqual(backend.online(), controller.KEEP)
+                 self.assertFalse(any(state for _, state in backend.writes))
+ 
+-    def run_legacy(self, fault='disable'):
++    def run_legacy(self, fault='disable', log_events=()):
+         import two_core_probe as legacy
+         backend, msr, journal = Backend(), FakeMSR(), Journal()
+-        if fault == 'restore_log':
++        if fault == 'restore_log' or log_events:
+             log = journal.log
+             def failed_log(event, **data):
+                 log(event, **data)
+-                if event == 'restored': raise OSError('synthetic disk full')
++                if event in log_events or (fault == 'restore_log' and event == 'restored'):
++                    raise OSError('synthetic disk full: ' + event)
+             journal.log = failed_log
+         online_write = backend.set_online
+         def set_online(cpu, state):
+diff --git a/scripts/two_core_probe.py b/scripts/two_core_probe.py
+index 81a8741..4659043 100644
+--- a/scripts/two_core_probe.py
++++ b/scripts/two_core_probe.py
+@@ -220,10 +220,11 @@ def main(argv=None):
+                         journal.log('final_audit', passed=not errors, observed=observed,
+                                     recovery=recovery.report(), original_error=repr(window_error))
+                     except BaseException as exc:
+-                        if errors or isinstance(window_error, h.RestoreFailure):
++                        if recovery.state != 'RESTORED_VERIFIED':
+                             raise h.RestoreFailure('; '.join(errors) +
+                                 f'; final audit journal: {exc!r}; original error: {window_error!r}') from exc
+-                        raise
++                        raise h.Abort('Experiment failed; restoration independently verified; ' +
++                                      f'final audit journal: {exc!r}; original error: {window_error!r}') from exc
+                     if errors:
+                         raise h.RestoreFailure('; '.join(errors) + f'; original error: {window_error!r}')
+                     if window_error is not None:
+diff --git a/scripts/ucode38_two_cpu_probe.py b/scripts/ucode38_two_cpu_probe.py
+index 13d5c03..4bb9a8e 100644
+--- a/scripts/ucode38_two_cpu_probe.py
++++ b/scripts/ucode38_two_cpu_probe.py
+@@ -419,10 +419,11 @@ def execute_live(args, journal, original_affinity):
+                         observed=observed, original_error=repr(window_error),
+                         recovery=recovery.report())
+         except BaseException as exc:
+-            if audit_errors or isinstance(window_error, h.RestoreFailure):
++            if recovery.state != 'RESTORED_VERIFIED':
+                 raise h.RestoreFailure('; '.join(audit_errors) +
+                     f'; final audit journal: {exc!r}; original error: {window_error!r}') from exc
+-            raise
++            raise h.Abort('Experiment failed; restoration independently verified; ' +
++                          f'final audit journal: {exc!r}; original error: {window_error!r}') from exc
+         if audit_errors:
+             raise h.RestoreFailure('; '.join(audit_errors) +
+                                    (f'; original error: {window_error!r}' if window_error else ''))

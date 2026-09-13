@@ -1,0 +1,14 @@
+test_safety_suite_import_and_execution_restore_legacy_module (checks_recovery_state.RecoveryTests.test_safety_suite_import_and_execution_restore_legacy_module) ... FAIL
+
+======================================================================
+FAIL: test_safety_suite_import_and_execution_restore_legacy_module (checks_recovery_state.RecoveryTests.test_safety_suite_import_and_execution_restore_legacy_module)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/checks_recovery_state.py", line 24, in test_safety_suite_import_and_execution_restore_legacy_module
+    self.assertIs(legacy.h, original, 'test collection contaminated legacy.h')
+AssertionError: <module 'controlled_turbo' from '<WORKTREE>/scripts/controlled_turbo.py'> is not <module 'harness' from '<WORKTREE>/scripts/override_stress38.py'> : test collection contaminated legacy.h
+
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+FAILED (failures=1)

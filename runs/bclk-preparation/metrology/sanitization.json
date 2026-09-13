@@ -1,0 +1,80 @@
+{
+  "transform": "new text evidence only: absolute local home prefix replaced with <HOME>; historical evidence unmodified",
+  "files": [
+    {
+      "path": "runs/bclk-preparation/metrology/01-fixed-red.log",
+      "original_sha256": "6d089ea62b20bfe7050535b21e0365ee904f25850b2841b68d3b0706953bd8a2",
+      "sanitized_sha256": "8d7fba3fe0b73931ad6a3fb19e48faf02ebb9263a3198a514469b9e38859a185"
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/02-injection-red.log",
+      "original_sha256": "f1b03313769fd6e27fb492548e26e4c40864ccd2a717631b9a6f5291a7858ab4",
+      "sanitized_sha256": "dead3f30134b014fc163b38739bfa4b9e8477adf7ed22c2384dcfe3a5a9d6b77"
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/03-duration-red.log",
+      "original_sha256": "b2bd7385e0fea6949f555ec49086028d24db517f3b5c71265c97ee61cd2c5748",
+      "sanitized_sha256": "c2666d7f58679120311a152deb2b530b51d0d335181cf735f7be14b1374979ac"
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/04-validation-red.log",
+      "original_sha256": "07f5edb8485b6eb543711be5e6e4c6da809435e72934ecaae94b7a2b0c0114c5",
+      "sanitized_sha256": "8525dbcb6113f09c1acdc1eacbaa8f70c07d47a9562722ce1f3760b7afc23084"
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/05-analysis-red.log",
+      "original_sha256": "0b414ac00bab03dec3d1dec019ffcf88a6bdf278d702117939a6c31a71fd6861",
+      "sanitized_sha256": "f9760ad947b257cc7d367d70dabbc8f05b950f59d75b1eaf27b0c2e7f61a628b"
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/06-invalid-data-red.log",
+      "original_sha256": "f52b98846e5cb57d06a722a3e62c28381f6ab5149f5832de70a198cb1db65ace",
+      "sanitized_sha256": "9da7ad2f310a1f67a186c53e8be3e034e189f9859499bbb0d32827b79eeca25b"
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/07-alignment-red.log",
+      "original_sha256": "7cf4aed922d2f829af8f506720a0aea82ef5231bff78a1b2213e86ca2d96bfca",
+      "sanitized_sha256": "54354a9389f719bdd454e0ef92912fa242eb34a78b09be6b09bec604eaba0cc9"
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/08-historical-red.log",
+      "original_sha256": "f304b48bd71e907bf783f55e466343a693212bf74c9448eb0b2428e4e0651f0e",
+      "sanitized_sha256": "c64f35ded037cc9e8069b6150fb28065990547a5718b145c8fa2552a5bd47161"
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/09-runner-red.log",
+      "original_sha256": "387f5f55baaf48d828926365b2bd4bfae0904ba1c29187a1a3cb60c21bf57300",
+      "sanitized_sha256": "a77e3f91e8a2f7b0659399b097d32d2f09f59a549f0ae83d06cc21285ec79ca6"
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/10-timeout-red.log",
+      "original_sha256": "fdefd07b04696b09c341ce7a43c1859fa73247c6dce7d126a0e6e9341e274e60",
+      "sanitized_sha256": "46781f0f0e605cbf709a78d507f56bb6993e4f19f1eb8ea366ee317365c29678"
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/11-runner-validation-red.log",
+      "original_sha256": "c1d28998146313c6d7ef3e9739e157833ec4c6362afae0a997058783c008fcf0",
+      "sanitized_sha256": "951f9f3d170cf1b122b2c3720d805d53aad2ffd7959be34771092f70f03101bd"
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/12-accounting-red.log",
+      "original_sha256": "c446179c3de230dad53ff05f7f6549286b6437a8bd9b91372669514fcb66de00",
+      "sanitized_sha256": "2108751eb8aa01892c85a5ef85aa3d25b2b280626a42808940f9dba483b7b8b1"
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/13-provenance-red.log",
+      "original_sha256": "60b2be929abe072758cb86e97d35ba500a6f3dae055213d501e12903a6758a8c",
+      "sanitized_sha256": "027b6608bcbb1ef1838d28989f1f828ee6b6eb241097dbc74917cad2ba550901"
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/14-reaped-group-red.log",
+      "original_sha256": "2558a82fc481569dfe2221ff1caee26069f97b14d757ad7a7e234f7be8b594bb",
+      "sanitized_sha256": "90302a27682244aaf246ea1f920c99baa32c0066c12f3a1254c8cbcdb7687ce1"
+    },
+    {
+      "path": "runs/bclk-preparation/metrology/15-derived-overflow-red.log",
+      "original_sha256": "6bdbc8c7fc0cdb16ffae8942737b2bdf2722b5b676c3034e25c42a9d9dfaa264",
+      "sanitized_sha256": "3b416c568c8d8c579287bd6a462a74e48cca53c495d2e3935d8c5995d47835c1"
+    }
+  ]
+}

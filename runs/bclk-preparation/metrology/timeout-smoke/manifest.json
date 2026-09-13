@@ -1,0 +1,67 @@
+{
+  "schema": "benchmark-run-v1",
+  "status": "timeout",
+  "source_sha256": "33b0da3425cf30df6aaf88ffed722a792beb4f40a18eca1b419b8404cbbd9c06",
+  "toolchain": {
+    "runner_sha256": "5e7f4cf8bce1719fae4e0859b23ed76a747c0738126092dd4ab66efb1bea3fb9",
+    "analyzer_sha256": "564e49cc9830aa5173596654488bf4492fd9ce5b12730dfc27a5075c346d6d14",
+    "compiler_sha256": "8aac907d6fbf40394b424b5fa4a2ad1aa291dac7d3a0315c5b415c1f5ace1287",
+    "python_version": "3.11.16 (main, Aug 14 2026, 15:35:36) [Clang 22.1.3 ]",
+    "system": "Linux",
+    "kernel": "7.2.3-arch1-2",
+    "architecture": "x86_64"
+  },
+  "binary_sha256": "ef23835bb6e9aa25acd27b965b809a404ad8aca0ab5d89e0656c55795ad079a5",
+  "flags": [
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-tree-vectorize",
+    "-fno-tree-slp-vectorize",
+    "-mno-avx",
+    "-mno-avx2"
+  ],
+  "compiler_version": "gcc (GCC) 16.2.1 20260810\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "compiler": "/usr/bin/gcc",
+  "compile_command": [
+    "/usr/bin/gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-tree-vectorize",
+    "-fno-tree-slp-vectorize",
+    "-mno-avx",
+    "-mno-avx2",
+    "benchmark_worker.c",
+    "-o",
+    "benchmark_worker"
+  ],
+  "worker_command": [
+    "./benchmark_worker",
+    "--blocks",
+    "7",
+    "--batch",
+    "3"
+  ],
+  "worker_version": "scalar-batch-v1",
+  "worker_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "analysis": null,
+  "worker_process": {
+    "returncode": -9,
+    "timed_out": true,
+    "pid": 3607528
+  },
+  "timeout_seconds": 1e-06,
+  "accounting": {
+    "invocation_wall_ns": 864852,
+    "runner_cpu_ns": 605947,
+    "child_cpu_seconds": 0.00038699999999999846,
+    "outside_workload_wall_ns": null,
+    "collector_interference_pct": null,
+    "note": "invocation includes launch, worker setup/output, wait and cleanup; excludes compile and analysis; not an A/B overhead measurement"
+  }
+}

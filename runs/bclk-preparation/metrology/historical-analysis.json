@@ -1,0 +1,68 @@
+{
+  "schema": "historical-analysis-v1",
+  "phases": [
+    {
+      "label": "stock-before",
+      "scope": "whole_phase",
+      "blocks": 383673,
+      "wall_seconds": 3.000002543,
+      "wall_blocks_per_second": 127890.89159115423,
+      "thread_seconds": null,
+      "thread_blocks_per_second": null
+    },
+    {
+      "label": "30x",
+      "scope": "whole_phase",
+      "blocks": 552427,
+      "wall_seconds": 5.000005107,
+      "wall_blocks_per_second": 110485.28715032771,
+      "thread_seconds": null,
+      "thread_blocks_per_second": null
+    },
+    {
+      "label": "35x",
+      "scope": "whole_phase",
+      "blocks": 644217,
+      "wall_seconds": 5.000004053,
+      "wall_blocks_per_second": 128843.29555962463,
+      "thread_seconds": null,
+      "thread_blocks_per_second": null
+    },
+    {
+      "label": "36x",
+      "scope": "whole_phase",
+      "blocks": 542277,
+      "wall_seconds": 5.000006139,
+      "wall_blocks_per_second": 108455.26683862337,
+      "thread_seconds": null,
+      "thread_blocks_per_second": null
+    },
+    {
+      "label": "stock-after",
+      "scope": "whole_phase",
+      "blocks": 396852,
+      "wall_seconds": 3.000006858,
+      "wall_blocks_per_second": 132283.6975994673,
+      "thread_seconds": null,
+      "thread_blocks_per_second": null
+    }
+  ],
+  "comparison": {
+    "baseline": "35x",
+    "candidate": "36x",
+    "scope": "whole_phase_only",
+    "wall_throughput_change_pct": -15.823895711800018,
+    "thread_throughput_change_pct": null,
+    "cause": "unresolved"
+  },
+  "label_provenance": "caller_supplied_order",
+  "settled_window": null,
+  "limitations": [
+    "historical_missing_thread_time",
+    "historical_missing_aligned_intervals",
+    "whole_phase_not_comparable_to_settled_frequency",
+    "cause_unresolved",
+    "timebase_not_independently_validated"
+  ],
+  "input_sha256": "32acb7a3094982bbb25bd59312766fd28f19f8b10f8cb5367f6e37cda7f02d81"
+}

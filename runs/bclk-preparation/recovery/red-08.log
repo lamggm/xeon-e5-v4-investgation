@@ -1,0 +1,33 @@
+test_uncertain_recovery_preserves_original_ratio_failure_even_with_log_failure (checks_recovery_state.RecoveryTests.test_uncertain_recovery_preserves_original_ratio_failure_even_with_log_failure) ...
+  test_uncertain_recovery_preserves_original_ratio_failure_even_with_log_failure (checks_recovery_state.RecoveryTests.test_uncertain_recovery_preserves_original_ratio_failure_even_with_log_failure) (seam=None) ... FAIL
+  test_uncertain_recovery_preserves_original_ratio_failure_even_with_log_failure (checks_recovery_state.RecoveryTests.test_uncertain_recovery_preserves_original_ratio_failure_even_with_log_failure) (seam='recovery_uncertain') ... FAIL
+  test_uncertain_recovery_preserves_original_ratio_failure_even_with_log_failure (checks_recovery_state.RecoveryTests.test_uncertain_recovery_preserves_original_ratio_failure_even_with_log_failure) (seam='final_audit') ... FAIL
+
+======================================================================
+FAIL: test_uncertain_recovery_preserves_original_ratio_failure_even_with_log_failure (checks_recovery_state.RecoveryTests.test_uncertain_recovery_preserves_original_ratio_failure_even_with_log_failure) (seam=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/checks_recovery_state.py", line 169, in test_uncertain_recovery_preserves_original_ratio_failure_even_with_log_failure
+    self.assertIn('synthetic persistent disable failure', str(error))
+AssertionError: 'synthetic persistent disable failure' not found in "online mismatch; ratios mismatch; original error: RestoreFailure('CPU reactivation withheld: independent ratio/control snapshot mismatch')"
+
+======================================================================
+FAIL: test_uncertain_recovery_preserves_original_ratio_failure_even_with_log_failure (checks_recovery_state.RecoveryTests.test_uncertain_recovery_preserves_original_ratio_failure_even_with_log_failure) (seam='recovery_uncertain')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/checks_recovery_state.py", line 169, in test_uncertain_recovery_preserves_original_ratio_failure_even_with_log_failure
+    self.assertIn('synthetic persistent disable failure', str(error))
+AssertionError: 'synthetic persistent disable failure' not found in 'online mismatch; ratios mismatch; original error: RestoreFailure("CPU reactivation withheld: independent ratio/control snapshot mismatch; recovery journal: OSError(\'synthetic disk full\')")'
+
+======================================================================
+FAIL: test_uncertain_recovery_preserves_original_ratio_failure_even_with_log_failure (checks_recovery_state.RecoveryTests.test_uncertain_recovery_preserves_original_ratio_failure_even_with_log_failure) (seam='final_audit')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/checks_recovery_state.py", line 169, in test_uncertain_recovery_preserves_original_ratio_failure_even_with_log_failure
+    self.assertIn('synthetic persistent disable failure', str(error))
+AssertionError: 'synthetic persistent disable failure' not found in "online mismatch; ratios mismatch; final audit journal: OSError('synthetic disk full'); original error: RestoreFailure('CPU reactivation withheld: independent ratio/control snapshot mismatch')"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.061s
+
+FAILED (failures=3)

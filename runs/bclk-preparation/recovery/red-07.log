@@ -1,0 +1,58 @@
+test_clock_checkpoint_is_not_whole_system_restored (checks_recovery_state.RecoveryTests.test_clock_checkpoint_is_not_whole_system_restored) ...
+  test_clock_checkpoint_is_not_whole_system_restored (checks_recovery_state.RecoveryTests.test_clock_checkpoint_is_not_whole_system_restored) (fault=None) ... FAIL
+  test_clock_checkpoint_is_not_whole_system_restored (checks_recovery_state.RecoveryTests.test_clock_checkpoint_is_not_whole_system_restored) (fault='policy') ... FAIL
+  test_clock_checkpoint_is_not_whole_system_restored (checks_recovery_state.RecoveryTests.test_clock_checkpoint_is_not_whole_system_restored) (fault='topology') ... FAIL
+  test_clock_checkpoint_is_not_whole_system_restored (checks_recovery_state.RecoveryTests.test_clock_checkpoint_is_not_whole_system_restored) (fault='affinity') ... FAIL
+
+======================================================================
+FAIL: test_clock_checkpoint_is_not_whole_system_restored (checks_recovery_state.RecoveryTests.test_clock_checkpoint_is_not_whole_system_restored) (fault=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/checks_recovery_state.py", line 170, in test_clock_checkpoint_is_not_whole_system_restored
+    self.assertEqual(hotplug['recovery']['state'], 'CLOCK_RESTORED_VERIFIED')
+AssertionError: 'RESTORED_VERIFIED' != 'CLOCK_RESTORED_VERIFIED'
+- RESTORED_VERIFIED
++ CLOCK_RESTORED_VERIFIED
+? ++++++
+
+
+======================================================================
+FAIL: test_clock_checkpoint_is_not_whole_system_restored (checks_recovery_state.RecoveryTests.test_clock_checkpoint_is_not_whole_system_restored) (fault='policy')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/checks_recovery_state.py", line 170, in test_clock_checkpoint_is_not_whole_system_restored
+    self.assertEqual(hotplug['recovery']['state'], 'CLOCK_RESTORED_VERIFIED')
+AssertionError: 'RESTORED_VERIFIED' != 'CLOCK_RESTORED_VERIFIED'
+- RESTORED_VERIFIED
++ CLOCK_RESTORED_VERIFIED
+? ++++++
+
+
+======================================================================
+FAIL: test_clock_checkpoint_is_not_whole_system_restored (checks_recovery_state.RecoveryTests.test_clock_checkpoint_is_not_whole_system_restored) (fault='topology')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/checks_recovery_state.py", line 170, in test_clock_checkpoint_is_not_whole_system_restored
+    self.assertEqual(hotplug['recovery']['state'], 'CLOCK_RESTORED_VERIFIED')
+AssertionError: 'RESTORED_VERIFIED' != 'CLOCK_RESTORED_VERIFIED'
+- RESTORED_VERIFIED
++ CLOCK_RESTORED_VERIFIED
+? ++++++
+
+
+======================================================================
+FAIL: test_clock_checkpoint_is_not_whole_system_restored (checks_recovery_state.RecoveryTests.test_clock_checkpoint_is_not_whole_system_restored) (fault='affinity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/checks_recovery_state.py", line 170, in test_clock_checkpoint_is_not_whole_system_restored
+    self.assertEqual(hotplug['recovery']['state'], 'CLOCK_RESTORED_VERIFIED')
+AssertionError: 'RESTORED_VERIFIED' != 'CLOCK_RESTORED_VERIFIED'
+- RESTORED_VERIFIED
++ CLOCK_RESTORED_VERIFIED
+? ++++++
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.092s
+
+FAILED (failures=4)

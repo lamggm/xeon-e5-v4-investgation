@@ -1,0 +1,6 @@
+test_safety_suite_import_and_execution_restore_legacy_module (checks_recovery_state.RecoveryTests.test_safety_suite_import_and_execution_restore_legacy_module) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.088s
+
+OK

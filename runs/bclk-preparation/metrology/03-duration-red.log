@@ -1,0 +1,14 @@
+test_duration_is_bounded_with_batch_samples (__main__.WorkerTests.test_duration_is_bounded_with_batch_samples) ... FAIL
+
+======================================================================
+FAIL: test_duration_is_bounded_with_batch_samples (__main__.WorkerTests.test_duration_is_bounded_with_batch_samples)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Projects/xeon-e5-v4-investgation/private/worktrees/metrology/scripts/checks_benchmark_metrology.py", line 37, in test_duration_is_bounded_with_batch_samples
+    self.assertEqual(run.returncode, 0, run.stderr)
+AssertionError: 2 != 0 : 
+
+----------------------------------------------------------------------
+Ran 1 test in 0.144s
+
+FAILED (failures=1)

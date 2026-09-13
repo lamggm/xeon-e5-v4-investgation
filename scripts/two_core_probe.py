@@ -5,10 +5,12 @@ hard hang, reset, or loss of power. Use only on the verified 28-thread host.
 """
 import json
 import os
+import sys
 import time
 from pathlib import Path
 import controlled_turbo as h
 import diagnostic_probe as d
+from safety_state import RecoveryState
 
 KEEP = {0,2,14,16}
 SYS = Path('/sys/devices/system/cpu')
@@ -42,7 +44,7 @@ class Backend:
         if self.settings()!=saved:raise h.RestoreFailure('CPU policies did not restore')
 
 @h.contextlib.contextmanager
-def offline_window(backend,journal):
+def offline_window(backend,journal,*,recovery):
     original=backend.online()
     if original!=set(range(28)):raise h.Abort('Expected every CPU online before window')
     settings=backend.settings()
@@ -57,17 +59,30 @@ def offline_window(backend,journal):
         yield
     finally:
         errors=[]
-        with h.block_signals():
+        previous_mask = h.signal.pthread_sigmask(h.signal.SIG_BLOCK, h.SIGNALS)
+        try:
+            recovery.require_safe(journal, sys.exc_info()[1])
             for cpu in sorted(original):
                 try:
                     if cpu not in backend.online():backend.set_online(cpu,True)
                 except Exception as exc:errors.append(f'cpu{cpu}: {exc}')
-            try:backend.restore_settings(settings)
+            try:
+                backend.restore_settings(settings)
+                recovery.policies_restored = True
             except Exception as exc:errors.append(f'policies: {exc}')
             online=backend.online()
+            recovery.topology_restored = online == original
             if online!=original:errors.append('Original online set not restored')
-            journal.log('hotplug_restored',online=sorted(online),errors=errors,seconds=time.monotonic()-started)
+            journal.log('hotplug_restored',online=sorted(online),errors=errors,seconds=time.monotonic()-started,recovery=recovery.report())
             if errors:raise h.RestoreFailure('; '.join(errors))
+        finally:
+            recovery_error = sys.exc_info()[1]
+            try:
+                h.signal.pthread_sigmask(h.signal.SIG_SETMASK, previous_mask)
+            except BaseException:
+                # A pending signal must not replace FAILED_UNCERTAIN with Abort.
+                if recovery_error is None:
+                    raise
 
 
 def affinity_preflight(journal):
@@ -149,28 +164,73 @@ def main(argv=None):
                 # Full thermal preflight before removing any CPUs.
                 pre=d.DiagnosticSensors(msr,original);h.Monitor(pre,journal,time.monotonic()+60).check(initial=True)
                 extra=d.extra_snapshot(msr);journal.log('extra_before',snapshot=extra)
+                recovery = RecoveryState(h.EXPECTED, lambda: h.snapshot(msr))
+                backend = Backend()
+                settings_before = backend.settings()
                 with h.runtime_signals():
-                    deadline=time.monotonic()+60
-                    with offline_window(Backend(),journal):
-                        os.sched_setaffinity(0,{0,14})
-                        identity=lambda:reduced_identity(original)
-                        identity()
-                        sensors=TwoCoreSensors(msr);baseline=sensors.read()
-                        journal.log('reduced_baseline',sample=baseline,inventory=sensors.inventory)
-                        monitor=h.Monitor(sensors,journal,deadline);monitor.check(initial=True)
-                        with open(args.journal+'.worker.log','x+') as out, open(args.journal+'.turbostat.log','x+') as stats:
-                            pool=d.VerifiedPool(stats,out,'scalar',journal)
-                            try:
-                                def evidence(phase):
-                                    pool.verify_result()
-                                    return h.clock_evidence(args.journal+'.turbostat.log',phase)
-                                h.run_experiment(msr,journal,monitor,pool,identity,evidence_reader=evidence,candidates=(34,35,36))
-                            finally:pool.close()
-                os.sched_setaffinity(0,affinity)
-                if h.read_identity()!=original:raise h.RestoreFailure('Full CPU identity did not restore')
-                if h.snapshot(msr)!=h.EXPECTED:raise h.RestoreFailure('Ratio MSRs did not restore')
-                after=d.extra_snapshot(msr);journal.log('extra_after',snapshot=after)
-                if after!=extra:raise h.RestoreFailure('Power/policy settings changed after hotplug')
+                    window_error = None
+                    try:
+                        deadline=time.monotonic()+60
+                        with offline_window(backend,journal,recovery=recovery):
+                            os.sched_setaffinity(0,{0,14})
+                            identity=lambda:reduced_identity(original)
+                            identity()
+                            sensors=TwoCoreSensors(msr);baseline=sensors.read()
+                            journal.log('reduced_baseline',sample=baseline,inventory=sensors.inventory)
+                            monitor=h.Monitor(sensors,journal,deadline);monitor.check(initial=True)
+                            with open(args.journal+'.worker.log','x+') as out, open(args.journal+'.turbostat.log','x+') as stats:
+                                pool=d.VerifiedPool(stats,out,'scalar',journal)
+                                recovery.pool = pool
+                                try:
+                                    def evidence(phase):
+                                        pool.verify_result()
+                                        return h.clock_evidence(args.journal+'.turbostat.log',phase)
+                                    h.run_experiment(msr,journal,monitor,pool,identity,evidence_reader=evidence,candidates=(34,35,36))
+                                finally:pool.close()
+                    except BaseException as exc:
+                        window_error = exc
+                    errors, observed = [], {}
+                    try:
+                        with h.block_signals(): os.sched_setaffinity(0,affinity)
+                    except BaseException as exc:
+                        errors.append(f'affinity restore: {exc!r}')
+                    # Audit every postcondition even after an uncertain clock exit.
+                    for name, reader, expected in (
+                        ('topology_restored', backend.online, set(range(28))),
+                        ('policies_restored', backend.settings, settings_before),
+                        ('affinity_restored', lambda: os.sched_getaffinity(0), affinity),
+                        ('ratios_verified', lambda: h.snapshot(msr), h.EXPECTED),
+                        ('identity', h.read_identity, original),
+                        ('extra', lambda: d.extra_snapshot(msr), extra),
+                    ):
+                        passed = False
+                        try:
+                            value = reader()
+                            observed[name] = sorted(value) if isinstance(value, set) else value
+                            passed = value == expected
+                            if not passed: errors.append(name + ' mismatch')
+                            if name == 'ratios_verified': recovery.independent_read_complete = True
+                        except BaseException as exc:
+                            observed[name] = {'read_error': repr(exc)}
+                            errors.append(f'{name} read: {exc!r}')
+                            if name == 'ratios_verified': recovery.independent_read_complete = False
+                        if hasattr(recovery, name): setattr(recovery, name, passed)
+                    recovery.finish(errors)
+                    try:
+                        journal.log('final_audit', passed=not errors, observed=observed,
+                                    recovery=recovery.report(), original_error=repr(window_error))
+                    except BaseException as exc:
+                        if recovery.state != 'RESTORED_VERIFIED':
+                            raise h.RestoreFailure('; '.join(errors) +
+                                f'; final audit journal: {exc!r}; original error: {window_error!r}') from exc
+                        raise h.Abort('Experiment failed; restoration independently verified; ' +
+                                      f'final audit journal: {exc!r}; original error: {window_error!r}') from exc
+                    if errors:
+                        raise h.RestoreFailure('; '.join(errors) + f'; original error: {window_error!r}')
+                    if window_error is not None:
+                        if isinstance(window_error, h.RestoreFailure) and recovery.state == 'RESTORED_VERIFIED':
+                            raise h.Abort('Experiment failed; restoration independently verified: ' + repr(window_error)) from window_error
+                        raise window_error
                 status=0
         except h.RestoreFailure as exc:journal.log('restore_failure',error=str(exc));status=3
         except BaseException as exc:journal.log('abort',error=str(exc));status=2

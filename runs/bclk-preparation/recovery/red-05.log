@@ -1,0 +1,14 @@
+test_final_audit_reports_clock_topology_policy_and_affinity_separately (checks_recovery_state.RecoveryTests.test_final_audit_reports_clock_topology_policy_and_affinity_separately) ... FAIL
+
+======================================================================
+FAIL: test_final_audit_reports_clock_topology_policy_and_affinity_separately (checks_recovery_state.RecoveryTests.test_final_audit_reports_clock_topology_policy_and_affinity_separately)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKTREE>/scripts/checks_recovery_state.py", line 154, in test_final_audit_reports_clock_topology_policy_and_affinity_separately
+    self.assertIn('recovery', audit)
+AssertionError: 'recovery' not found in {'event': 'final_audit', 'passed': True, 'errors': [], 'observed': {'online': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27], 'affinity': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27], 'identity': {'topology': {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 8, 8: 9, 9: 10, 10: 11, 11: 12, 12: 13, 13: 14}}, 'ratios': {'0xce': '0x20080c3bf2811a00', '0x194': '0x0000000000000000', '0x1ac': '0x0000000000000000', '0x1ad': '0x2020202020212323', '0x1ae': '0x2020202020202020'}, 'extra': {}, 'cpu_settings': {'all_cpu_policies': 'original'}}, 'original_error': 'None'}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.025s
+
+FAILED (failures=1)

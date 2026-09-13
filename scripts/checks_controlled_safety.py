@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Re-run compatible legacy guards against the CURRENT controlled module.
 Synthetic hardware only; the one real child prints its signal mask, no stress.
-Run as a separate process to isolate the injected legacy test module.
+Injection is scoped to each test, including setUp/tearDown and cleanup.
 """
 import unittest
+from unittest import mock
 import checks_stress38 as legacy
 import controlled_turbo as current
 
-legacy.h = current
 SELECTED = {
     legacy.GuardTests: ('test_thermal_guard_boundaries_history_and_deadline',
         'test_decode_package_thermal_invalid_and_active', 'test_cpu_guard_exact_identity_and_topology'),
@@ -22,7 +22,20 @@ SELECTED = {
     legacy.RuntimeTests: ('test_cutoff_preserves_abort_sample_before_raising',
         'test_owned_process_pool_cleanup_never_targets_unowned_pid'),
 }
+class _CurrentModule:
+    def run(self, result=None):
+        with mock.patch.object(legacy, 'h', current):
+            return super().run(result)
+
+
+def load_tests(loader, tests, pattern):
+    # Per-test scope survives flattening/reordering by aggregate runners.
+    suite = unittest.TestSuite()
+    for cls, names in SELECTED.items():
+        scoped = type('Controlled' + cls.__name__, (_CurrentModule, cls), {})
+        suite.addTests(scoped(name) for name in names)
+    return suite
+
+
 if __name__ == '__main__':
-    suite = unittest.TestSuite(cls(name) for cls, names in SELECTED.items() for name in names)
-    result = unittest.TextTestRunner(verbosity=2).run(suite)
-    raise SystemExit(0 if result.wasSuccessful() else 1)
+    unittest.main(verbosity=2)

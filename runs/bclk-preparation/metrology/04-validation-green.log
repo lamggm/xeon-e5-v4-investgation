@@ -1,0 +1,9 @@
+test_duration_is_bounded_with_batch_samples (__main__.WorkerTests.test_duration_is_bounded_with_batch_samples) ... ok
+test_fixed_work_independent_result (__main__.WorkerTests.test_fixed_work_independent_result) ... ok
+test_injected_compute_error_is_not_success (__main__.WorkerTests.test_injected_compute_error_is_not_success) ... ok
+test_invalid_counts_and_durations_rejected (__main__.WorkerTests.test_invalid_counts_and_durations_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 5.209s
+
+OK
