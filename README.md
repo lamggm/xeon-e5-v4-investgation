@@ -113,4 +113,6 @@ python3 controlled_turbo.py --dry-run
 
 ## Repositório público
 
+Esta cópia tem identificadores do host e conversa privada removidos de todo o histórico. Consulte [o escopo de anonimização e o mapa dos commits](PUBLICATION.md); hashes históricos dos registros alterados referem-se aos originais locais.
+
 [lamggm/xeon-e5-v4-investgation](https://github.com/lamggm/xeon-e5-v4-investgation). Os dumps locais de firmware/NVRAM e as ferramentas privadas permanecem fora do Git, em `private/`; os caminhos absolutos nos registros são históricos. A publicação não autoriza executar experimentos em outra máquina nem transforma um backup parcial da região BIOS em recuperação completa da SPI.
