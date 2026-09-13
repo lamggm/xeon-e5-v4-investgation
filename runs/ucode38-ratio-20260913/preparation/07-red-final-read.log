@@ -1,0 +1,22 @@
+test_fixed_dry_cli_no_hardware_or_legacy_mutation (__main__.RatioChecks.test_fixed_dry_cli_no_hardware_or_legacy_mutation) ... ok
+test_fresh_package_and_worker_dts_without_reserved_validity_bit (__main__.RatioChecks.test_fresh_package_and_worker_dts_without_reserved_validity_bit) ... ok
+test_identity_rechecked_before_staging_and_activation (__main__.RatioChecks.test_identity_rechecked_before_staging_and_activation) ... ok
+test_real_entrypoint_fake_success_failure_and_final_readback (__main__.RatioChecks.test_real_entrypoint_fake_success_failure_and_final_readback) ... 
+  test_real_entrypoint_fake_success_failure_and_final_readback (__main__.RatioChecks.test_real_entrypoint_fake_success_failure_and_final_readback) (fail_phase='after_read') ... FAIL
+test_sequence_control_gate_and_restoration (__main__.RatioChecks.test_sequence_control_gate_and_restoration) ... ok
+test_worker_hashes_gate_every_spawn_and_fixed_scalar (__main__.RatioChecks.test_worker_hashes_gate_every_spawn_and_fixed_scalar) ... ok
+
+======================================================================
+FAIL: test_real_entrypoint_fake_success_failure_and_final_readback (__main__.RatioChecks.test_real_entrypoint_fake_success_failure_and_final_readback) (fail_phase='after_read')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_ucode38_ratio.py", line 244, in test_real_entrypoint_fake_success_failure_and_final_readback
+    self.assertEqual(result, 3 if final_failure else 2 if fail_phase else 0, err.getvalue())
+AssertionError: 2 != 3 : WARNING: SIGKILL, hard hang, power loss or blocked kernel/filesystem I/O can defeat software rollback. No independent hardware watchdog. Native stress timeout plus finally/SIGINT/SIGTERM/SIGALRM60s only. This is not a real-time system: requested sampling is 50ms; detected gaps >100ms abort. MSR writes may taint the kernel CPU_OUT_OF_SPEC; rollback does not undo kernel taint. Readback is not effective-clock proof. This controls all enabled active-count bins, but does not disable other hardware limits or prove unrestricted multiplier unlock.
+ABORT: Synthetic failed final read
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.150s
+
+FAILED (failures=1)

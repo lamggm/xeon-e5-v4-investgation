@@ -1,0 +1,27 @@
+test_execute_as_nonroot_refuses_without_msr (__main__.FinalSafetyTests.test_execute_as_nonroot_refuses_without_msr) ... ok
+test_ignored_candidate_has_raw_readback_evidence (__main__.FinalSafetyTests.test_ignored_candidate_has_raw_readback_evidence) ... ok
+test_real_benign_child_does_not_inherit_blocked_signals (__main__.FinalSafetyTests.test_real_benign_child_does_not_inherit_blocked_signals) ... ok
+test_sampling_gap_and_sensor_failure_abort (__main__.FinalSafetyTests.test_sampling_gap_and_sensor_failure_abort) ... ok
+test_sigalrm_during_restore_is_deferred_until_verified (__main__.FinalSafetyTests.test_sigalrm_during_restore_is_deferred_until_verified) ... ok
+test_worker_escalation_is_forbidden (__main__.FinalSafetyTests.test_worker_escalation_is_forbidden) ... ok
+test_cpu_guard_exact_identity_and_topology (__main__.GuardTests.test_cpu_guard_exact_identity_and_topology) ... ok
+test_decode_package_thermal_invalid_and_active (__main__.GuardTests.test_decode_package_thermal_invalid_and_active) ... ok
+test_thermal_guard_boundaries_history_and_deadline (__main__.GuardTests.test_thermal_guard_boundaries_history_and_deadline) ... ok
+test_durable_journal_exclusive_and_originals_before_write (__main__.IOTests.test_durable_journal_exclusive_and_originals_before_write) ... ok
+test_linux_sensor_deduplicates_package_and_validates_tjmax (__main__.IOTests.test_linux_sensor_deduplicates_package_and_validates_tjmax) ... ok
+test_real_msr_adapter_allowlist_and_short_io_synthetic (__main__.IOTests.test_real_msr_adapter_allowlist_and_short_io_synthetic) ... ok
+test_cutoff_preserves_abort_sample_before_raising (__main__.RuntimeTests.test_cutoff_preserves_abort_sample_before_raising) ... ok
+test_default_dry_run_never_opens_msr_or_launches_workload (__main__.RuntimeTests.test_default_dry_run_never_opens_msr_or_launches_workload) ... ok
+test_full_experiment_progression_and_failure_stops_later_phases (__main__.RuntimeTests.test_full_experiment_progression_and_failure_stops_later_phases) ... ok
+test_owned_process_pool_cleanup_never_targets_unowned_pid (__main__.RuntimeTests.test_owned_process_pool_cleanup_never_targets_unowned_pid) ... ok
+test_accepted_override_then_ordered_restore (__main__.TransactionTests.test_accepted_override_then_ordered_restore) ... ok
+test_disable_failure_prevents_table_restore_under_override (__main__.TransactionTests.test_disable_failure_prevents_table_restore_under_override) ... ok
+test_failures_restore_without_activation_retry (__main__.TransactionTests.test_failures_restore_without_activation_retry) ... ok
+test_initial_mismatch_or_guard_failure_never_writes (__main__.TransactionTests.test_initial_mismatch_or_guard_failure_never_writes) ... ok
+test_journal_failure_before_mutation_never_writes (__main__.TransactionTests.test_journal_failure_before_mutation_never_writes) ... ok
+test_restore_failure_loud (__main__.TransactionTests.test_restore_failure_loud) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.090s
+
+OK

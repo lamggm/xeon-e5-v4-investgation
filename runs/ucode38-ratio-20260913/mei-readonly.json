@@ -1,0 +1,126 @@
+{
+  "pci": [
+    {
+      "bdf": "0000:00:1f.2",
+      "vendor": "0x8086",
+      "device": "0x3b29",
+      "class": "0x010601",
+      "driver": "ahci"
+    },
+    {
+      "bdf": "0000:00:1c.0",
+      "vendor": "0x8086",
+      "device": "0x3b42",
+      "class": "0x060400",
+      "driver": "pcieport"
+    },
+    {
+      "bdf": "0000:00:1f.0",
+      "vendor": "0x8086",
+      "device": "0x3b09",
+      "class": "0x060100",
+      "driver": "lpc_ich"
+    },
+    {
+      "bdf": "0000:00:01.0",
+      "vendor": "0x8086",
+      "device": "0x6f02",
+      "class": "0x060400",
+      "driver": "pcieport"
+    },
+    {
+      "bdf": "0000:00:1b.0",
+      "vendor": "0x8086",
+      "device": "0x3b56",
+      "class": "0x040300",
+      "driver": "snd_hda_intel"
+    },
+    {
+      "bdf": "0000:00:05.1",
+      "vendor": "0x8086",
+      "device": "0x6f29",
+      "class": "0x088000",
+      "driver": null
+    },
+    {
+      "bdf": "0000:00:1e.0",
+      "vendor": "0x8086",
+      "device": "0x2448",
+      "class": "0x060401",
+      "driver": null
+    },
+    {
+      "bdf": "0000:00:1f.3",
+      "vendor": "0x8086",
+      "device": "0x3b30",
+      "class": "0x0c0500",
+      "driver": "i801_smbus"
+    },
+    {
+      "bdf": "0000:00:00.0",
+      "vendor": "0x8086",
+      "device": "0x6f00",
+      "class": "0x060000",
+      "driver": null
+    },
+    {
+      "bdf": "0000:00:03.0",
+      "vendor": "0x8086",
+      "device": "0x6f08",
+      "class": "0x060400",
+      "driver": "pcieport"
+    },
+    {
+      "bdf": "0000:00:01.1",
+      "vendor": "0x8086",
+      "device": "0x6f03",
+      "class": "0x060400",
+      "driver": "pcieport"
+    },
+    {
+      "bdf": "0000:00:1a.0",
+      "vendor": "0x8086",
+      "device": "0x3b3c",
+      "class": "0x0c0320",
+      "driver": "ehci-pci"
+    },
+    {
+      "bdf": "0000:00:1d.0",
+      "vendor": "0x8086",
+      "device": "0x3b34",
+      "class": "0x0c0320",
+      "driver": "ehci-pci"
+    },
+    {
+      "bdf": "0000:00:05.4",
+      "vendor": "0x8086",
+      "device": "0x6f2c",
+      "class": "0x080020",
+      "driver": null
+    },
+    {
+      "bdf": "0000:00:05.2",
+      "vendor": "0x8086",
+      "device": "0x6f2a",
+      "class": "0x088000",
+      "driver": null
+    },
+    {
+      "bdf": "0000:00:1c.2",
+      "vendor": "0x8086",
+      "device": "0x3b46",
+      "class": "0x060400",
+      "driver": "pcieport"
+    },
+    {
+      "bdf": "0000:00:05.0",
+      "vendor": "0x8086",
+      "device": "0x6f28",
+      "class": "0x088000",
+      "driver": null
+    }
+  ],
+  "mei_devices": [],
+  "mei_nodes": [],
+  "kernel_mei_log": "-- No entries --\n"
+}

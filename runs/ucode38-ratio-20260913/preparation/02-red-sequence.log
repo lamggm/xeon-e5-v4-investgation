@@ -1,0 +1,15 @@
+test_fixed_dry_cli_no_hardware_or_legacy_mutation (__main__.RatioChecks.test_fixed_dry_cli_no_hardware_or_legacy_mutation) ... ok
+test_sequence_control_gate_and_restoration (__main__.RatioChecks.test_sequence_control_gate_and_restoration) ... FAIL
+
+======================================================================
+FAIL: test_sequence_control_gate_and_restoration (__main__.RatioChecks.test_sequence_control_gate_and_restoration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_ucode38_ratio.py", line 55, in test_sequence_control_gate_and_restoration
+    self.assertTrue(callable(getattr(p, 'run_experiment', None)), 'Missing fixed sequence runner')
+AssertionError: False is not true : Missing fixed sequence runner
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.010s
+
+FAILED (failures=1)

@@ -1,0 +1,65 @@
+[
+  {
+    "synthetic_failure": "1",
+    "restored": true,
+    "write_addresses": [
+      "0x1ac",
+      "0x1ad",
+      "0x1ae"
+    ]
+  },
+  {
+    "synthetic_failure": "2",
+    "restored": true,
+    "write_addresses": [
+      "0x1ac",
+      "0x1ad",
+      "0x1ae"
+    ]
+  },
+  {
+    "synthetic_failure": "3",
+    "restored": true,
+    "write_addresses": [
+      "0x1ac",
+      "0x1ad",
+      "0x1ae"
+    ]
+  },
+  {
+    "synthetic_failure": "workload",
+    "restored": true,
+    "write_addresses": [
+      "0x1ac",
+      "0x1ad",
+      "0x1ae"
+    ]
+  },
+  {
+    "synthetic_failure": "2",
+    "restored": true,
+    "write_addresses": [
+      "0x1ac",
+      "0x1ad",
+      "0x1ae"
+    ]
+  },
+  {
+    "synthetic_failure": "14",
+    "restored": true,
+    "write_addresses": [
+      "0x1ac",
+      "0x1ad",
+      "0x1ae"
+    ]
+  },
+  {
+    "synthetic_failure": "15",
+    "restored": true,
+    "write_addresses": [
+      "0x1ac",
+      "0x1ad",
+      "0x1ae"
+    ]
+  }
+]

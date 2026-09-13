@@ -1,0 +1,2 @@
+2026-09-13T09:51:52.086033-03:00 xeon kernel: msr: Write to unrecognized MSR 0x1ad by python3 (pid: 2182425), tainting CPU_OUT_OF_SPEC.
+2026-09-13T09:51:52.086254-03:00 xeon kernel: msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.

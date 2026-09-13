@@ -1,0 +1,70 @@
+{
+  "original_tests": 85,
+  "new_tests": 13,
+  "total_tests": 98,
+  "all_passed": true,
+  "isolated_interpreters": true,
+  "safety_suite_executed_directly": true,
+  "suites": [
+    {
+      "suite": "checks_boundary_turbo.py",
+      "tests": 2,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_controlled_safety.py",
+      "tests": 16,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_controlled_turbo.py",
+      "tests": 6,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_diagnostic_probe.py",
+      "tests": 4,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_mailbox_get01.py",
+      "tests": 25,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_mailbox_get1c.py",
+      "tests": 1,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_mailbox_ucode38.py",
+      "tests": 5,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_stress38.py",
+      "tests": 22,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_two_core_probe.py",
+      "tests": 3,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_ucode38_ratio.py",
+      "tests": 13,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_verified_worker.py",
+      "tests": 1,
+      "exit_code": 0
+    }
+  ],
+  "sha256": {
+    "scripts/controlled_turbo.py": "c26a0633add9f98e9bfb58caccbf1677db62b358955b759d7967c930c675ae20",
+    "scripts/ucode38_ratio_probe.py": "7597dcf9016aeb670ae5180d3484d17dba3062c857a22aed428bcba1fe6cd961",
+    "scripts/checks_ucode38_ratio.py": "dcf6f46d92199780044e012aeae573ccaa8b962268ae4dab5d1087911b87e1a8"
+  }
+}

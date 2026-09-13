@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/usr/bin/cc",
+    "-O2",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-mno-avx",
+    "-mno-avx2",
+    "-fno-tree-vectorize",
+    "scripts/verified_worker.c",
+    "-o",
+    "/tmp/tmptc28dohq/verified_worker"
+  ],
+  "source_sha256": "15130d91bbf529a2705457eac5009b43f8473dd1f44023d7e07c61c6b743a246",
+  "installed_sha256": "dbadaa9642afd30167b8badb6e8b084603dbd4dce692ea6f7156fd15a629e6f2",
+  "rebuilt_sha256": "dbadaa9642afd30167b8badb6e8b084603dbd4dce692ea6f7156fd15a629e6f2",
+  "byte_identical": true,
+  "scalar_disassembly": "\nscripts/verified_worker:     formato de ficheiro elf64-x86-64\n\n\nDesmontagem da sec\u00e7\u00e3o .init:\n\nDesmontagem da sec\u00e7\u00e3o .plt:\n\nDesmontagem da sec\u00e7\u00e3o .text:\n\n0000000000001640 <scalar_block>:\n    1640:\t8b 05 2a 2a 00 00    \tmov    eax,DWORD PTR [rip+0x2a2a]        # 4070 <seed>\n    1646:\tb9 00 10 00 00       \tmov    ecx,0x1000\n    164b:\t66 2e 0f 1f 84 00 00 \tcs nop WORD PTR [rax+rax*1+0x0]\n    1652:\t00 00 00 \n    1655:\t66 66 2e 0f 1f 84 00 \tdata16 cs nop WORD PTR [rax+rax*1+0x0]\n    165c:\t00 00 00 00 \n    1660:\t89 c2                \tmov    edx,eax\n    1662:\tc1 e2 0d             \tshl    edx,0xd\n    1665:\t31 d0                \txor    eax,edx\n    1667:\t89 c2                \tmov    edx,eax\n    1669:\tc1 ea 11             \tshr    edx,0x11\n    166c:\t31 c2                \txor    edx,eax\n    166e:\t89 d0                \tmov    eax,edx\n    1670:\tc1 e0 05             \tshl    eax,0x5\n    1673:\t31 d0                \txor    eax,edx\n    1675:\t83 e9 01             \tsub    ecx,0x1\n    1678:\t75 e6                \tjne    1660 <scalar_block+0x20>\n    167a:\tc3                   \tret\n\nDesmontagem da sec\u00e7\u00e3o .fini:\n"
+}

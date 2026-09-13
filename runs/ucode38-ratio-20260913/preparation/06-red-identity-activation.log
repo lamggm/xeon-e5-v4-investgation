@@ -1,0 +1,42 @@
+test_fixed_dry_cli_no_hardware_or_legacy_mutation (__main__.RatioChecks.test_fixed_dry_cli_no_hardware_or_legacy_mutation) ... ok
+test_fresh_package_and_worker_dts_without_reserved_validity_bit (__main__.RatioChecks.test_fresh_package_and_worker_dts_without_reserved_validity_bit) ... ok
+test_identity_rechecked_before_staging_and_activation (__main__.RatioChecks.test_identity_rechecked_before_staging_and_activation) ... FAIL
+test_real_entrypoint_fake_success_failure_and_final_readback (__main__.RatioChecks.test_real_entrypoint_fake_success_failure_and_final_readback) ... ok
+test_sequence_control_gate_and_restoration (__main__.RatioChecks.test_sequence_control_gate_and_restoration) ... ok
+test_worker_hashes_gate_every_spawn_and_fixed_scalar (__main__.RatioChecks.test_worker_hashes_gate_every_spawn_and_fixed_scalar) ... ok
+
+======================================================================
+FAIL: test_identity_rechecked_before_staging_and_activation (__main__.RatioChecks.test_identity_rechecked_before_staging_and_activation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_ucode38_ratio.py", line 259, in test_identity_rechecked_before_staging_and_activation
+    p.run_experiment(msr, journal, None, None, identity)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/ucode38_ratio_probe.py", line 78, in run_experiment
+    return h._run_experiment(msr, journal, monitor, pool, identity_check, clock, sleep,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 3, in _run_experiment
+  File "/home/lamggm/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1124, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lamggm/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1128, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lamggm/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1189, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_ucode38_ratio.py", line 256, in engine
+    override(msr, journal, lambda: None, lambda: self.fail('No workload'), ratio=30)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/ucode38_ratio_probe.py", line 73, in run_override
+    return h.run_override(msr, journal, guard, workload, ratio, expected=EXPECTED)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/controlled_turbo.py", line 336, in run_override
+    workload()
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_ucode38_ratio.py", line 256, in <lambda>
+    override(msr, journal, lambda: None, lambda: self.fail('No workload'), ratio=30)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: No workload
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.112s
+
+FAILED (failures=1)

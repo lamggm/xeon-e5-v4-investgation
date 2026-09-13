@@ -1,0 +1,52 @@
+[
+  {
+    "suite": "checks_boundary_turbo.py",
+    "status": 0,
+    "count": 2
+  },
+  {
+    "suite": "checks_controlled_safety.py",
+    "status": 0,
+    "count": 16
+  },
+  {
+    "suite": "checks_controlled_turbo.py",
+    "status": 0,
+    "count": 6
+  },
+  {
+    "suite": "checks_diagnostic_probe.py",
+    "status": 0,
+    "count": 4
+  },
+  {
+    "suite": "checks_mailbox_get01.py",
+    "status": 0,
+    "count": 25
+  },
+  {
+    "suite": "checks_mailbox_get1c.py",
+    "status": 0,
+    "count": 1
+  },
+  {
+    "suite": "checks_mailbox_ucode38.py",
+    "status": 0,
+    "count": 5
+  },
+  {
+    "suite": "checks_stress38.py",
+    "status": 0,
+    "count": 22
+  },
+  {
+    "suite": "checks_two_core_probe.py",
+    "status": 0,
+    "count": 3
+  },
+  {
+    "suite": "checks_verified_worker.py",
+    "status": 0,
+    "count": 1
+  }
+]

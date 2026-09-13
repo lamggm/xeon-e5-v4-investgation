@@ -123,8 +123,9 @@ def clock_evidence(path, phase):
 
 
 class LinuxSensors:
-    def __init__(self, msr, topology, sysroot=Path('/sys')):
+    def __init__(self, msr, topology, sysroot=Path('/sys'), *, package_decoder=None):
         self.msr = msr
+        self.package_decoder = decode_package if package_decoder is None else package_decoder
         self.temps = {}
         hwmons = [p for p in (sysroot / 'class/hwmon').glob('hwmon*')
                   if (p / 'name').read_text().strip() == 'coretemp']
@@ -156,7 +157,7 @@ class LinuxSensors:
     def read(self):
         # coretemp can cache for ~1s: also sample fresh package DTS every poll.
         status = self.msr.read(0x1B1)
-        temperature, active = decode_package(status, self.tjmax)
+        temperature, active = self.package_decoder(status, self.tjmax)
         temps = {label: int(path.read_text()) / 1000 for label, path in self.temps.items()}
         temps['package_dts'] = temperature
         clipping = self.msr.read(0x690)
@@ -306,11 +307,13 @@ def _restore(msr, original, journal):
         raise RestoreFailure('; '.join(errors))
 
 
-def run_override(msr, journal, guard, workload, ratio=38):
+def run_override(msr, journal, guard, workload, ratio=38, *, expected=None):
+    # Explicit caller snapshot; the default legacy gate remains unchanged.
+    expected = EXPECTED if expected is None else expected
     if type(ratio) is not int or ratio not in (30, 34, 35, 36, 38):
         raise Abort("Only reviewed ratios 30, 34, 35, 36, 38 are permitted")
     original = snapshot(msr)
-    if original != EXPECTED:
+    if original != expected:
         raise Abort('Initial MSRs/capabilities differ from the reviewed snapshot')
     guard()
     journal.log('originals', ratio=ratio, raw=raw(original))
@@ -435,6 +438,13 @@ def run_experiment(msr, journal, monitor, pool, identity_check, clock=time.monot
                    sleep=time.sleep, wall_clock=time.time, evidence_reader=None, candidates=(38,)):
     if candidates not in ((38,), (34, 35, 36)):
         raise Abort("Only reviewed candidate sequences (38,) or (34, 35, 36) are permitted")
+    return _run_experiment(msr, journal, monitor, pool, identity_check, clock, sleep,
+                           wall_clock, evidence_reader, candidates, EXPECTED, run_override)
+
+
+def _run_experiment(msr, journal, monitor, pool, identity_check, clock, sleep,
+                    wall_clock, evidence_reader, candidates, expected, override_runner):
+    """Shared mechanics, not a CLI: callers must impose their own fixed gates."""
     if evidence_reader is None:
         evidence_reader = lambda phase: clock_evidence(pool.turbo_output.name, phase)
 
@@ -445,7 +455,7 @@ def run_experiment(msr, journal, monitor, pool, identity_check, clock=time.monot
         return sample
 
     identity_check()
-    if snapshot(msr) != EXPECTED:
+    if snapshot(msr) != expected:
         raise Abort('Stock snapshot mismatch before baseline')
     monitor.check(initial=True)
     journal.log('initial_snapshot', raw=raw(snapshot(msr)))
@@ -524,7 +534,7 @@ def run_experiment(msr, journal, monitor, pool, identity_check, clock=time.monot
     phase('stock_before_1', 3)
     cooldown()
     control = []
-    run_override(msr, journal, lambda: guard(initial=True),
+    override_runner(msr, journal, lambda: guard(initial=True),
                  lambda: control.append(phase('control30_1', 5)), ratio=30)
     data = control[0]['clock']
     obeyed = (data['count'] >= 3 and 2950 <= data['median_mhz'] <= 3050 and
@@ -536,7 +546,7 @@ def run_experiment(msr, journal, monitor, pool, identity_check, clock=time.monot
         raise Abort('30x control not demonstrated; restored stock; candidates NOT attempted')
     cooldown()
     for ratio in candidates:
-        run_override(msr, journal, lambda: guard(initial=True),
+        override_runner(msr, journal, lambda: guard(initial=True),
                      lambda: phase(f'candidate{ratio}_1', 5), ratio=ratio)
         cooldown()
     phase('stock_after_1', 3)

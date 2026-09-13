@@ -1,0 +1,11 @@
+test_fixed_dry_cli_no_hardware_or_legacy_mutation (__main__.RatioChecks.test_fixed_dry_cli_no_hardware_or_legacy_mutation) ... ok
+test_fresh_package_and_worker_dts_without_reserved_validity_bit (__main__.RatioChecks.test_fresh_package_and_worker_dts_without_reserved_validity_bit) ... ok
+test_identity_rechecked_before_staging_and_activation (__main__.RatioChecks.test_identity_rechecked_before_staging_and_activation) ... ok
+test_real_entrypoint_fake_success_failure_and_final_readback (__main__.RatioChecks.test_real_entrypoint_fake_success_failure_and_final_readback) ... ok
+test_sequence_control_gate_and_restoration (__main__.RatioChecks.test_sequence_control_gate_and_restoration) ... ok
+test_worker_hashes_gate_every_spawn_and_fixed_scalar (__main__.RatioChecks.test_worker_hashes_gate_every_spawn_and_fixed_scalar) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.176s
+
+OK

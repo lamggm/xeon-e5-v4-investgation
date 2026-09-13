@@ -1,0 +1,28 @@
+{
+  "directory": "/home/lamggm/Projects/xeon-unlock-investigation/private/ucode38-ratio-frozen-20260913",
+  "sha256": {
+    "checks_boundary_turbo.py": "d89d5e2b5c8780ba792f9eba54fe346ecffa01ef6e423d93ec86b99dcab1424c",
+    "checks_controlled_safety.py": "4fdc7fd9a874c94f08cff38ca22921518e0ee1ee7ac9847a128bf1552d757fcd",
+    "checks_controlled_turbo.py": "4f1bdc031e7fc3eeaed5d9823ccd38c60773b2acbffeb4a3fe58ed591ef768af",
+    "checks_diagnostic_probe.py": "096deda2b82b3a70621656f600ae317a81ad0a302c31304fc111ed5a4fe21e35",
+    "checks_mailbox_get01.py": "a61ca960bba18f63424877e4ca378370180184b7d70d2c972264b6a9f9d973fb",
+    "checks_mailbox_get1c.py": "7c38b0202eb7b0034e09508076628053a355538a9d1a4ee29a43394d36e0804a",
+    "checks_mailbox_ucode38.py": "228f5d1cca753b51f17a0b27980e93721559378f2a50c8b748d361b56b656157",
+    "checks_stress38.py": "de0a2c5a5828723fa56360ce1715723d9383c2a27c8bdfbdfc1d2e28e6129bb1",
+    "checks_two_core_probe.py": "0b04560fc7f71136afe464054b7d8c5c54da513fc74f82e04fad0d3fdec09a7d",
+    "checks_ucode38_ratio.py": "dcf6f46d92199780044e012aeae573ccaa8b962268ae4dab5d1087911b87e1a8",
+    "checks_verified_worker.py": "984735d7f789a08cbf97426c3085351668220d335227b8e853d9c5c30a4620c7",
+    "controlled_turbo.py": "c26a0633add9f98e9bfb58caccbf1677db62b358955b759d7967c930c675ae20",
+    "diagnostic_probe.py": "4025d8d3c2563d719032b5215d25fe1b9d1754fdf9332cb8c0ca255baf326867",
+    "mailbox_get01.py": "f46cb78adf369d846d483f0c4ff7a7d966b1cb70d1b51e4aa19b771d5124c8c1",
+    "mailbox_get1c.py": "29d910a7533a6cda016a05613c5df444a3984fc5c70a47cdbbed01a7b07aaa38",
+    "override_stress38.py": "33ab69570a94d917663db27f6dca7ca12d212b0895d5739b3bd1d0f5a4ad7615",
+    "override_stress38_tests_source.py": "55cbf426e42a0e73c8152757080cf41545a4f82925583f55ba022ff38a2c1be8",
+    "read_clock_msrs.py": "ea6b55b2ded09810e543a7494e2b02240e9e2f792291167580cc81662a9c9583",
+    "staged_ratio_probe.py": "58cf41f67e5bdcbad0d6a95211d06a7bfdc9906a18e631cc055197fd98574bf1",
+    "two_core_probe.py": "acd18b729ec6708c1fd0152613f113a30af3e16797a67785a1359458a521bab5",
+    "ucode38_ratio_probe.py": "7597dcf9016aeb670ae5180d3484d17dba3062c857a22aed428bcba1fe6cd961",
+    "verified_worker": "dbadaa9642afd30167b8badb6e8b084603dbd4dce692ea6f7156fd15a629e6f2",
+    "verified_worker.c": "15130d91bbf529a2705457eac5009b43f8473dd1f44023d7e07c61c6b743a246"
+  }
+}

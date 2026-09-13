@@ -1,0 +1,7 @@
+test_fixed_dry_cli_no_hardware_or_legacy_mutation (__main__.RatioChecks.test_fixed_dry_cli_no_hardware_or_legacy_mutation) ... ok
+test_sequence_control_gate_and_restoration (__main__.RatioChecks.test_sequence_control_gate_and_restoration) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.016s
+
+OK

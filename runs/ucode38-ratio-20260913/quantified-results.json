@@ -1,0 +1,119 @@
+{
+  "phases": [
+    {
+      "phase": "stock_before_1",
+      "count": 3,
+      "min_mhz": 3306.0,
+      "median_mhz": 3323.0,
+      "max_mhz": 3363.0
+    },
+    {
+      "phase": "control30_1",
+      "count": 8,
+      "min_mhz": 2999.0,
+      "median_mhz": 3000.0,
+      "max_mhz": 3000.0
+    },
+    {
+      "phase": "candidate35_1",
+      "count": 8,
+      "min_mhz": 3302.0,
+      "median_mhz": 3353.0,
+      "max_mhz": 3369.0
+    },
+    {
+      "phase": "candidate36_1",
+      "count": 8,
+      "min_mhz": 3238.0,
+      "median_mhz": 3349.0,
+      "max_mhz": 3384.0
+    },
+    {
+      "phase": "stock_after_1",
+      "count": 4,
+      "min_mhz": 3258.0,
+      "median_mhz": 3347.0,
+      "max_mhz": 3368.0
+    }
+  ],
+  "package_watts_whole_collector_min": 18.74,
+  "package_watts_whole_collector_max": 24.01,
+  "verified_workers": 5,
+  "elapsed_controller_seconds": 22.117222093002056,
+  "production_files_match_frozen": {
+    "checks_boundary_turbo.py": true,
+    "checks_controlled_safety.py": true,
+    "checks_controlled_turbo.py": true,
+    "checks_diagnostic_probe.py": true,
+    "checks_mailbox_get01.py": true,
+    "checks_mailbox_get1c.py": true,
+    "checks_mailbox_ucode38.py": true,
+    "checks_stress38.py": true,
+    "checks_two_core_probe.py": true,
+    "checks_ucode38_ratio.py": true,
+    "checks_verified_worker.py": true,
+    "controlled_turbo.py": true,
+    "diagnostic_probe.py": true,
+    "mailbox_get01.py": true,
+    "mailbox_get1c.py": true,
+    "override_stress38.py": true,
+    "override_stress38_tests_source.py": true,
+    "read_clock_msrs.py": true,
+    "staged_ratio_probe.py": true,
+    "two_core_probe.py": true,
+    "ucode38_ratio_probe.py": true,
+    "verified_worker": true,
+    "verified_worker.c": true
+  },
+  "telemetry_example": {
+    "active_thermal": false,
+    "counters": {
+      "core0": 0,
+      "core1": 0,
+      "core10": 0,
+      "core11": 0,
+      "core12": 0,
+      "core13": 0,
+      "core14": 0,
+      "core2": 0,
+      "core3": 0,
+      "core4": 0,
+      "core5": 0,
+      "core6": 0,
+      "core8": 0,
+      "core9": 0,
+      "package0": 0
+    },
+    "event": "telemetry",
+    "monotonic": 33522.443213096,
+    "package_limit_active": 0,
+    "package_limit_names": [],
+    "package_limit_raw": "0x00000000e0800000",
+    "package_thermal_raw": "0x0000000088380000",
+    "phase": "preflight",
+    "temps_c": {
+      "Core 0": 40.0,
+      "Core 1": 40.0,
+      "Core 10": 39.0,
+      "Core 11": 40.0,
+      "Core 12": 41.0,
+      "Core 13": 39.0,
+      "Core 14": 39.0,
+      "Core 2": 43.0,
+      "Core 3": 41.0,
+      "Core 4": 40.0,
+      "Core 5": 41.0,
+      "Core 6": 39.0,
+      "Core 8": 44.0,
+      "Core 9": 42.0,
+      "Package id 0": 46.0,
+      "package_dts": 47,
+      "worker_dts": 40
+    },
+    "wall_time": 1789303908.3621655,
+    "worker_perf_ctl_raw": "0x0000000000000c00",
+    "worker_perf_status_raw": "0x17ad00000c00",
+    "worker_request_ratio": 12,
+    "worker_thermal_raw": "0x883f0000"
+  }
+}

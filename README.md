@@ -84,9 +84,15 @@ O microcódigo `0x0B000038` foi encontrado e teve checksum validado no firmware;
 
 ## Boot opcional preparado — comparação de microcódigo
 
-[Preparação original](runs/microcode-boot-20260912/LEIA-ME.md): entrada manual separada em `/boot/grub/custom.cfg`, acrescentando apenas `dis_ucode_ldr`, sem alterar o boot padrão. Posteriormente o usuário iniciou por essa entrada; **`0x0B000038` foi confirmado nos 28 CPUs e uma nova consulta GET01 explicitamente autorizada retornou o mesmo `0x223`, bit8=0**. [Resultado A/B e auditoria](runs/microcode-get01-20260913/LIVE-RESULT.md). Nenhum SET ou teste de frequência foi feito nessa revisão. Controles/políticas/BIOS_CNTL e contadores térmicos permaneceram iguais antes/depois; taint CPU_OUT_OF_SPEC foi registrado. O bit63 de `0xCE` difere entre boots, sem interpretação de unlock. Controlador `b7926ec`, 85 testes; autorização de consulta consumida. Nenhum reboot automático foi instalado ou executado.
+[Preparação original](runs/microcode-boot-20260912/LEIA-ME.md): entrada manual separada em `/boot/grub/custom.cfg`, acrescentando apenas `dis_ucode_ldr`, sem alterar o boot padrão. Posteriormente o usuário iniciou por essa entrada; **`0x0B000038` foi confirmado nos 28 CPUs e uma nova consulta GET01 explicitamente autorizada retornou o mesmo `0x223`, bit8=0**. [Resultado A/B e auditoria](runs/microcode-get01-20260913/LIVE-RESULT.md). Naquela etapa, nenhum SET ou teste de frequência foi feito nessa revisão; o ensaio de ratio posterior está documentado abaixo. Controles/políticas/BIOS_CNTL e contadores térmicos permaneceram iguais antes/depois; taint CPU_OUT_OF_SPEC foi registrado. O bit63 de `0xCE` difere entre boots, sem interpretação de unlock. Controlador `b7926ec`, 85 testes; autorização de consulta consumida. Nenhum reboot automático foi instalado ou executado.
 
 O ZIP original da região BIOS foi entregue para salvar fora da máquina; CRC e SHA-256 do BIN foram verificados. **Backup parcial, sem ME/descritor locais**, não uma imagem de recuperação integral da SPI.
+
+## Rodada posterior — ratio sob 0x38 e backend ICC
+
+[Ensaio real, dados e limites da conclusão](runs/ucode38-ratio-20260913/REPORT.md): um worker CPU2, 28 CPUs online, stock → 30× → 35× → 36× → stock. Medianas: **3323 / 3000 / 3353 / 3349 / 3347 MHz**. Nenhuma frequência acima de 3500 MHz; 35× também não atingiu 3500, portanto **esta janela não isola a fronteira exata no microcódigo antigo nem prova equivalência integral com 0x40**. Cinco cargas escalares com cálculo conferido; 98 testes de software; pico 50 °C; restauração independente de MSRs, políticas, topologia e demais controles confirmada. A nova janela de dois físicos foi perguntada, mas expirou sem resposta: não executada nem agendada.
+
+[A auditoria dos executáveis ICC](sources/icc-deep-audit.md) identificou ME/HECI, não um driver de PLL local. Inicialização de API e IccPlatform têm efeitos além de leitura: não executar getters/EFI como descoberta passiva. O Intel SDM documenta `0xCE[63:48]` como reservado; o bit63 diferente entre boots não recebeu interpretação de unlock. O PLL físico permanece desconhecido. Sem novos comandos mailbox, hotplug, tensão, BCLK, NVRAM ou flash nesta rodada.
 
 ## Reprodução sem hardware
 

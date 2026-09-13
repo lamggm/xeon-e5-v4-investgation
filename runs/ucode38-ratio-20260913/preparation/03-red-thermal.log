@@ -1,0 +1,16 @@
+test_fixed_dry_cli_no_hardware_or_legacy_mutation (__main__.RatioChecks.test_fixed_dry_cli_no_hardware_or_legacy_mutation) ... ok
+test_fresh_package_and_worker_dts_without_reserved_validity_bit (__main__.RatioChecks.test_fresh_package_and_worker_dts_without_reserved_validity_bit) ... FAIL
+test_sequence_control_gate_and_restoration (__main__.RatioChecks.test_sequence_control_gate_and_restoration) ... ok
+
+======================================================================
+FAIL: test_fresh_package_and_worker_dts_without_reserved_validity_bit (__main__.RatioChecks.test_fresh_package_and_worker_dts_without_reserved_validity_bit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_ucode38_ratio.py", line 112, in test_fresh_package_and_worker_dts_without_reserved_validity_bit
+    self.assertTrue(hasattr(p, 'Sensors'), 'Missing separately validated thermal decoder')
+AssertionError: False is not true : Missing separately validated thermal decoder
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.017s
+
+FAILED (failures=1)

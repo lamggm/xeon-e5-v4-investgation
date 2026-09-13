@@ -1,0 +1,272 @@
+{
+  "comparison": {
+    "identity": true,
+    "controls": true,
+    "policies": true,
+    "powercap_limits": true,
+    "throttles": true,
+    "bios_cntl": true,
+    "tainted": true,
+    "source_hashes": true
+  },
+  "events": {
+    "start": 1,
+    "identity": 1,
+    "extra_before": 1,
+    "telemetry": 413,
+    "initial_snapshot": 1,
+    "phase_start": 5,
+    "phase_end": 5,
+    "verified_workload": 5,
+    "clock_evidence": 5,
+    "originals": 3,
+    "write_readback": 9,
+    "staged": 3,
+    "activated": 3,
+    "restored": 3,
+    "control_gate": 1,
+    "completed": 1,
+    "extra_after": 1,
+    "final_verified": 1,
+    "exit": 1
+  },
+  "max_temp_c": 50,
+  "notable": [
+    {
+      "count": 3,
+      "event": "clock_evidence",
+      "max_mhz": 3363.0,
+      "median_mhz": 3323.0,
+      "min_mhz": 3306.0,
+      "monotonic": 33526.144583445,
+      "phase": "stock_before_1",
+      "samples": [
+        {
+          "busy_pct": 95.24,
+          "epoch": 1789303910.426634,
+          "mhz": 3363.0
+        },
+        {
+          "busy_pct": 96.12,
+          "epoch": 1789303910.928886,
+          "mhz": 3306.0
+        },
+        {
+          "busy_pct": 95.72,
+          "epoch": 1789303911.434796,
+          "mhz": 3323.0
+        }
+      ],
+      "wall_time": 1789303912.0635355
+    },
+    {
+      "count": 8,
+      "event": "clock_evidence",
+      "max_mhz": 3000.0,
+      "median_mhz": 3000.0,
+      "min_mhz": 2999.0,
+      "monotonic": 33531.240339998,
+      "phase": "control30_1",
+      "samples": [
+        {
+          "busy_pct": 100.0,
+          "epoch": 1789303913.444687,
+          "mhz": 3000.0
+        },
+        {
+          "busy_pct": 99.99,
+          "epoch": 1789303913.94707,
+          "mhz": 3000.0
+        },
+        {
+          "busy_pct": 99.97,
+          "epoch": 1789303914.449035,
+          "mhz": 2999.0
+        },
+        {
+          "busy_pct": 99.99,
+          "epoch": 1789303914.951517,
+          "mhz": 3000.0
+        },
+        {
+          "busy_pct": 100.0,
+          "epoch": 1789303915.455489,
+          "mhz": 3000.0
+        },
+        {
+          "busy_pct": 99.99,
+          "epoch": 1789303915.957787,
+          "mhz": 3000.0
+        },
+        {
+          "busy_pct": 99.98,
+          "epoch": 1789303916.460142,
+          "mhz": 2999.0
+        },
+        {
+          "busy_pct": 100.0,
+          "epoch": 1789303916.963019,
+          "mhz": 3000.0
+        }
+      ],
+      "wall_time": 1789303917.1592925
+    },
+    {
+      "count": 8,
+      "event": "clock_evidence",
+      "max_mhz": 3369.0,
+      "median_mhz": 3353.0,
+      "min_mhz": 3302.0,
+      "monotonic": 33536.358436305,
+      "phase": "candidate35_1",
+      "samples": [
+        {
+          "busy_pct": 95.29,
+          "epoch": 1789303918.471124,
+          "mhz": 3344.0
+        },
+        {
+          "busy_pct": 95.17,
+          "epoch": 1789303918.973302,
+          "mhz": 3369.0
+        },
+        {
+          "busy_pct": 95.28,
+          "epoch": 1789303919.47547,
+          "mhz": 3367.0
+        },
+        {
+          "busy_pct": 95.21,
+          "epoch": 1789303919.97806,
+          "mhz": 3354.0
+        },
+        {
+          "busy_pct": 95.67,
+          "epoch": 1789303920.48018,
+          "mhz": 3352.0
+        },
+        {
+          "busy_pct": 95.82,
+          "epoch": 1789303920.982699,
+          "mhz": 3360.0
+        },
+        {
+          "busy_pct": 95.81,
+          "epoch": 1789303921.485091,
+          "mhz": 3351.0
+        },
+        {
+          "busy_pct": 95.03,
+          "epoch": 1789303921.988972,
+          "mhz": 3302.0
+        }
+      ],
+      "wall_time": 1789303922.2773888
+    },
+    {
+      "count": 8,
+      "event": "clock_evidence",
+      "max_mhz": 3384.0,
+      "median_mhz": 3349.0,
+      "min_mhz": 3238.0,
+      "monotonic": 33541.445108013,
+      "phase": "candidate36_1",
+      "samples": [
+        {
+          "busy_pct": 95.24,
+          "epoch": 1789303923.495632,
+          "mhz": 3384.0
+        },
+        {
+          "busy_pct": 96.43,
+          "epoch": 1789303923.998154,
+          "mhz": 3325.0
+        },
+        {
+          "busy_pct": 97.25,
+          "epoch": 1789303924.501314,
+          "mhz": 3238.0
+        },
+        {
+          "busy_pct": 95.56,
+          "epoch": 1789303925.004195,
+          "mhz": 3344.0
+        },
+        {
+          "busy_pct": 95.33,
+          "epoch": 1789303925.505907,
+          "mhz": 3357.0
+        },
+        {
+          "busy_pct": 95.82,
+          "epoch": 1789303926.008411,
+          "mhz": 3354.0
+        },
+        {
+          "busy_pct": 95.69,
+          "epoch": 1789303926.510458,
+          "mhz": 3343.0
+        },
+        {
+          "busy_pct": 95.34,
+          "epoch": 1789303927.013038,
+          "mhz": 3356.0
+        }
+      ],
+      "wall_time": 1789303927.3640604
+    },
+    {
+      "count": 4,
+      "event": "clock_evidence",
+      "max_mhz": 3368.0,
+      "median_mhz": 3347.0,
+      "min_mhz": 3258.0,
+      "monotonic": 33544.507831099,
+      "phase": "stock_after_1",
+      "samples": [
+        {
+          "busy_pct": 96.16,
+          "epoch": 1789303928.522013,
+          "mhz": 3258.0
+        },
+        {
+          "busy_pct": 95.82,
+          "epoch": 1789303929.025606,
+          "mhz": 3329.0
+        },
+        {
+          "busy_pct": 95.29,
+          "epoch": 1789303929.527944,
+          "mhz": 3365.0
+        },
+        {
+          "busy_pct": 95.41,
+          "epoch": 1789303930.030486,
+          "mhz": 3368.0
+        }
+      ],
+      "wall_time": 1789303930.4267836
+    },
+    {
+      "event": "final_verified",
+      "monotonic": 33544.533783993,
+      "policy": "none",
+      "raw": {
+        "0x194": "0x0000000000000000",
+        "0x1ac": "0x0000000000000000",
+        "0x1ad": "0x2020202020212323",
+        "0x1ae": "0x2020202020202020",
+        "0xce": "0x20080c3bf2811a00"
+      },
+      "wall_time": 1789303930.4527361
+    },
+    {
+      "event": "exit",
+      "monotonic": 33544.536911738,
+      "status": 0,
+      "wall_time": 1789303930.455864
+    }
+  ],
+  "kernel_exit": 0,
+  "kernel": "2026-09-13T09:51:52.086033-03:00 xeon kernel: msr: Write to unrecognized MSR 0x1ad by python3 (pid: 2182425), tainting CPU_OUT_OF_SPEC.\n2026-09-13T09:51:52.086254-03:00 xeon kernel: msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.\n"
+}
