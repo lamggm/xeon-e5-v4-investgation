@@ -1,6 +1,6 @@
 # Xeon E5-2690 v4 — investigação de turbo acima de 3,5 GHz
 
-Repositório local de experimentos, evidências e resultados negativos. **Nenhum unlock acima de 3,5 GHz foi demonstrado até agora.**
+Repositório de experimentos, evidências e resultados negativos. **Nenhum unlock acima de 3,5 GHz foi demonstrado até agora.**
 
 ## Objetivo e critérios
 
@@ -109,4 +109,8 @@ python3 checks_controlled_turbo.py
 python3 controlled_turbo.py --dry-run
 ```
 
-`--execute` exige sudo e altera MSRs reais; não faz parte da validação ordinária de software. O código é específico para este host e aborta em identidade/estado incompatível. Repositório sem remote; nenhuma publicação no GitHub foi realizada.
+`--execute` exige sudo e altera MSRs reais; não faz parte da validação ordinária de software. O código é específico para este host e aborta em identidade/estado incompatível.
+
+## Repositório público
+
+[lamggm/xeon-e5-v4-investgation](https://github.com/lamggm/xeon-e5-v4-investgation). Os dumps locais de firmware/NVRAM e as ferramentas privadas permanecem fora do Git, em `private/`; os caminhos absolutos nos registros são históricos. A publicação não autoriza executar experimentos em outra máquina nem transforma um backup parcial da região BIOS em recuperação completa da SPI.
