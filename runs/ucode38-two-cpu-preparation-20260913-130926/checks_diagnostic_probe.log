@@ -1,0 +1,10 @@
+test_checked_pool_requires_matching_verified_result (__main__.DiagnosticTests.test_checked_pool_requires_matching_verified_result) ... ok
+test_cli_is_dry_by_default_and_worker_thermal_trip_is_observed (__main__.DiagnosticTests.test_cli_is_dry_by_default_and_worker_thermal_trip_is_observed) ... Authenticated root required for --execute
+ok
+test_execute_failure_restores_policy_at_real_entry_point (__main__.DiagnosticTests.test_execute_failure_restores_policy_at_real_entry_point) ... ok
+test_policy_change_is_scoped_and_restored_after_failure (__main__.DiagnosticTests.test_policy_change_is_scoped_and_restored_after_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.017s
+
+OK

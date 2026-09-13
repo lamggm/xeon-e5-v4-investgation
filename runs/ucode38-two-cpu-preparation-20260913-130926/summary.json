@@ -1,0 +1,71 @@
+{
+  "suites": [
+    {
+      "suite": "checks_boundary_turbo.py",
+      "count": 2,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_controlled_safety.py",
+      "count": 16,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_controlled_turbo.py",
+      "count": 6,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_diagnostic_probe.py",
+      "count": 4,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_mailbox_get01.py",
+      "count": 25,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_mailbox_get1c.py",
+      "count": 1,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_mailbox_ucode38.py",
+      "count": 5,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_stress38.py",
+      "count": 22,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_two_core_probe.py",
+      "count": 3,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_ucode38_ratio.py",
+      "count": 13,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_ucode38_two_cpu.py",
+      "count": 6,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_verified_worker.py",
+      "count": 1,
+      "exit_code": 0
+    }
+  ],
+  "total": 104,
+  "passed": true,
+  "hashes": {
+    "scripts/ucode38_two_cpu_probe.py": "a6627bb297ce371af6bece808e4e7b3a2f0c48a82df551899dceca6a7df9f24d",
+    "scripts/run_ucode38_two_cpu_window.sh": "d7329610f58f269158ee6682ad3c460bac053c82c673f46ac1d5fd17a16db452",
+    "scripts/checks_ucode38_two_cpu.py": "7b4666b1648211d051ab3292158cf1e5fbd81460e4817713d2fb2a09c9363008"
+  }
+}
