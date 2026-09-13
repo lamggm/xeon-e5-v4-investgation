@@ -1,0 +1,409 @@
+test_explicit_profile_selects_new_validator_before_and_after_single_query (checks_mailbox_ucode38.FirmwareIdentityTests.test_explicit_profile_selects_new_validator_before_and_after_single_query) ... FAIL
+test_legacy_validator_still_rejects_firmware_revision (checks_mailbox_ucode38.FirmwareIdentityTests.test_legacy_validator_still_rejects_firmware_revision) ... ok
+test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) ... 
+  test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='vendor_id', value='changed') ... FAIL
+  test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='vendor_id', value=None) ... FAIL
+  test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='microcode', value='changed') ... FAIL
+  test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='microcode', value=None) ... FAIL
+  test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='cpu family', value='changed') ... FAIL
+  test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='cpu family', value=None) ... FAIL
+  test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='model', value='changed') ... FAIL
+  test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='model', value=None) ... FAIL
+  test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='stepping', value='changed') ... FAIL
+  test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='stepping', value=None) ... FAIL
+  test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='physical id', value='changed') ... FAIL
+  test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='physical id', value=None) ... FAIL
+  test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='cpu cores', value='changed') ... FAIL
+  test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='cpu cores', value=None) ... FAIL
+  test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='siblings', value='changed') ... FAIL
+  test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='siblings', value=None) ... FAIL
+  test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='model name', value='changed') ... FAIL
+  test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='model name', value=None) ... FAIL
+  test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='processor', value='changed') ... FAIL
+  test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='processor', value=None) ... FAIL
+  test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='core id', value='changed') ... FAIL
+  test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='core id', value=None) ... FAIL
+test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) ... FAIL
+test_rejects_topology_boot_board_and_affinity_mismatch (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_topology_boot_board_and_affinity_mismatch) ... 
+  test_rejects_topology_boot_board_and_affinity_mismatch (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_topology_boot_board_and_affinity_mismatch) (key='/proc/cmdline') ... FAIL
+  test_rejects_topology_boot_board_and_affinity_mismatch (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_topology_boot_board_and_affinity_mismatch) (key='/proc/cmdline') ... FAIL
+  test_rejects_topology_boot_board_and_affinity_mismatch (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_topology_boot_board_and_affinity_mismatch) (key='/sys/devices/system/cpu/online') ... FAIL
+  test_rejects_topology_boot_board_and_affinity_mismatch (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_topology_boot_board_and_affinity_mismatch) (key='/sys/class/dmi/id/board_vendor') ... FAIL
+  test_rejects_topology_boot_board_and_affinity_mismatch (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_topology_boot_board_and_affinity_mismatch) (key='/sys/class/dmi/id/board_name') ... FAIL
+  test_rejects_topology_boot_board_and_affinity_mismatch (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_topology_boot_board_and_affinity_mismatch) (key='/sys/class/dmi/id/board_version') ... FAIL
+  test_rejects_topology_boot_board_and_affinity_mismatch (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_topology_boot_board_and_affinity_mismatch) (key='/sys/class/dmi/id/bios_version') ... FAIL
+  test_rejects_topology_boot_board_and_affinity_mismatch (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_topology_boot_board_and_affinity_mismatch) (key='/sys/class/dmi/id/bios_date') ... FAIL
+test_rejects_topology_boot_board_and_affinity_mismatch (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_topology_boot_board_and_affinity_mismatch) ... FAIL
+test_separate_validator_accepts_exact_firmware_identity_and_records_revision (checks_mailbox_ucode38.FirmwareIdentityTests.test_separate_validator_accepts_exact_firmware_identity_and_records_revision) ... FAIL
+test_authorized_synthetic_main_locks_journals_submits_and_closes (checks_mailbox_get01.MailboxTests.test_authorized_synthetic_main_locks_journals_submits_and_closes) ... ok
+test_dry_plan_discloses_write_semantics_gate_and_safety_limits (checks_mailbox_get01.MailboxTests.test_dry_plan_discloses_write_semantics_gate_and_safety_limits) ... ok
+test_execute_preflight_refuses_missing_journal_or_nonroot_before_io (checks_mailbox_get01.MailboxTests.test_execute_preflight_refuses_missing_journal_or_nonroot_before_io) ... ok
+test_explicit_dry_run_ignores_journal_and_authorization_without_access (checks_mailbox_get01.MailboxTests.test_explicit_dry_run_ignores_journal_and_authorization_without_access) ... ok
+test_failed_transport_write_consumes_budget_even_if_syscall_raises (checks_mailbox_get01.MailboxTests.test_failed_transport_write_consumes_budget_even_if_syscall_raises) ... ok
+test_fresh_journal_preflight_refuses_before_identity_lock_or_device (checks_mailbox_get01.MailboxTests.test_fresh_journal_preflight_refuses_before_identity_lock_or_device) ... ok
+test_host_identity_checks_reviewed_cpu_topology_and_board_bios (checks_mailbox_get01.MailboxTests.test_host_identity_checks_reviewed_cpu_topology_and_board_bios) ... ok
+test_identity_refusal_has_no_file_or_device_mutations (checks_mailbox_get01.MailboxTests.test_identity_refusal_has_no_file_or_device_mutations) ... ok
+test_initial_busy_aborts_before_intent_or_submission (checks_mailbox_get01.MailboxTests.test_initial_busy_aborts_before_intent_or_submission) ... ok
+test_intent_fsync_failure_prevents_submission (checks_mailbox_get01.MailboxTests.test_intent_fsync_failure_prevents_submission) ... ok
+test_journal_exclusive_creation_failure_precedes_device (checks_mailbox_get01.MailboxTests.test_journal_exclusive_creation_failure_precedes_device) ... ok
+test_main_busy_and_completion_failures_have_no_fallback (checks_mailbox_get01.MailboxTests.test_main_busy_and_completion_failures_have_no_fallback) ... ok
+test_main_io_errors_stop_without_retry_and_close_resources (checks_mailbox_get01.MailboxTests.test_main_io_errors_stop_without_retry_and_close_resources) ... ok
+test_nonzero_completion_is_error_without_decoded_capabilities (checks_mailbox_get01.MailboxTests.test_nonzero_completion_is_error_without_decoded_capabilities) ... ok
+test_post_query_identity_change_cannot_report_success (checks_mailbox_get01.MailboxTests.test_post_query_identity_change_cannot_report_success) ... ok
+test_real_cli_default_dry_run_has_no_hardware_access (checks_mailbox_get01.MailboxTests.test_real_cli_default_dry_run_has_no_hardware_access) ... ok
+test_real_cli_no_authorization_refuses_before_any_side_effect (checks_mailbox_get01.MailboxTests.test_real_cli_no_authorization_refuses_before_any_side_effect) ... ok
+test_real_cli_rejects_scope_expansion_and_abbreviated_authorization (checks_mailbox_get01.MailboxTests.test_real_cli_rejects_scope_expansion_and_abbreviated_authorization) ... ok
+test_response_busy_is_bounded_to_two_reads_without_resubmit (checks_mailbox_get01.MailboxTests.test_response_busy_is_bounded_to_two_reads_without_resubmit) ... ok
+test_reused_journal_is_exclusive_fsynced_and_preserves_existing_bytes (checks_mailbox_get01.MailboxTests.test_reused_journal_is_exclusive_fsynced_and_preserves_existing_bytes) ... ok
+test_shared_lock_refusal_precedes_journal_and_device (checks_mailbox_get01.MailboxTests.test_shared_lock_refusal_precedes_journal_and_device) ... ok
+test_short_transport_io_fails_closed_without_retry (checks_mailbox_get01.MailboxTests.test_short_transport_io_fails_closed_without_retry) ... ok
+test_signal_cleanup_masks_closes_and_restores_handlers_and_timer (checks_mailbox_get01.MailboxTests.test_signal_cleanup_masks_closes_and_restores_handlers_and_timer) ... ok
+test_success_preserves_raw_payload_with_cautious_bit_names (checks_mailbox_get01.MailboxTests.test_success_preserves_raw_payload_with_cautious_bit_names) ... ok
+test_transport_only_exact_cpu2_msr150_get01_once (checks_mailbox_get01.MailboxTests.test_transport_only_exact_cpu2_msr150_get01_once) ... ok
+
+======================================================================
+FAIL: test_explicit_profile_selects_new_validator_before_and_after_single_query (checks_mailbox_ucode38.FirmwareIdentityTests.test_explicit_profile_selects_new_validator_before_and_after_single_query)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 95, in test_explicit_profile_selects_new_validator_before_and_after_single_query
+    self.assertEqual(status, 0, env['stderr'].getvalue())
+AssertionError: 2 != 0 : usage: python3 -m unittest [-h] [--dry-run | --execute] [--authorized-get01]
+                           [--journal JOURNAL]
+python3 -m unittest: error: unrecognized arguments: --firmware-microcode38
+
+
+======================================================================
+FAIL: test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='vendor_id', value='changed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 52, in test_rejects_mixed_wrong_missing_microcode_and_cpu_fields
+    self.read(changed, files)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='vendor_id', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 52, in test_rejects_mixed_wrong_missing_microcode_and_cpu_fields
+    self.read(changed, files)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='microcode', value='changed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 52, in test_rejects_mixed_wrong_missing_microcode_and_cpu_fields
+    self.read(changed, files)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='microcode', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 52, in test_rejects_mixed_wrong_missing_microcode_and_cpu_fields
+    self.read(changed, files)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='cpu family', value='changed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 52, in test_rejects_mixed_wrong_missing_microcode_and_cpu_fields
+    self.read(changed, files)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='cpu family', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 52, in test_rejects_mixed_wrong_missing_microcode_and_cpu_fields
+    self.read(changed, files)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='model', value='changed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 52, in test_rejects_mixed_wrong_missing_microcode_and_cpu_fields
+    self.read(changed, files)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='model', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 52, in test_rejects_mixed_wrong_missing_microcode_and_cpu_fields
+    self.read(changed, files)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='stepping', value='changed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 52, in test_rejects_mixed_wrong_missing_microcode_and_cpu_fields
+    self.read(changed, files)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='stepping', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 52, in test_rejects_mixed_wrong_missing_microcode_and_cpu_fields
+    self.read(changed, files)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='physical id', value='changed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 52, in test_rejects_mixed_wrong_missing_microcode_and_cpu_fields
+    self.read(changed, files)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='physical id', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 52, in test_rejects_mixed_wrong_missing_microcode_and_cpu_fields
+    self.read(changed, files)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='cpu cores', value='changed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 52, in test_rejects_mixed_wrong_missing_microcode_and_cpu_fields
+    self.read(changed, files)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='cpu cores', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 52, in test_rejects_mixed_wrong_missing_microcode_and_cpu_fields
+    self.read(changed, files)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='siblings', value='changed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 52, in test_rejects_mixed_wrong_missing_microcode_and_cpu_fields
+    self.read(changed, files)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='siblings', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 52, in test_rejects_mixed_wrong_missing_microcode_and_cpu_fields
+    self.read(changed, files)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='model name', value='changed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 52, in test_rejects_mixed_wrong_missing_microcode_and_cpu_fields
+    self.read(changed, files)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='model name', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 52, in test_rejects_mixed_wrong_missing_microcode_and_cpu_fields
+    self.read(changed, files)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='processor', value='changed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 52, in test_rejects_mixed_wrong_missing_microcode_and_cpu_fields
+    self.read(changed, files)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='processor', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 52, in test_rejects_mixed_wrong_missing_microcode_and_cpu_fields
+    self.read(changed, files)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='core id', value='changed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 52, in test_rejects_mixed_wrong_missing_microcode_and_cpu_fields
+    self.read(changed, files)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) (key='core id', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 52, in test_rejects_mixed_wrong_missing_microcode_and_cpu_fields
+    self.read(changed, files)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 57, in test_rejects_mixed_wrong_missing_microcode_and_cpu_fields
+    self.read(changed, files)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_topology_boot_board_and_affinity_mismatch (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_topology_boot_board_and_affinity_mismatch) (key='/proc/cmdline')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 68, in test_rejects_topology_boot_board_and_affinity_mismatch
+    self.read(records, altered)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_topology_boot_board_and_affinity_mismatch (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_topology_boot_board_and_affinity_mismatch) (key='/proc/cmdline')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 68, in test_rejects_topology_boot_board_and_affinity_mismatch
+    self.read(records, altered)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_topology_boot_board_and_affinity_mismatch (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_topology_boot_board_and_affinity_mismatch) (key='/sys/devices/system/cpu/online')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 68, in test_rejects_topology_boot_board_and_affinity_mismatch
+    self.read(records, altered)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_topology_boot_board_and_affinity_mismatch (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_topology_boot_board_and_affinity_mismatch) (key='/sys/class/dmi/id/board_vendor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 68, in test_rejects_topology_boot_board_and_affinity_mismatch
+    self.read(records, altered)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_topology_boot_board_and_affinity_mismatch (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_topology_boot_board_and_affinity_mismatch) (key='/sys/class/dmi/id/board_name')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 68, in test_rejects_topology_boot_board_and_affinity_mismatch
+    self.read(records, altered)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_topology_boot_board_and_affinity_mismatch (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_topology_boot_board_and_affinity_mismatch) (key='/sys/class/dmi/id/board_version')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 68, in test_rejects_topology_boot_board_and_affinity_mismatch
+    self.read(records, altered)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_topology_boot_board_and_affinity_mismatch (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_topology_boot_board_and_affinity_mismatch) (key='/sys/class/dmi/id/bios_version')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 68, in test_rejects_topology_boot_board_and_affinity_mismatch
+    self.read(records, altered)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_topology_boot_board_and_affinity_mismatch (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_topology_boot_board_and_affinity_mismatch) (key='/sys/class/dmi/id/bios_date')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 68, in test_rejects_topology_boot_board_and_affinity_mismatch
+    self.read(records, altered)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_rejects_topology_boot_board_and_affinity_mismatch (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_topology_boot_board_and_affinity_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 70, in test_rejects_topology_boot_board_and_affinity_mismatch
+    self.read(records[:-1], files)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+======================================================================
+FAIL: test_separate_validator_accepts_exact_firmware_identity_and_records_revision (checks_mailbox_ucode38.FirmwareIdentityTests.test_separate_validator_accepts_exact_firmware_identity_and_records_revision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 37, in test_separate_validator_accepts_exact_firmware_identity_and_records_revision
+    result = self.read(*self.fixture())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 27, in read
+    self.assertTrue(callable(getattr(m, 'read_host_identity_ucode38', None)),
+AssertionError: False is not true : Missing separate firmware-microcode validator
+
+----------------------------------------------------------------------
+Ran 30 tests in 1.161s
+
+FAILED (failures=34)

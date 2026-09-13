@@ -117,6 +117,45 @@ def read_host_identity():
     return {'topology': topology, 'dmi': dmi}
 
 
+def read_host_identity_ucode38():
+    """Separate exact firmware-revision gate; legacy ratio validators stay intact."""
+    try:
+        cmdline = Path('/proc/cmdline').read_text().strip()
+        if 'dis_ucode_ldr' not in cmdline.split():
+            raise Abort('Requires reviewed diagnostic boot parameter')
+        records = [{k.strip(): v.strip() for line in block.splitlines() if ':' in line
+                    for k, v in [line.split(':', 1)]}
+                   for block in Path('/proc/cpuinfo').read_text().strip().split('\n\n')]
+        topology = {}
+        fixed = {'vendor_id': 'GenuineIntel', 'cpu family': '6', 'model': '79',
+                 'stepping': '1', 'physical id': '0', 'cpu cores': '14', 'siblings': '28'}
+        for record in records:
+            if any(record[k] != v for k, v in fixed.items()):
+                raise Abort('CPU identity/topology mismatch')
+            if ('Xeon(R) CPU E5-2690 v4' not in record['model name'] or
+                    int(record['microcode'], 16) != 0x0b000038):
+                raise Abort('Requires exact firmware microcode 0x0b000038 on every CPU')
+            topology[int(record['processor'])] = int(record['core id'])
+        # Core IDs are sparse on this SKU, confirmed in both boot journals.
+        cores = (0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14)
+        if len(records) != 28 or topology != {i: cores[i % 14] for i in range(28)}:
+            raise Abort('Reviewed full CPU topology changed')
+        if Path('/sys/devices/system/cpu/online').read_text().strip() != '0-27':
+            raise Abort('Requires all 28 logical CPUs online')
+        if 2 not in os.sched_getaffinity(0):
+            raise Abort('CPU2 outside caller affinity/cpuset')
+        expected = {'board_vendor': 'INTEL', 'board_name': 'X99-P4', 'board_version': 'V8.2',
+                    'bios_version': '5.11', 'bios_date': '02/19/2025'}
+        dmi = {name: (Path('/sys/class/dmi/id') / name).read_text().strip() for name in expected}
+        if dmi != expected:
+            raise Abort('Reviewed board/BIOS identity mismatch')
+        return {'topology': topology, 'dmi': dmi, 'microcode': '0x0b000038',
+                'cmdline': cmdline,
+                'boot_id': Path('/proc/sys/kernel/random/boot_id').read_text().strip()}
+    except (KeyError, ValueError, TypeError) as exc:
+        raise Abort(f'Invalid firmware-boot identity: {exc}') from exc
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     modes = parser.add_mutually_exclusive_group()
@@ -125,7 +164,10 @@ def main(argv=None):
     parser.add_argument('--authorized-get01', action='store_true',
                         help='Attest separate explicit authorization of this exact GET01')
     parser.add_argument('--journal', type=Path, help='NEW journal in existing directory')
+    parser.add_argument('--firmware-microcode38', action='store_true',
+                        help='Select separate exact 0x0b000038 diagnostic boot validator')
     args = parser.parse_args(argv)
+    identity_reader = read_host_identity_ucode38 if args.firmware_microcode38 else read_host_identity
     if args.execute and not args.authorized_get01:
         parser.error('--execute requires --authorized-get01')
     if args.execute:
@@ -140,7 +182,7 @@ def main(argv=None):
             # against a race after this read-only refusal check.
             if os.path.lexists(args.journal) or not args.journal.parent.is_dir():
                 raise Abort('Requires NEW journal in an existing directory')
-            identity = read_host_identity()
+            identity = identity_reader()
             with h.runtime_signals():
                 stack = h.contextlib.ExitStack()
                 journal = None
@@ -157,7 +199,7 @@ def main(argv=None):
                         io = Mailbox()
                         stack.callback(io.close)
                     result = query(io, journal)
-                    if read_host_identity() != identity:
+                    if identity_reader() != identity:
                         raise Abort('Host identity changed during mailbox query')
                     status = 0 if result['success'] else 2
                     journal.log('exit', status=status)

@@ -1,0 +1,11 @@
+test_clock_parser_rejects_transition_and_other_cpu_samples (checks_controlled_turbo.Checks.test_clock_parser_rejects_transition_and_other_cpu_samples) ... ok
+test_control_evidence_gates_38_and_keeps_one_worker (checks_controlled_turbo.Checks.test_control_evidence_gates_38_and_keeps_one_worker) ... ok
+test_dry_run_describes_control_and_does_not_access_hardware (checks_controlled_turbo.Checks.test_dry_run_describes_control_and_does_not_access_hardware) ... ok
+test_ratios_cover_all_enabled_counts_and_restore (checks_controlled_turbo.Checks.test_ratios_cover_all_enabled_counts_and_restore) ... ok
+test_readonly_worker_request_and_current_not_historical_limits (checks_controlled_turbo.Checks.test_readonly_worker_request_and_current_not_historical_limits) ... ok
+test_two_table_failures_restore_and_no_unreviewed_ratios (checks_controlled_turbo.Checks.test_two_table_failures_restore_and_no_unreviewed_ratios) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.052s
+
+OK

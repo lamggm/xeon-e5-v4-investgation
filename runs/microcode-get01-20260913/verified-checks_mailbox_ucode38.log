@@ -1,0 +1,10 @@
+test_explicit_profile_selects_new_validator_before_and_after_single_query (checks_mailbox_ucode38.FirmwareIdentityTests.test_explicit_profile_selects_new_validator_before_and_after_single_query) ... ok
+test_legacy_validator_still_rejects_firmware_revision (checks_mailbox_ucode38.FirmwareIdentityTests.test_legacy_validator_still_rejects_firmware_revision) ... ok
+test_rejects_mixed_wrong_missing_microcode_and_cpu_fields (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_mixed_wrong_missing_microcode_and_cpu_fields) ... ok
+test_rejects_topology_boot_board_and_affinity_mismatch (checks_mailbox_ucode38.FirmwareIdentityTests.test_rejects_topology_boot_board_and_affinity_mismatch) ... ok
+test_separate_validator_accepts_exact_firmware_identity_and_records_revision (checks_mailbox_ucode38.FirmwareIdentityTests.test_separate_validator_accepts_exact_firmware_identity_and_records_revision) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.072s
+
+OK

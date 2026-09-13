@@ -1,0 +1,6 @@
+test_exact_request_bounded_reads_and_no_fallback_or_restore (checks_mailbox_get1c.MailboxTests.test_exact_request_bounded_reads_and_no_fallback_or_restore) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+OK

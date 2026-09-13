@@ -1,0 +1,14 @@
+{
+  "hardware_submission_attempted": false,
+  "authorization_consumed": false,
+  "blocker": "sudo authentication unavailable; graphical askpass timed out without password",
+  "before_snapshot_created": false,
+  "live_journal_created": false,
+  "transport_and_legacy_asts_unchanged": {
+    "Mailbox": true,
+    "query": true,
+    "read_host_identity": true,
+    "dry_plan": true
+  },
+  "controller_sha256": "f46cb78adf369d846d483f0c4ff7a7d966b1cb70d1b51e4aa19b771d5124c8c1"
+}

@@ -1,0 +1,19 @@
+....E.........................
+======================================================================
+ERROR: test_separate_validator_accepts_exact_firmware_identity_and_records_revision (checks_mailbox_ucode38.FirmwareIdentityTests.test_separate_validator_accepts_exact_firmware_identity_and_records_revision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 37, in test_separate_validator_accepts_exact_firmware_identity_and_records_revision
+    result = self.read(*self.fixture())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_ucode38.py", line 34, in read
+    return m.read_host_identity_ucode38()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/mailbox_get01.py", line 140, in read_host_identity_ucode38
+    raise Abort('Reviewed full CPU topology changed')
+controlled_turbo.Abort: Reviewed full CPU topology changed
+
+----------------------------------------------------------------------
+Ran 30 tests in 1.183s
+
+FAILED (errors=1)
