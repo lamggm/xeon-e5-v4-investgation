@@ -1,0 +1,72 @@
+{
+  "results": [
+    {
+      "suite": "checks_boundary_turbo.py",
+      "tests": 2,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_controlled_safety.py",
+      "tests": 16,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_controlled_turbo.py",
+      "tests": 6,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_diagnostic_probe.py",
+      "tests": 4,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_mailbox_get01.py",
+      "tests": 25,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_mailbox_get1c.py",
+      "tests": 1,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_mailbox_ucode38.py",
+      "tests": 5,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_stress38.py",
+      "tests": 22,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_two_core_probe.py",
+      "tests": 3,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_ucode38_ratio.py",
+      "tests": 13,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_ucode38_two_cpu.py",
+      "tests": 7,
+      "exit_code": 0
+    },
+    {
+      "suite": "checks_verified_worker.py",
+      "tests": 1,
+      "exit_code": 0
+    },
+    {
+      "suite": "integration_synthetic.py",
+      "tests": 2,
+      "exit_code": 0
+    }
+  ],
+  "total": 107,
+  "passed": true,
+  "controller_sha256": "4c283c633ada998644e68270c0f12f4d496578acd3d980378dd673042e9bb406"
+}

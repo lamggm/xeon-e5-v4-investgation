@@ -1,0 +1,26 @@
+test_cleanup_restores_ratio_even_when_pool_cleanup_fails (__main__.Checks.test_cleanup_restores_ratio_even_when_pool_cleanup_fails) ... ok
+test_dry_plan_and_cli_are_fixed_and_passive (__main__.Checks.test_dry_plan_and_cli_are_fixed_and_passive) ... ok
+test_full_audit_runs_all_checks_after_independent_read_failure (__main__.Checks.test_full_audit_runs_all_checks_after_independent_read_failure) ... ok
+test_hotplug_normal_body_failure_and_partial_failure_restore_all (__main__.Checks.test_hotplug_normal_body_failure_and_partial_failure_restore_all) ... ok
+test_preflight_distinguishes_kernel_and_fails_closed_for_userspace (__main__.Checks.test_preflight_distinguishes_kernel_and_fails_closed_for_userspace) ... ok
+test_real_main_journals_status_after_execute_cleanup (__main__.Checks.test_real_main_journals_status_after_execute_cleanup) ... ok
+test_reduced_identity_uses_online_counts_without_weakening_identity (__main__.Checks.test_reduced_identity_uses_online_counts_without_weakening_identity) ... ERROR
+
+======================================================================
+ERROR: test_reduced_identity_uses_online_counts_without_weakening_identity (__main__.Checks.test_reduced_identity_uses_online_counts_without_weakening_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_ucode38_two_cpu.py", line 202, in test_reduced_identity_uses_online_counts_without_weakening_identity
+    self.assertEqual(run(original), {0: 0, 2: 2})
+                     ~~~^^^^^^^^^^
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_ucode38_two_cpu.py", line 201, in run
+    return p.reduced_identity(identity)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/ucode38_two_cpu_probe.py", line 198, in reduced_identity
+    raise h.Abort('Reduced CPU identity mismatch')
+controlled_turbo.Abort: Reduced CPU identity mismatch
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.017s
+
+FAILED (errors=1)

@@ -3,3 +3,5 @@ archive/** -text -whitespace
 sources/** -text -whitespace
 runs/microcode-get01-20260913/*.log -text -whitespace
 runs/ucode38-ratio-20260913/**/*.log -text -whitespace
+runs/ucode38-two-cpu-*/**/*.log -text -whitespace
+runs/ucode38-two-cpu-preparation-*/linux-*-reference.c -text -whitespace

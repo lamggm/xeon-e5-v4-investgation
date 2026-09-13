@@ -1,0 +1,18 @@
+test_cli_refusal_new_journal_and_identity_alias (__main__.RatioChecks.test_cli_refusal_new_journal_and_identity_alias) ... ok
+test_fixed_dry_cli_no_hardware_or_legacy_mutation (__main__.RatioChecks.test_fixed_dry_cli_no_hardware_or_legacy_mutation) ... ok
+test_fresh_package_and_worker_dts_without_reserved_validity_bit (__main__.RatioChecks.test_fresh_package_and_worker_dts_without_reserved_validity_bit) ... ok
+test_identity_rechecked_before_staging_and_activation (__main__.RatioChecks.test_identity_rechecked_before_staging_and_activation) ... ok
+test_inherited_monitor_cutoff_gap_counter_and_stop_before_log (__main__.RatioChecks.test_inherited_monitor_cutoff_gap_counter_and_stop_before_log) ... ok
+test_initial_mismatch_bad_ratio_and_journal_failure_never_write (__main__.RatioChecks.test_initial_mismatch_bad_ratio_and_journal_failure_never_write) ... ok
+test_narrow_real_adapter_and_partial_write_rollback (__main__.RatioChecks.test_narrow_real_adapter_and_partial_write_rollback) ... ok
+test_real_benign_child_mask_and_owned_cleanup (__main__.RatioChecks.test_real_benign_child_mask_and_owned_cleanup) ... ok
+test_real_entrypoint_fake_success_failure_and_final_readback (__main__.RatioChecks.test_real_entrypoint_fake_success_failure_and_final_readback) ... ok
+test_restore_disable_failure_and_ignored_write_fail_closed (__main__.RatioChecks.test_restore_disable_failure_and_ignored_write_fail_closed) ... ok
+test_sequence_control_gate_and_restoration (__main__.RatioChecks.test_sequence_control_gate_and_restoration) ... ok
+test_signals_during_workload_and_rollback_restore_before_propagation (__main__.RatioChecks.test_signals_during_workload_and_rollback_restore_before_propagation) ... ok
+test_worker_hashes_gate_every_spawn_and_fixed_scalar (__main__.RatioChecks.test_worker_hashes_gate_every_spawn_and_fixed_scalar) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.246s
+
+OK

@@ -7,7 +7,7 @@ cd "$repo" || exit 2
 
 hash_gate() {
   /usr/bin/sha256sum -c - <<'HASHES'
-a6627bb297ce371af6bece808e4e7b3a2f0c48a82df551899dceca6a7df9f24d  scripts/ucode38_two_cpu_probe.py
+4c283c633ada998644e68270c0f12f4d496578acd3d980378dd673042e9bb406  scripts/ucode38_two_cpu_probe.py
 c26a0633add9f98e9bfb58caccbf1677db62b358955b759d7967c930c675ae20  scripts/controlled_turbo.py
 7597dcf9016aeb670ae5180d3484d17dba3062c857a22aed428bcba1fe6cd961  scripts/ucode38_ratio_probe.py
 4025d8d3c2563d719032b5215d25fe1b9d1754fdf9332cb8c0ca255baf326867  scripts/diagnostic_probe.py

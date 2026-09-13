@@ -182,5 +182,31 @@ class Checks(unittest.TestCase):
             self.assertEqual(order, ['execute', 'affinity'])
 
 
+    def test_reduced_identity_uses_online_counts_without_weakening_identity(self):
+        # SYNTHETIC fixture derived from Linux proc.c/remove_siblinginfo,
+        # not represented as a captured hardware response.
+        identity = {'topology': {0: 0, 2: 2}, 'cmdline': 'synthetic boot', 'boot_id': 'synthetic-id'}
+        original = [dict(processor=str(cpu), vendor_id='GenuineIntel',
+                        **{'cpu family': '6', 'model': '79', 'stepping': '1',
+                           'physical id': '0', 'cpu cores': '2', 'siblings': '2',
+                           'core id': str(cpu), 'model name': 'Intel(R) Xeon(R) CPU E5-2690 v4',
+                           'microcode': '0xb000038'}) for cpu in (0, 2)]
+        def run(records):
+            cpuinfo = '\n\n'.join('\n'.join(f'{k}: {v}' for k, v in r.items()) for r in records)
+            text = {str(p.SYS/'online'): '0,2', '/proc/cpuinfo': cpuinfo,
+                    '/proc/cmdline': identity['cmdline'],
+                    '/proc/sys/kernel/random/boot_id': identity['boot_id']}
+            with mock.patch.object(Path, 'read_text', autospec=True,
+                                   side_effect=lambda path, *a, **k: text[str(path)]):
+                return p.reduced_identity(identity)
+        self.assertEqual(run(original), {0: 0, 2: 2})
+        for field, wrong in (('cpu cores', '14'), ('siblings', '28'),
+                             ('model', '78'), ('microcode', '0xb000040'),
+                             ('core id', '3'), ('physical id', '1')):
+            bad = copy.deepcopy(original)
+            bad[0][field] = wrong
+            with self.subTest(field=field), self.assertRaises(h.Abort):
+                run(bad)
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

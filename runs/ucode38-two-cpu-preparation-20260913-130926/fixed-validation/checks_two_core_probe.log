@@ -1,0 +1,8 @@
+test_dry_run_and_authorization_never_touch_hardware (__main__.HotplugTests.test_dry_run_and_authorization_never_touch_hardware) ... ok
+test_entry_point_and_abort_restore_use_real_signatures_without_hardware (__main__.HotplugTests.test_entry_point_and_abort_restore_use_real_signatures_without_hardware) ... ok
+test_full_and_partial_windows_restore_every_cpu_and_setting (__main__.HotplugTests.test_full_and_partial_windows_restore_every_cpu_and_setting) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.120s
+
+OK

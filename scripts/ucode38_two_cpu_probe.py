@@ -190,12 +190,17 @@ def reduced_identity(full_identity):
                 for k, v in [line.split(':', 1)]}
                for block in Path('/proc/cpuinfo').read_text().strip().split('\n\n')]
     topology = {}
+    # Linux proc.c reports online package siblings and booted_cores;
+    # remove_siblinginfo() reduces both during hotplug. They are not
+    # immutable physical SKU capacities in this reduced window.
     fixed = {'vendor_id': 'GenuineIntel', 'cpu family': '6', 'model': '79',
-             'stepping': '1', 'physical id': '0', 'cpu cores': '14', 'siblings': '28'}
+             'stepping': '1', 'physical id': '0', 'cpu cores': '2', 'siblings': '2'}
     try:
         for record in records:
-            if any(record[k] != value for k, value in fixed.items()):
-                raise h.Abort('Reduced CPU identity mismatch')
+            mismatch = {k: {'expected': value, 'observed': record.get(k)}
+                        for k, value in fixed.items() if record.get(k) != value}
+            if mismatch:
+                raise h.Abort(f'Reduced CPU identity mismatch: {mismatch!r}')
             if ('Xeon(R) CPU E5-2690 v4' not in record['model name'] or
                     int(record['microcode'], 16) != 0x0b000038):
                 raise h.Abort('Reduced window requires microcode 0x0b000038')
