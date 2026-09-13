@@ -1,0 +1,5 @@
+{"hardware_access": false, "note": "Invented fixture input 0x725, not a live response.", "synthetic_only": true}
+{"event": "mailbox_initial", "note": "Residual transport state, not capabilities", "raw": "0x0000000000000000", "synthetic": true}
+{"cpu": 2, "event": "mailbox_intent", "max_submissions": 1, "msr": "0x150", "note": "No restore or replay", "request": "0x8000000100000000", "synthetic": true}
+{"bit10_raw_flag": true, "bit8_ocinit_gate": true, "bit9_raw_flag": true, "completion_code": 0, "event": "mailbox_result", "interpretation": "Bit8 is the gate OcInit tests, not verified unlock; bits7:0 and flags9/10 retained without capability claims.", "payload_bits7_0_raw": 37, "raw_payload": "0x00000725", "raw_response": "0x0000000000000725", "responses": ["0x0000000000000725"], "submitted": true, "success": true, "synthetic": true}
+{"read_count": 2, "synthetic_only": true, "write_attempts": ["0x8000000100000000"]}

@@ -1,0 +1,15 @@
+{
+  "release": "A75",
+  "url": "https://github.com/LongSoft/UEFITool/releases/download/A75/UEFIExtract_NE_A75_x64_linux.zip",
+  "archive_sha256": "5ee05d0da0c235626de67959d6cd97767e0d7ac67d42c8839e5972e8c23fd5a5",
+  "github_asset_digest": "sha256:5ee05d0da0c235626de67959d6cd97767e0d7ac67d42c8839e5972e8c23fd5a5",
+  "binary_sha256": "f1b8d112838adcf741c43dbd87f3dc61f06996239e9801ae62cf46ea1cd2485a",
+  "flashrom": "flashrom v1.8.0 (git:v1.8.0) on Linux 7.2.3-arch1-2 (x86_64)\nflashrom is free software, get the source code at https://flashrom.org\n\n",
+  "ifrextractor": {
+    "release": "v1.6.1",
+    "url": "https://github.com/LongSoft/IFRExtractor-RS/releases/download/v1.6.1/ifrextractor_1.6.1_linux.zip",
+    "sha256": "5a18e253e560270387657d0165f317d7319cf6296cd5e58b1f13074557514c57",
+    "github_asset_digest_verified": true,
+    "binary_sha256": "0c26953bd3b30bf9e44f4cc1babcec6c938816ccd3637946586f33602caf2d83"
+  }
+}

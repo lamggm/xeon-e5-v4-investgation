@@ -1,0 +1,27 @@
+SYNTHETIC PREPARATION ONLY; no live GET01.
+Direct default CLI (without -B), exit=0
+{
+  "mode": "dry-run",
+  "hardware_access": false,
+  "cpu": 2,
+  "msr": "0x150",
+  "request": "0x8000000100000000",
+  "domain": 0,
+  "max_submissions": 1,
+  "max_response_reads": 2,
+  "restore_mailbox": false,
+  "preflight_read": true,
+  "requires_wrmsr": true,
+  "voltage_changes": false,
+  "set_or_fallback": false,
+  "authorization": "--execute requires --authorized-get01",
+  "shared_lock_must_already_exist": true,
+  "runtime_alarm_seconds": 60,
+  "decode_note": "Bit8 is the gate OcInit tests, not verified unlock; bits7:0 and flags9/10 are raw fields, not verified capabilities.",
+  "limitations": "The shared userspace lock cannot exclude firmware/kernel concurrency. WRMSR can produce kernel taint CPU_OUT_OF_SPEC. Two response reads bound polling, not blocked syscall duration; the 60s signal alarm cannot guarantee recovery from SIGKILL, hard hang, power loss or blocked kernel/filesystem I/O. No hardware watchdog. No mailbox rollback/replay, even after uncertain write completion. Successful synthetic tests are not live GET01 evidence."
+}
+
+Real entry point refusal under fail-closed hardware/file-mutation audit sandbox, exit=2
+usage: mailbox_get01.py [-h] [--dry-run | --execute] [--authorized-get01]
+                        [--journal JOURNAL]
+mailbox_get01.py: error: --execute requires --authorized-get01

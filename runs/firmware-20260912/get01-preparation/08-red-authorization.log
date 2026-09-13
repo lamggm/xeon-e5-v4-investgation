@@ -1,0 +1,24 @@
+SYNTHETIC ONLY; no hardware execution
+test_initial_busy_aborts_before_intent_or_submission (checks_mailbox_get01.MailboxTests.test_initial_busy_aborts_before_intent_or_submission) ... ok
+test_nonzero_completion_is_error_without_decoded_capabilities (checks_mailbox_get01.MailboxTests.test_nonzero_completion_is_error_without_decoded_capabilities) ... ok
+test_real_cli_default_dry_run_has_no_hardware_access (checks_mailbox_get01.MailboxTests.test_real_cli_default_dry_run_has_no_hardware_access) ... ok
+test_real_cli_no_authorization_refuses_before_any_side_effect (checks_mailbox_get01.MailboxTests.test_real_cli_no_authorization_refuses_before_any_side_effect) ... FAIL
+test_response_busy_is_bounded_to_two_reads_without_resubmit (checks_mailbox_get01.MailboxTests.test_response_busy_is_bounded_to_two_reads_without_resubmit) ... ok
+test_short_transport_io_fails_closed_without_retry (checks_mailbox_get01.MailboxTests.test_short_transport_io_fails_closed_without_retry) ... ok
+test_success_preserves_raw_payload_with_cautious_bit_names (checks_mailbox_get01.MailboxTests.test_success_preserves_raw_payload_with_cautious_bit_names) ... ok
+test_transport_only_exact_cpu2_msr150_get01_once (checks_mailbox_get01.MailboxTests.test_transport_only_exact_cpu2_msr150_get01_once) ... ok
+
+======================================================================
+FAIL: test_real_cli_no_authorization_refuses_before_any_side_effect (checks_mailbox_get01.MailboxTests.test_real_cli_no_authorization_refuses_before_any_side_effect)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_get01.py", line 167, in test_real_cli_no_authorization_refuses_before_any_side_effect
+    self.assertIn('--execute requires --authorized-get01', result.stderr)
+AssertionError: '--execute requires --authorized-get01' not found in 'usage: mailbox_get01.py [-h]\nmailbox_get01.py: error: unrecognized arguments: --execute\n'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.147s
+
+FAILED (failures=1)
+
+exit_code=1

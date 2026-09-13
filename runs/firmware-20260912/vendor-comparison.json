@@ -1,0 +1,13 @@
+{
+  "url": "http://www.angxunmb.com/web/userfiles/download/X99P4V8.2_005_H55_HM55_2025-2-19.rar",
+  "member": "X99 P4 V8.2_005_H55_HM55_2025-2-19/EFI/ROM/X99P4005.bin",
+  "archive_sha256": "59b3001906b96890adcffde4cd52fe86c09a83d4918b4685fbd1e75f14536b51",
+  "image_sha256": "e54037684767151b8af265a7ddd69c3502574bd4983f943b61dafca895ea4c67",
+  "image_bytes": 16777216,
+  "compared_vendor_tail_offset": 8388608,
+  "mapped_bytes": 8388608,
+  "different_bytes": 179624,
+  "difference_min": "0x1af2",
+  "difference_max": "0x3ffef",
+  "vendor_ifd_signature_at_0x10": "5aa5f00f"
+}

@@ -1,0 +1,9 @@
+SYNTHETIC TESTS ONLY; isolated process; real MSR/sysfs access denied.
+test_exact_request_bounded_reads_and_no_fallback_or_restore (__main__.MailboxTests.test_exact_request_bounded_reads_and_no_fallback_or_restore) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.008s
+
+OK
+
+exit_code=0

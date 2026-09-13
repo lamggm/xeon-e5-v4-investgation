@@ -1,0 +1,19 @@
+SYNTHETIC ONLY; no hardware execution
+test_initial_busy_aborts_before_intent_or_submission (checks_mailbox_get01.MailboxTests.test_initial_busy_aborts_before_intent_or_submission) ... FAIL
+test_real_cli_default_dry_run_has_no_hardware_access (checks_mailbox_get01.MailboxTests.test_real_cli_default_dry_run_has_no_hardware_access) ... ok
+test_success_preserves_raw_payload_with_cautious_bit_names (checks_mailbox_get01.MailboxTests.test_success_preserves_raw_payload_with_cautious_bit_names) ... ok
+
+======================================================================
+FAIL: test_initial_busy_aborts_before_intent_or_submission (checks_mailbox_get01.MailboxTests.test_initial_busy_aborts_before_intent_or_submission)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_get01.py", line 45, in test_initial_busy_aborts_before_intent_or_submission
+    self.assertFalse(result['success'])
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.054s
+
+FAILED (failures=1)
+
+exit_code=1

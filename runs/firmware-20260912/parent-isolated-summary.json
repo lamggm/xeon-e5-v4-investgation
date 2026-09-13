@@ -1,0 +1,52 @@
+{
+  "mode": "one interpreter per legacy test script",
+  "total_tests": 80,
+  "runs": [
+    {
+      "script": "checks_boundary_turbo.py",
+      "tests": 2,
+      "exit": 0
+    },
+    {
+      "script": "checks_controlled_safety.py",
+      "tests": 16,
+      "exit": 0
+    },
+    {
+      "script": "checks_controlled_turbo.py",
+      "tests": 6,
+      "exit": 0
+    },
+    {
+      "script": "checks_diagnostic_probe.py",
+      "tests": 4,
+      "exit": 0
+    },
+    {
+      "script": "checks_mailbox_get01.py",
+      "tests": 25,
+      "exit": 0
+    },
+    {
+      "script": "checks_mailbox_get1c.py",
+      "tests": 1,
+      "exit": 0
+    },
+    {
+      "script": "checks_stress38.py",
+      "tests": 22,
+      "exit": 0
+    },
+    {
+      "script": "checks_two_core_probe.py",
+      "tests": 3,
+      "exit": 0
+    },
+    {
+      "script": "checks_verified_worker.py",
+      "tests": 1,
+      "exit": 0
+    }
+  ],
+  "combined_discovery_note": "Pre-existing process-global legacy.h replacement: HEAD and current reproduce identical 5 failures/5 errors. Separate processes all pass."
+}

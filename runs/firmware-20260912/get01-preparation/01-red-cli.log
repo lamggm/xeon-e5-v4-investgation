@@ -1,0 +1,17 @@
+SYNTHETIC ONLY; no hardware execution
+test_real_cli_default_dry_run_has_no_hardware_access (checks_mailbox_get01.MailboxTests.test_real_cli_default_dry_run_has_no_hardware_access) ... FAIL
+
+======================================================================
+FAIL: test_real_cli_default_dry_run_has_no_hardware_access (checks_mailbox_get01.MailboxTests.test_real_cli_default_dry_run_has_no_hardware_access)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_get01.py", line 17, in test_real_cli_default_dry_run_has_no_hardware_access
+    self.assertTrue(SCRIPT.exists(), 'Missing strict GET01 CLI')
+AssertionError: False is not true : Missing strict GET01 CLI
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+exit_code=1

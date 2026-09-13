@@ -1,0 +1,54 @@
+{
+  "synthetic_only": true,
+  "runs": [
+    {
+      "script": "scripts/checks_boundary_turbo.py",
+      "tests_run": 2,
+      "exit_code": 0
+    },
+    {
+      "script": "scripts/checks_controlled_safety.py",
+      "tests_run": 16,
+      "exit_code": 0
+    },
+    {
+      "script": "scripts/checks_controlled_turbo.py",
+      "tests_run": 6,
+      "exit_code": 0
+    },
+    {
+      "script": "scripts/checks_diagnostic_probe.py",
+      "tests_run": 4,
+      "exit_code": 0
+    },
+    {
+      "script": "scripts/checks_mailbox_get01.py",
+      "tests_run": 25,
+      "exit_code": 0
+    },
+    {
+      "script": "scripts/checks_mailbox_get1c.py",
+      "tests_run": 1,
+      "exit_code": 0
+    },
+    {
+      "script": "scripts/checks_stress38.py",
+      "tests_run": 22,
+      "exit_code": 0
+    },
+    {
+      "script": "scripts/checks_two_core_probe.py",
+      "tests_run": 3,
+      "exit_code": 0
+    },
+    {
+      "script": "scripts/checks_verified_worker.py",
+      "tests_run": 1,
+      "exit_code": 0
+    }
+  ],
+  "total_tests": 80,
+  "failed_scripts": [],
+  "new_get01_tests": 25,
+  "existing_regression_tests": 55
+}

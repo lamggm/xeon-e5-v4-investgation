@@ -1,0 +1,16 @@
+{
+  "timestamp": 1789265530.4018927,
+  "user_response": "Autorizar somente GET 0x01, uma submiss\u00e3o",
+  "scope": {
+    "cpu": 2,
+    "msr": "0x150",
+    "request": "0x8000000100000000",
+    "domain": 0,
+    "maximum_submissions": 1,
+    "set": false,
+    "fallback": false,
+    "nvram_changes": false,
+    "reboot": false
+  },
+  "probe_sha256": "0459f720ed7861d4795a8ed44dc3111cde2a76f4dfcdeab2be5ff13d8cf6aece"
+}

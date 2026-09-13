@@ -1,0 +1,46 @@
+{
+  "vendor_descriptor_regions": {
+    "descriptor": {
+      "raw": "0x0",
+      "base": "0x0",
+      "limit": "0xfff",
+      "enabled": true
+    },
+    "bios": {
+      "raw": "0xfff0800",
+      "base": "0x800000",
+      "limit": "0xffffff",
+      "enabled": true
+    },
+    "me": {
+      "raw": "0x7ff0001",
+      "base": "0x1000",
+      "limit": "0x7fffff",
+      "enabled": true
+    },
+    "gbe": {
+      "raw": "0x7fff",
+      "base": "0x1fff000",
+      "limit": "0xfff",
+      "enabled": false
+    },
+    "platform_data": {
+      "raw": "0x7fff",
+      "base": "0x1fff000",
+      "limit": "0xfff",
+      "enabled": false
+    }
+  },
+  "mapped_is_vendor_bios_region_size": true,
+  "microcode_406f1": [
+    {
+      "offset": "0x6a5e20",
+      "signature": "0x406f1",
+      "revision": "0xb000038",
+      "date_bcd": "0x6182019",
+      "total_size": 30720,
+      "checksum_valid": true,
+      "sha256": "e3e4d916ffde5337c7d34b8bff227ea6623c2dfe288beab7f8381d2328a4144d"
+    }
+  ]
+}

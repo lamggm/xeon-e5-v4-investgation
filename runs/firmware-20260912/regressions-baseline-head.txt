@@ -1,0 +1,184 @@
+.........Authenticated root required for --execute
+..............E...EEEE.F.FFFF.......
+======================================================================
+ERROR: test_linux_sensor_deduplicates_package_and_validates_tjmax (checks_stress38.IOTests.test_linux_sensor_deduplicates_package_and_validates_tjmax)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/checks_stress38.py", line 226, in test_linux_sensor_deduplicates_package_and_validates_tjmax
+    sample = h.LinuxSensors(msr, topology, root).read()
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/controlled_turbo.py", line 162, in read
+    clipping = self.msr.read(0x690)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/checks_stress38.py", line 25, in read
+    return self.values[address]
+           ~~~~~~~~~~~^^^^^^^^^
+KeyError: 1680
+
+======================================================================
+ERROR: test_full_experiment_progression_and_failure_stops_later_phases (checks_stress38.RuntimeTests.test_full_experiment_progression_and_failure_stops_later_phases) (stage=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/checks_stress38.py", line 285, in test_full_experiment_progression_and_failure_stops_later_phases
+    run()
+    ~~~^^
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/checks_stress38.py", line 279, in run
+    h.run_experiment(msr, journal, monitor, pool, lambda: None, clock=lambda: clock[0], sleep=sleep)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/controlled_turbo.py", line 524, in run_experiment
+    phase('stock_before_1', 3)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/controlled_turbo.py", line 517, in phase
+    measured = evidence_reader(record)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/controlled_turbo.py", line 439, in <lambda>
+    evidence_reader = lambda phase: clock_evidence(pool.turbo_output.name, phase)
+                                                   ^^^^^^^^^^^^^^^^^
+AttributeError: 'Pool' object has no attribute 'turbo_output'
+
+======================================================================
+ERROR: test_full_experiment_progression_and_failure_stops_later_phases (checks_stress38.RuntimeTests.test_full_experiment_progression_and_failure_stops_later_phases) (stage='stock_1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/checks_stress38.py", line 282, in test_full_experiment_progression_and_failure_stops_later_phases
+    run()
+    ~~~^^
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/checks_stress38.py", line 279, in run
+    h.run_experiment(msr, journal, monitor, pool, lambda: None, clock=lambda: clock[0], sleep=sleep)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/controlled_turbo.py", line 524, in run_experiment
+    phase('stock_before_1', 3)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/controlled_turbo.py", line 517, in phase
+    measured = evidence_reader(record)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/controlled_turbo.py", line 439, in <lambda>
+    evidence_reader = lambda phase: clock_evidence(pool.turbo_output.name, phase)
+                                                   ^^^^^^^^^^^^^^^^^
+AttributeError: 'Pool' object has no attribute 'turbo_output'
+
+======================================================================
+ERROR: test_full_experiment_progression_and_failure_stops_later_phases (checks_stress38.RuntimeTests.test_full_experiment_progression_and_failure_stops_later_phases) (stage='override38_1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/checks_stress38.py", line 282, in test_full_experiment_progression_and_failure_stops_later_phases
+    run()
+    ~~~^^
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/checks_stress38.py", line 279, in run
+    h.run_experiment(msr, journal, monitor, pool, lambda: None, clock=lambda: clock[0], sleep=sleep)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/controlled_turbo.py", line 524, in run_experiment
+    phase('stock_before_1', 3)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/controlled_turbo.py", line 517, in phase
+    measured = evidence_reader(record)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/controlled_turbo.py", line 439, in <lambda>
+    evidence_reader = lambda phase: clock_evidence(pool.turbo_output.name, phase)
+                                                   ^^^^^^^^^^^^^^^^^
+AttributeError: 'Pool' object has no attribute 'turbo_output'
+
+======================================================================
+ERROR: test_full_experiment_progression_and_failure_stops_later_phases (checks_stress38.RuntimeTests.test_full_experiment_progression_and_failure_stops_later_phases) (stage='thermal')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/checks_stress38.py", line 282, in test_full_experiment_progression_and_failure_stops_later_phases
+    run()
+    ~~~^^
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/checks_stress38.py", line 279, in run
+    h.run_experiment(msr, journal, monitor, pool, lambda: None, clock=lambda: clock[0], sleep=sleep)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/controlled_turbo.py", line 524, in run_experiment
+    phase('stock_before_1', 3)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/controlled_turbo.py", line 517, in phase
+    measured = evidence_reader(record)
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/controlled_turbo.py", line 439, in <lambda>
+    evidence_reader = lambda phase: clock_evidence(pool.turbo_output.name, phase)
+                                                   ^^^^^^^^^^^^^^^^^
+AttributeError: 'Pool' object has no attribute 'turbo_output'
+
+======================================================================
+FAIL: test_accepted_override_then_ordered_restore (checks_stress38.TransactionTests.test_accepted_override_then_ordered_restore)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/checks_stress38.py", line 44, in test_accepted_override_then_ordered_restore
+    self.assertEqual(seen[0][0x1AD], 0x2020202020212326)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2748926567846913574 != 2314885530818519846
+
+======================================================================
+FAIL: test_failures_restore_without_activation_retry (checks_stress38.TransactionTests.test_failures_restore_without_activation_retry) (mode='ignored')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/checks_stress38.py", line 72, in test_failures_restore_without_activation_retry
+    self.assert_restored(msr)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/checks_stress38.py", line 39, in assert_restored
+    self.assertEqual(msr.writes[-2:], [(0x1AC, 0), (0x1AD, ORIGINAL[0x1AD])])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [(429, 2314885530818519843), (430, 2314885530818453536)] != [(428, 0), (429, 2314885530818519843)]
+
+First differing element 0:
+(429, 2314885530818519843)
+(428, 0)
+
+- [(429, 2314885530818519843), (430, 2314885530818453536)]
++ [(428, 0), (429, 2314885530818519843)]
+
+======================================================================
+FAIL: test_failures_restore_without_activation_retry (checks_stress38.TransactionTests.test_failures_restore_without_activation_retry) (mode='writeerror')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/checks_stress38.py", line 72, in test_failures_restore_without_activation_retry
+    self.assert_restored(msr)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/checks_stress38.py", line 39, in assert_restored
+    self.assertEqual(msr.writes[-2:], [(0x1AC, 0), (0x1AD, ORIGINAL[0x1AD])])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [(429, 2314885530818519843), (430, 2314885530818453536)] != [(428, 0), (429, 2314885530818519843)]
+
+First differing element 0:
+(429, 2314885530818519843)
+(428, 0)
+
+- [(429, 2314885530818519843), (430, 2314885530818453536)]
++ [(428, 0), (429, 2314885530818519843)]
+
+======================================================================
+FAIL: test_failures_restore_without_activation_retry (checks_stress38.TransactionTests.test_failures_restore_without_activation_retry) (mode='activationerror')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/checks_stress38.py", line 72, in test_failures_restore_without_activation_retry
+    self.assert_restored(msr)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/checks_stress38.py", line 39, in assert_restored
+    self.assertEqual(msr.writes[-2:], [(0x1AC, 0), (0x1AD, ORIGINAL[0x1AD])])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [(429, 2314885530818519843), (430, 2314885530818453536)] != [(428, 0), (429, 2314885530818519843)]
+
+First differing element 0:
+(429, 2314885530818519843)
+(428, 0)
+
+- [(429, 2314885530818519843), (430, 2314885530818453536)]
++ [(428, 0), (429, 2314885530818519843)]
+
+======================================================================
+FAIL: test_failures_restore_without_activation_retry (checks_stress38.TransactionTests.test_failures_restore_without_activation_retry) (mode='workloadexception')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/checks_stress38.py", line 72, in test_failures_restore_without_activation_retry
+    self.assert_restored(msr)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/lamggm/Projects/xeon-unlock-investigation/private/regression-baseline/scripts/checks_stress38.py", line 39, in assert_restored
+    self.assertEqual(msr.writes[-2:], [(0x1AC, 0), (0x1AD, ORIGINAL[0x1AD])])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [(429, 2314885530818519843), (430, 2314885530818453536)] != [(428, 0), (429, 2314885530818519843)]
+
+First differing element 0:
+(429, 2314885530818519843)
+(428, 0)
+
+- [(429, 2314885530818519843), (430, 2314885530818453536)]
++ [(428, 0), (429, 2314885530818519843)]
+
+----------------------------------------------------------------------
+Ran 39 tests in 0.390s
+
+FAILED (failures=5, errors=5)

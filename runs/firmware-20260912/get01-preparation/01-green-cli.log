@@ -1,0 +1,9 @@
+SYNTHETIC ONLY; no hardware execution
+test_real_cli_default_dry_run_has_no_hardware_access (checks_mailbox_get01.MailboxTests.test_real_cli_default_dry_run_has_no_hardware_access) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.057s
+
+OK
+
+exit_code=0

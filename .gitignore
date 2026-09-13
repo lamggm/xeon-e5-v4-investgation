@@ -3,3 +3,5 @@ __pycache__/
 .pytest_cache/
 .env
 .env.*
+# Local tools and potentially sensitive firmware/NVRAM dumps: never commit.
+private/

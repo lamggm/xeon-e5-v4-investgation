@@ -1,0 +1,92 @@
+{
+  "synthetic_only": true,
+  "hardware_get01_executed": false,
+  "git_commit_created": false,
+  "new_files": {
+    "scripts/mailbox_get01.py": {
+      "sha256": "0459f720ed7861d4795a8ed44dc3111cde2a76f4dfcdeab2be5ff13d8cf6aece",
+      "syntax": "pass",
+      "trailing_whitespace": false
+    },
+    "scripts/checks_mailbox_get01.py": {
+      "sha256": "a61ca960bba18f63424877e4ca378370180184b7d70d2c972264b6a9f9d973fb",
+      "syntax": "pass",
+      "trailing_whitespace": false
+    }
+  },
+  "old_probe_verification": {
+    "scripts/mailbox_get1c.py": {
+      "unchanged_from_HEAD": true,
+      "sha256": "29d910a7533a6cda016a05613c5df444a3984fc5c70a47cdbbed01a7b07aaa38"
+    },
+    "scripts/checks_mailbox_get1c.py": {
+      "unchanged_from_HEAD": true,
+      "sha256": "7c38b0202eb7b0034e09508076628053a355538a9d1a4ee29a43394d36e0804a"
+    },
+    "scripts/controlled_turbo.py": {
+      "unchanged_from_HEAD": true,
+      "sha256": "7ae67816be04a185117867a0e0bf3e68604d9d828dfda84582b97420f847edaa"
+    }
+  },
+  "tests": {
+    "synthetic_only": true,
+    "runs": [
+      {
+        "script": "scripts/checks_boundary_turbo.py",
+        "tests_run": 2,
+        "exit_code": 0
+      },
+      {
+        "script": "scripts/checks_controlled_safety.py",
+        "tests_run": 16,
+        "exit_code": 0
+      },
+      {
+        "script": "scripts/checks_controlled_turbo.py",
+        "tests_run": 6,
+        "exit_code": 0
+      },
+      {
+        "script": "scripts/checks_diagnostic_probe.py",
+        "tests_run": 4,
+        "exit_code": 0
+      },
+      {
+        "script": "scripts/checks_mailbox_get01.py",
+        "tests_run": 25,
+        "exit_code": 0
+      },
+      {
+        "script": "scripts/checks_mailbox_get1c.py",
+        "tests_run": 1,
+        "exit_code": 0
+      },
+      {
+        "script": "scripts/checks_stress38.py",
+        "tests_run": 22,
+        "exit_code": 0
+      },
+      {
+        "script": "scripts/checks_two_core_probe.py",
+        "tests_run": 3,
+        "exit_code": 0
+      },
+      {
+        "script": "scripts/checks_verified_worker.py",
+        "tests_run": 1,
+        "exit_code": 0
+      }
+    ],
+    "total_tests": 80,
+    "failed_scripts": [],
+    "new_get01_tests": 25,
+    "existing_regression_tests": 55
+  },
+  "limits": [
+    "Live GET01 remains separately unauthorized and untested.",
+    "Existing shared lock must already exist; this script never creates it.",
+    "Two response reads plus inherited60s alarm are not a guarantee against blocked I/O/hangs/SIGKILL.",
+    "Shared userspace flock cannot exclude firmware/kernel concurrency.",
+    "First combined-discovery run had5 failures/5 errors due to checks_controlled_safety global legacy.h replacement; documented separate-process rerun passed all80 tests."
+  ]
+}

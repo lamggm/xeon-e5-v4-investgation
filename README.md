@@ -72,6 +72,14 @@ Pico57°C, candidato36× com22,71–25,83W, sem indicação atual dos limites t�
 
 A única consulta mailbox tentada foi GET0x1C da CPU2, com fonte Linux validada: completion31/0x1f, sem ratio válido. Nenhum SET ou fallback. A hipótese seguinte de contagem de núcleos foi depois testada na janela autorizada descrita acima. BCLK segue condicionado à identificação do PLL.
 
+## Avanço de firmware — rota OC da própria BIOS
+
+[Análise e evidências](runs/firmware-20260912/REPORT.md): duas leituras idênticas da região BIOS real de 8 MiB, sem programador flashrom ou alteração de proteção. O código fora do volume NVAR é idêntico à região BIOS da referência V8.2/005/2025-02-19. **Não é backup completo da SPI**: ME/descritor locais não foram obtidos.
+
+O IFR contém menu OC suprimido por constante; `OcInit` usa uma rota distinta de `0x1AC`: campo `IntelSetup[0x1640]` → mailbox `0x150/0x11`, domínio 0. A configuração persistida tem `IntelSetup[0x161E]=0`, e o código exige também bit 8 de uma resposta válida ao GET `0x01`. Menu existente e faixa de UI até 80 não demonstram multiplicador desbloqueado. Habilitar o menu inteiro pode tocar tensão/SMBus/straps/reset e não é um teste autorizado.
+
+O microcódigo `0x0B000038` foi encontrado e teve checksum validado no firmware; o log confirma atualização Linux para `0x0B000040`. Retirar apenas o patch Linux não deixa a CPU sem microcódigo carregado pelo firmware.
+
 ## Reprodução sem hardware
 
 ```sh

@@ -1,0 +1,18 @@
+SYNTHETIC ONLY; no hardware execution
+test_real_cli_default_dry_run_has_no_hardware_access (checks_mailbox_get01.MailboxTests.test_real_cli_default_dry_run_has_no_hardware_access) ... ok
+test_success_preserves_raw_payload_with_cautious_bit_names (checks_mailbox_get01.MailboxTests.test_success_preserves_raw_payload_with_cautious_bit_names) ... FAIL
+
+======================================================================
+FAIL: test_success_preserves_raw_payload_with_cautious_bit_names (checks_mailbox_get01.MailboxTests.test_success_preserves_raw_payload_with_cautious_bit_names)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lamggm/Projects/xeon-unlock-investigation/scripts/checks_mailbox_get01.py", line 43, in test_success_preserves_raw_payload_with_cautious_bit_names
+    self.assertTrue(callable(getattr(m, 'query', None)), 'Missing bounded query')
+AssertionError: False is not true : Missing bounded query
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.059s
+
+FAILED (failures=1)
+
+exit_code=1

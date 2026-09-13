@@ -1,0 +1,212 @@
+{
+  "chain_nodes": 23,
+  "chain": [
+    {
+      "offset": 7104,
+      "directory": "7 IntelSetup",
+      "next_delta": 6288,
+      "attributes": 130
+    },
+    {
+      "offset": 13392,
+      "directory": "12 IntelSetup",
+      "next_delta": 6101,
+      "attributes": 136
+    },
+    {
+      "offset": 19493,
+      "directory": "13 IntelSetup",
+      "next_delta": 13483,
+      "attributes": 136
+    },
+    {
+      "offset": 32976,
+      "directory": "50 IntelSetup",
+      "next_delta": 6163,
+      "attributes": 136
+    },
+    {
+      "offset": 39139,
+      "directory": "54 IntelSetup",
+      "next_delta": 6115,
+      "attributes": 136
+    },
+    {
+      "offset": 45254,
+      "directory": "56 IntelSetup",
+      "next_delta": 7273,
+      "attributes": 136
+    },
+    {
+      "offset": 52527,
+      "directory": "77 IntelSetup",
+      "next_delta": 6115,
+      "attributes": 136
+    },
+    {
+      "offset": 58642,
+      "directory": "79 IntelSetup",
+      "next_delta": 6101,
+      "attributes": 136
+    },
+    {
+      "offset": 64743,
+      "directory": "80 IntelSetup",
+      "next_delta": 6949,
+      "attributes": 136
+    },
+    {
+      "offset": 71692,
+      "directory": "95 IntelSetup",
+      "next_delta": 6115,
+      "attributes": 136
+    },
+    {
+      "offset": 77807,
+      "directory": "97 IntelSetup",
+      "next_delta": 6101,
+      "attributes": 136
+    },
+    {
+      "offset": 83908,
+      "directory": "98 IntelSetup",
+      "next_delta": 6253,
+      "attributes": 136
+    },
+    {
+      "offset": 90161,
+      "directory": "103 IntelSetup",
+      "next_delta": 6101,
+      "attributes": 136
+    },
+    {
+      "offset": 96262,
+      "directory": "104 IntelSetup",
+      "next_delta": 6101,
+      "attributes": 136
+    },
+    {
+      "offset": 102363,
+      "directory": "105 IntelSetup",
+      "next_delta": 6208,
+      "attributes": 136
+    },
+    {
+      "offset": 108571,
+      "directory": "109 IntelSetup",
+      "next_delta": 6115,
+      "attributes": 136
+    },
+    {
+      "offset": 114686,
+      "directory": "111 IntelSetup",
+      "next_delta": 8833,
+      "attributes": 136
+    },
+    {
+      "offset": 123519,
+      "directory": "166 IntelSetup",
+      "next_delta": 6293,
+      "attributes": 136
+    },
+    {
+      "offset": 129812,
+      "directory": "172 IntelSetup",
+      "next_delta": 13144,
+      "attributes": 136
+    },
+    {
+      "offset": 142956,
+      "directory": "374 IntelSetup",
+      "next_delta": 6115,
+      "attributes": 136
+    },
+    {
+      "offset": 149071,
+      "directory": "376 IntelSetup",
+      "next_delta": 6101,
+      "attributes": 136
+    },
+    {
+      "offset": 155172,
+      "directory": "377 IntelSetup",
+      "next_delta": 28036,
+      "attributes": 136
+    },
+    {
+      "offset": 183208,
+      "directory": "1018 IntelSetup",
+      "next_delta": 16777215,
+      "attributes": 136
+    }
+  ],
+  "terminal": "1018 IntelSetup",
+  "size": 6091,
+  "fields": {
+    "oc_enable": {
+      "offset": "0x161e",
+      "width": 1,
+      "value": 0
+    },
+    "core_max_oc_ratio": {
+      "offset": "0x1640",
+      "width": 1,
+      "value": 0
+    },
+    "core_voltage_mode": {
+      "offset": "0x1641",
+      "width": 1,
+      "value": 0
+    },
+    "core_override_voltage": {
+      "offset": "0x1642",
+      "width": 2,
+      "value": 0
+    },
+    "core_voltage_offset": {
+      "offset": "0x1644",
+      "width": 2,
+      "value": 0
+    },
+    "core_extra_turbo_voltage": {
+      "offset": "0x1647",
+      "width": 2,
+      "value": 0
+    },
+    "clr_max_oc_ratio": {
+      "offset": "0x167b",
+      "width": 1,
+      "value": 0
+    },
+    "filter_pll": {
+      "offset": "0x161d",
+      "width": 1,
+      "value": 0
+    },
+    "adjust_pll": {
+      "offset": "0x17a0",
+      "width": 1,
+      "value": 0
+    },
+    "pll_word": {
+      "offset": "0x17a1",
+      "width": 4,
+      "value": 0
+    },
+    "clr_min_ratio": {
+      "offset": "0x17a7",
+      "width": 1,
+      "value": 12
+    },
+    "cpu_ratio_limit": {
+      "offset": "0x160e",
+      "width": 2,
+      "value": 2
+    },
+    "turbo_mode": {
+      "offset": "0x2ea",
+      "width": 1,
+      "value": 1
+    }
+  }
+}

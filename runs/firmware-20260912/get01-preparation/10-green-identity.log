@@ -1,0 +1,18 @@
+SYNTHETIC ONLY; no hardware execution
+test_execute_preflight_refuses_missing_journal_or_nonroot_before_io (checks_mailbox_get01.MailboxTests.test_execute_preflight_refuses_missing_journal_or_nonroot_before_io) ... ok
+test_host_identity_checks_reviewed_cpu_topology_and_board_bios (checks_mailbox_get01.MailboxTests.test_host_identity_checks_reviewed_cpu_topology_and_board_bios) ... ok
+test_initial_busy_aborts_before_intent_or_submission (checks_mailbox_get01.MailboxTests.test_initial_busy_aborts_before_intent_or_submission) ... ok
+test_nonzero_completion_is_error_without_decoded_capabilities (checks_mailbox_get01.MailboxTests.test_nonzero_completion_is_error_without_decoded_capabilities) ... ok
+test_real_cli_default_dry_run_has_no_hardware_access (checks_mailbox_get01.MailboxTests.test_real_cli_default_dry_run_has_no_hardware_access) ... ok
+test_real_cli_no_authorization_refuses_before_any_side_effect (checks_mailbox_get01.MailboxTests.test_real_cli_no_authorization_refuses_before_any_side_effect) ... ok
+test_response_busy_is_bounded_to_two_reads_without_resubmit (checks_mailbox_get01.MailboxTests.test_response_busy_is_bounded_to_two_reads_without_resubmit) ... ok
+test_short_transport_io_fails_closed_without_retry (checks_mailbox_get01.MailboxTests.test_short_transport_io_fails_closed_without_retry) ... ok
+test_success_preserves_raw_payload_with_cautious_bit_names (checks_mailbox_get01.MailboxTests.test_success_preserves_raw_payload_with_cautious_bit_names) ... ok
+test_transport_only_exact_cpu2_msr150_get01_once (checks_mailbox_get01.MailboxTests.test_transport_only_exact_cpu2_msr150_get01_once) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.220s
+
+OK
+
+exit_code=0
