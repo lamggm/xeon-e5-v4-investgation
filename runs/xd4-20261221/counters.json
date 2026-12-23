@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-21",
+  "build": "26200",
+  "hypervisor": true,
+  "packages": 1,
+  "processor": "Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz",
+  "signature": "000406F1",
+  "cores": 14,
+  "threads": 28,
+  "microcode_windows": [
+    {
+      "Name": "0x0B000038",
+      "Count": 28
+    }
+  ],
+  "board": "INTEL X99-XD4 V2.0",
+  "bios": "American Megatrends Inc. 5.11 2025-05-06",
+  "lpc_smbus": [
+    "8086:8D22",
+    "8086:8D44"
+  ],
+  "wmi_max_mhz": 1901,
+  "registry_mhz": 2394,
+  "core_masks": [
+    3,
+    12,
+    48,
+    192,
+    768,
+    3072,
+    12288,
+    49152,
+    196608,
+    786432,
+    3145728,
+    12582912,
+    50331648,
+    201326592
+  ],
+  "counter_window": {
+    "busy_before_pct": 20,
+    "row": {
+      "Cpu": 2,
+      "StartTicks": 0,
+      "EndTicks": 20741251,
+      "TicksPerSecond": 10000000,
+      "Operations": 1920000000,
+      "Result": "fa572f11bf958005"
+    },
+    "points": [
+      {
+        "start": 3616299,
+        "end": 4275715,
+        "performance": 510508949064,
+        "performance_base": 280913446,
+        "actual": 9704771631570,
+        "actual_base": 280911921,
+        "reported_mhz": 1901
+      },
+      {
+        "start": 8127918,
+        "end": 9008016,
+        "performance": 510543154833,
+        "performance_base": 281203346,
+        "actual": 9705420773646,
+        "actual_base": 281201290,
+        "reported_mhz": 1901
+      },
+      {
+        "start": 12840671,
+        "end": 13700391,
+        "performance": 510578012174,
+        "performance_base": 281499788,
+        "actual": 9706084056013,
+        "actual_base": 281498133,
+        "reported_mhz": 1901
+      },
+      {
+        "start": 17560674,
+        "end": 18311352,
+        "performance": 510612498787,
+        "performance_base": 281790261,
+        "actual": 9706740901583,
+        "actual_base": 281789058,
+        "reported_mhz": 1901
+      }
+    ]
+  }
+}

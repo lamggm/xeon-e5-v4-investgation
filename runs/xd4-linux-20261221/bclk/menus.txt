@@ -1,0 +1,42 @@
+Referências aos formulários na imagem local
+0x16d3c IntelRCSetup > OverClocking Feature 0x3f0
+    0x16d2c suprimir se Q0x13fc==0
+    0x16d34 cinza se Q0x13fb==1
+0x16d85 IntelRCSetup > Server ME Debug Configuration 0x11
+    0x16d7d cinza se Q0x13fb==1
+0x3b170 Server ME Debug Configuration > Server ME General Configuration 0x12
+0x3b233 Server ME General Configuration > Override ICC Clock Enables 0x15
+0x3b24e Server ME General Configuration > Override ICC Spread Spectrum Configuration 0x16
+    0x3b242 suprimir se NOT (Q0xd12==1)
+Perguntas, primeiro valor armazenado do boot corrente, condições locais
+Q0xd12 0x3abdc Me FW Image Re-Flash store=1 offset=0x1334 valor=1
+    0x3abd8 suprimir se TRUE
+Q0x13fb 0x49867 (sem título) store=3 offset=0x0 valor=sem leitura
+Q0x13fc 0x4987a (sem título) store=1 offset=0x163d valor=0
+Q0xd3d 0x3b2f1 HECI-1 Enable store=1 offset=0x12d4 valor=2
+    0x3b25f suprimir se TRUE
+Q0xd3e 0x3b319 HECI-2 Enable store=1 offset=0x12d5 valor=2
+    0x3b25f suprimir se TRUE
+Q0xd4c 0x3b526 Override ICC Clock Enables store=1 offset=0x12eb valor=0
+Q0x13ec 0x4974a (sem título) store=1 offset=0x1311 valor=0
+Q0x13ed 0x4975d (sem título) store=1 offset=0x130d valor=0
+Q0x13ef 0x49783 (sem título) store=1 offset=0x1307 valor=0
+Q0x13f0 0x49796 (sem título) store=1 offset=0x1304 valor=0
+Q0x10b1 0x3b6c2     Clock Frequency store=1 offset=0x12f9 valor=0
+    0x3b542 cinza se Q0xd4c==0
+    0x3b54a suprimir se NOT (Q0xd12==2)
+    0x3b681 cinza se Q0x13ec==0
+    0x3b689 suprimir se Q0x13f0==0
+    0x3b6ba suprimir se Q0x13ef==0
+Q0x10b5 0x3b719     DMI/PEG Ratio store=1 offset=0x1301 valor=0
+    0x3b542 cinza se Q0xd4c==0
+    0x3b54a suprimir se NOT (Q0xd12==2)
+    0x3b681 cinza se Q0x13ec==0
+    0x3b689 suprimir se Q0x13f0==0
+    0x3b711 suprimir se Q0x13ed==0
+Q0xd6a 0x3b9a9 Override ICC Spread Spectrum Configuration store=1 offset=0x132b valor=2
+Q0xd6e 0x3ba7e   SSC3 mode store=1 offset=0x132f valor=5
+    0x3b9ca cinza se (Q0xd6a==0 OR Q0xd6a==2)
+Q0xe3f 0x3d971 OverClocking Feature store=1 offset=0x163f valor=0
+Q0xe40 0x3d99a Filter Pll store=1 offset=0x163e valor=0
+    0x3d992 suprimir se Q0xe3f==0

@@ -1,0 +1,5 @@
+XD4-14-REAL-2
+rtc 2026 12 21 15 44 14
+mp 28 28
+processor 0 0 3 0 0 0
+final 0 0

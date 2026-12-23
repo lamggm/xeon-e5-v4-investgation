@@ -1,0 +1,32 @@
+; Assembly listing for method BdwSample:Chain(ulong,ulong,int):ulong (FullOpts)
+; Emitting BLENDED_CODE for generic X64 + VEX on Windows
+; FullOpts code
+; optimized code
+; optimized using Synthesized PGO
+; rsp based frame
+; fully interruptible
+; with Synthesized PGO: fgCalledCount is 100
+; No PGO data
+G_M000_IG01:                ;; offset=0x0000
+G_M000_IG02:                ;; offset=0x0000
+       xor      eax, eax
+       test     r8d, r8d
+       jle      SHORT G_M000_IG04
+       align    [0 bytes for IG03]
+G_M000_IG03:                ;; offset=0x0007
+       imul     rcx, rdx
+       imul     rcx, rdx
+       imul     rcx, rdx
+       imul     rcx, rdx
+       imul     rcx, rdx
+       imul     rcx, rdx
+       imul     rcx, rdx
+       imul     rcx, rdx
+       add      eax, 8
+       cmp      eax, r8d
+       jl       SHORT G_M000_IG03
+G_M000_IG04:                ;; offset=0x002F
+       mov      rax, rcx
+G_M000_IG05:                ;; offset=0x0032
+       ret
+; Total bytes of code 51

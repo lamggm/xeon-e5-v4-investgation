@@ -1,0 +1,444 @@
+{
+  "date": "2026-12-21",
+  "build": "26200",
+  "hypervisor": true,
+  "packages": 1,
+  "processor": "Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz",
+  "signature": "000406F1",
+  "cores": 14,
+  "threads": 28,
+  "microcode_windows": [
+    {
+      "Name": "0x0B000038",
+      "Count": 28
+    }
+  ],
+  "board": "INTEL X99-XD4 V2.0",
+  "bios": "American Megatrends Inc. 5.11 2025-05-06",
+  "lpc_smbus": [
+    "8086:8D22",
+    "8086:8D44"
+  ],
+  "wmi_max_mhz": 1901,
+  "registry_mhz": 2394,
+  "core_masks": [
+    3,
+    12,
+    48,
+    192,
+    768,
+    3072,
+    12288,
+    49152,
+    196608,
+    786432,
+    3145728,
+    12582912,
+    50331648,
+    201326592
+  ],
+  "rounds": [
+    {
+      "workers": 1,
+      "trial": 1,
+      "busy_before_pct": 20,
+      "rows": [
+        {
+          "Cpu": 2,
+          "StartTicks": 0,
+          "EndTicks": 1036574,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "623fda68b52de005"
+        }
+      ]
+    },
+    {
+      "workers": 1,
+      "trial": 2,
+      "busy_before_pct": 24,
+      "rows": [
+        {
+          "Cpu": 2,
+          "StartTicks": 0,
+          "EndTicks": 1040506,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "623fda68b52de005"
+        }
+      ]
+    },
+    {
+      "workers": 1,
+      "trial": 3,
+      "busy_before_pct": 25,
+      "rows": [
+        {
+          "Cpu": 2,
+          "StartTicks": 0,
+          "EndTicks": 1039960,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "623fda68b52de005"
+        }
+      ]
+    },
+    {
+      "workers": 14,
+      "trial": 1,
+      "busy_before_pct": 23,
+      "rows": [
+        {
+          "Cpu": 0,
+          "StartTicks": 359,
+          "EndTicks": 1074370,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "7a0cc548243c6001"
+        },
+        {
+          "Cpu": 2,
+          "StartTicks": 1186,
+          "EndTicks": 1046868,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "623fda68b52de005"
+        },
+        {
+          "Cpu": 4,
+          "StartTicks": 924,
+          "EndTicks": 1108858,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "4a72ef89461f6009"
+        },
+        {
+          "Cpu": 6,
+          "StartTicks": 17614,
+          "EndTicks": 1062659,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "32a604a9d710e00d"
+        },
+        {
+          "Cpu": 8,
+          "StartTicks": 8138,
+          "EndTicks": 1084562,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "1ad919ca68026011"
+        },
+        {
+          "Cpu": 10,
+          "StartTicks": 651,
+          "EndTicks": 1045935,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "030c2eeaf8f3e015"
+        },
+        {
+          "Cpu": 12,
+          "StartTicks": 1917,
+          "EndTicks": 1053521,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "eb3f440b89e56019"
+        },
+        {
+          "Cpu": 14,
+          "StartTicks": 832,
+          "EndTicks": 1244094,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "d372592c1ad6e01d"
+        },
+        {
+          "Cpu": 16,
+          "StartTicks": 0,
+          "EndTicks": 1278413,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "bba56e4cabc86021"
+        },
+        {
+          "Cpu": 18,
+          "StartTicks": 11061,
+          "EndTicks": 1247959,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "a3d8836d3cb9e025"
+        },
+        {
+          "Cpu": 20,
+          "StartTicks": 2930,
+          "EndTicks": 1045884,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "8c0b988dcdab6029"
+        },
+        {
+          "Cpu": 22,
+          "StartTicks": 412,
+          "EndTicks": 1242251,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "743eadae5e9ce02d"
+        },
+        {
+          "Cpu": 24,
+          "StartTicks": 87,
+          "EndTicks": 1247160,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "5c71c2ceef8e6031"
+        },
+        {
+          "Cpu": 26,
+          "StartTicks": 1370,
+          "EndTicks": 1047267,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "44a4d7ef807fe035"
+        }
+      ]
+    },
+    {
+      "workers": 14,
+      "trial": 2,
+      "busy_before_pct": 21,
+      "rows": [
+        {
+          "Cpu": 0,
+          "StartTicks": 860,
+          "EndTicks": 1431209,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "7a0cc548243c6001"
+        },
+        {
+          "Cpu": 2,
+          "StartTicks": 108803,
+          "EndTicks": 1290351,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "623fda68b52de005"
+        },
+        {
+          "Cpu": 4,
+          "StartTicks": 4326,
+          "EndTicks": 1118994,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "4a72ef89461f6009"
+        },
+        {
+          "Cpu": 6,
+          "StartTicks": 1830,
+          "EndTicks": 1179146,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "32a604a9d710e00d"
+        },
+        {
+          "Cpu": 8,
+          "StartTicks": 260,
+          "EndTicks": 1122341,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "1ad919ca68026011"
+        },
+        {
+          "Cpu": 10,
+          "StartTicks": 2373,
+          "EndTicks": 1205327,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "030c2eeaf8f3e015"
+        },
+        {
+          "Cpu": 12,
+          "StartTicks": 3681,
+          "EndTicks": 1120461,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "eb3f440b89e56019"
+        },
+        {
+          "Cpu": 14,
+          "StartTicks": 2938,
+          "EndTicks": 1189093,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "d372592c1ad6e01d"
+        },
+        {
+          "Cpu": 16,
+          "StartTicks": 22,
+          "EndTicks": 1199538,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "bba56e4cabc86021"
+        },
+        {
+          "Cpu": 18,
+          "StartTicks": 3425,
+          "EndTicks": 1190641,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "a3d8836d3cb9e025"
+        },
+        {
+          "Cpu": 20,
+          "StartTicks": 1067,
+          "EndTicks": 1052435,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "8c0b988dcdab6029"
+        },
+        {
+          "Cpu": 22,
+          "StartTicks": 4198,
+          "EndTicks": 1200048,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "743eadae5e9ce02d"
+        },
+        {
+          "Cpu": 24,
+          "StartTicks": 0,
+          "EndTicks": 1322219,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "5c71c2ceef8e6031"
+        },
+        {
+          "Cpu": 26,
+          "StartTicks": 1251,
+          "EndTicks": 1121418,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "44a4d7ef807fe035"
+        }
+      ]
+    },
+    {
+      "workers": 14,
+      "trial": 3,
+      "busy_before_pct": 18,
+      "rows": [
+        {
+          "Cpu": 0,
+          "StartTicks": 1177,
+          "EndTicks": 1212709,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "7a0cc548243c6001"
+        },
+        {
+          "Cpu": 2,
+          "StartTicks": 239,
+          "EndTicks": 1065321,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "623fda68b52de005"
+        },
+        {
+          "Cpu": 4,
+          "StartTicks": 2602,
+          "EndTicks": 1097864,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "4a72ef89461f6009"
+        },
+        {
+          "Cpu": 6,
+          "StartTicks": 519,
+          "EndTicks": 1046883,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "32a604a9d710e00d"
+        },
+        {
+          "Cpu": 8,
+          "StartTicks": 1906,
+          "EndTicks": 1110683,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "1ad919ca68026011"
+        },
+        {
+          "Cpu": 10,
+          "StartTicks": 1642,
+          "EndTicks": 1048019,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "030c2eeaf8f3e015"
+        },
+        {
+          "Cpu": 12,
+          "StartTicks": 1817,
+          "EndTicks": 1085292,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "eb3f440b89e56019"
+        },
+        {
+          "Cpu": 14,
+          "StartTicks": 1383,
+          "EndTicks": 1043441,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "d372592c1ad6e01d"
+        },
+        {
+          "Cpu": 16,
+          "StartTicks": 25,
+          "EndTicks": 1222828,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "bba56e4cabc86021"
+        },
+        {
+          "Cpu": 18,
+          "StartTicks": 0,
+          "EndTicks": 1159795,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "a3d8836d3cb9e025"
+        },
+        {
+          "Cpu": 20,
+          "StartTicks": 2183,
+          "EndTicks": 1046980,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "8c0b988dcdab6029"
+        },
+        {
+          "Cpu": 22,
+          "StartTicks": 25,
+          "EndTicks": 1155638,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "743eadae5e9ce02d"
+        },
+        {
+          "Cpu": 24,
+          "StartTicks": 405,
+          "EndTicks": 1188794,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "5c71c2ceef8e6031"
+        },
+        {
+          "Cpu": 26,
+          "StartTicks": 2785,
+          "EndTicks": 1053266,
+          "TicksPerSecond": 10000000,
+          "Operations": 96000000,
+          "Result": "44a4d7ef807fe035"
+        }
+      ]
+    }
+  ]
+}

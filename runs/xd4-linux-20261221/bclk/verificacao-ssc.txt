@@ -1,0 +1,8 @@
+Simulação sem SSC, maior amplitude aparente em % 0.109
+Simulação de 0,46% a 31897 Hz, resultados em % [0.4579, 0.4799, 0.4592, 0.4216]
+Simulação, picos em Hz e fator sobre a mediana da banda [('31724.32', '2.5'), ('31222.38', '3.2'), ('32048.03', '3.0'), ('31086.47', '2.5'), ('31897.03', '57.4'), ('31896.88', '14.1'), ('31897.14', '55.8'), ('31896.15', '12.6')]
+Físico pico_hz mín/med/máx 32140.52 32142.105 32142.79
+Físico triangular_pp_pct mín/med/máx 0.4436 0.45565 0.4728
+Físico bclk_indireto_mhz mín/med/máx 99.76893 99.768955 99.76902
+Físico fator mín/med/máx 18.7 47.35 111.8
+Reprodução integral da tabela OK
