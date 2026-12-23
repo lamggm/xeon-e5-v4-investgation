@@ -1,0 +1,17 @@
+DSDT
+SSDT1
+SSDT2
+441 candidato MHz W_mili latências controle estado 1901 960000 10 10 8448 8448
+451 candidato MHz W_mili latências controle estado 1900 960000 10 10 4864 4864
+461 candidato MHz W_mili latências controle estado 1800 892156 10 10 4608 4608
+471 candidato MHz W_mili latências controle estado 1700 835065 10 10 4352 4352
+481 candidato MHz W_mili latências controle estado 1600 779126 10 10 4096 4096
+491 candidato MHz W_mili latências controle estado 1500 715132 10 10 3840 3840
+501 candidato MHz W_mili latências controle estado 1400 661536 10 10 3584 3584
+511 candidato MHz W_mili latências controle estado 1300 609033 10 10 3328 3328
+521 candidato MHz W_mili latências controle estado 1200 557635 10 10 3072 3072
+1604 Method (_PPC, 0, NotSerialized)
+1625 Method (_PSS, 0, NotSerialized)
+1638 Name (_PCT, Package (0x02)
+SSDT3
+SSDT4

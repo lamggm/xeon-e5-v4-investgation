@@ -1,0 +1,50 @@
+{
+  "cpu_z": "2.20.2",
+  "model": "E5-2680 v4",
+  "signature": "406F1",
+  "matching_threads": 28,
+  "microcode": "0xB000038",
+  "bclk_snapshot_mhz": 99.9,
+  "max_core_snapshot_mhz": 2897.23,
+  "msrs": {
+    "0xCE": "0x20080C3BF2811800",
+    "0x194": "0x0000000000000000",
+    "0x1AD": "0x1D1D1D1D1E1F2121",
+    "0x1AE": "0x1D1D1D1D1D1D1D1D",
+    "0x606": "0x00000000000A0E03",
+    "0x610": "0x8007848000DD83C0",
+    "0x648": "0x0000000000000018",
+    "0x649": "0x00E80780001303C0",
+    "0x64B": "0x0000000000000001"
+  },
+  "turbo_by_active_cores_1_to_14": [
+    33,
+    33,
+    31,
+    30,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29
+  ],
+  "platform_info_bit28": 1,
+  "flex_ratio_bit20": 0,
+  "config_tdp_nominal_ratio": 24,
+  "config_tdp_level1_ratio": 19,
+  "config_tdp_selection": 1,
+  "package_limits_w": [
+    120.0,
+    144.0
+  ],
+  "package_limits_enabled": [
+    true,
+    true
+  ],
+  "package_power_lock": 1
+}

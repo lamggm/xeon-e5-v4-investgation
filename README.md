@@ -2,6 +2,8 @@
 
 Repositório de experimentos, evidências e resultados negativos. **Nenhum unlock acima de 3,5 GHz foi demonstrado até agora.**
 
+[Réplica no E5-2680 v4 com X99-XD4](runs/xd4-linux-20261221/REPORT.md) · 30× com quatro físicos, 29× com cinco e 28× com seis ou 14. Inclui dados por núcleo, controle de restauração e verificação offline.
+
 ## Objetivo e critérios
 
 Superar o turbo original por frequência **efetiva** (APERF/MPERF ou `turbostat Bzy_MHz`), não apenas por escrita/readback de registradores. Primeiro provar com **um único worker fixado na CPU lógica 2**. Qualquer indício acima do stock precisa de repetição e carga com resultado computacional verificável antes de ser chamado de sucesso; um pico isolado próximo de 3500 MHz não basta.

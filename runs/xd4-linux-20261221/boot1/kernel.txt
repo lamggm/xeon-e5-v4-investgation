@@ -1,0 +1,6 @@
+[    0.000000] tsc: Detected 2394.723 MHz processor
+[    0.944578] microcode: Current revision: 0x0b000040
+[    0.944580] microcode: Updated early from: 0x0b000038
+[    1.416425] tsc: Refined TSC clocksource calibration: 2394.455 MHz
+[    9.499917] intel_rapl_common: package-0:package:long_term locked by BIOS
+[    9.499920] intel_rapl_common: package-0:package:short_term locked by BIOS

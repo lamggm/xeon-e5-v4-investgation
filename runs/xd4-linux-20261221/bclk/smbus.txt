@@ -1,0 +1,1 @@
+{"bus": "I801 00:1f.3", "transaction": "Receive Byte", "address7": "0x69", "on_wire": "0xd3", "rc": -1, "error": "ENXIO", "byte": null}

@@ -1,0 +1,60 @@
+{
+  "single": {
+    "cpus": [
+      2
+    ],
+    "verified": 10,
+    "overlap_s": 4.4998,
+    "min_cpu_time_pct": 99.99,
+    "max_C": 34.0,
+    "median_Mimul_s": 1018.23,
+    "equiv_3cycles_mhz": 3054.7,
+    "median_sysfs_mhz": 2896.7,
+    "per_cpu_sysfs_mhz": [
+      2896.7
+    ],
+    "sibling_mean_pct": 0.42
+  },
+  "all": {
+    "cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "verified": 140,
+    "overlap_s": 4.4995,
+    "min_cpu_time_pct": 99.99,
+    "max_C": 36.0,
+    "median_Mimul_s": 930.03,
+    "equiv_3cycles_mhz": 2790.1,
+    "median_sysfs_mhz": 2793.8,
+    "per_cpu_sysfs_mhz": [
+      2793.8,
+      2793.8,
+      2793.8,
+      2793.8,
+      2793.8,
+      2793.8,
+      2793.8,
+      2793.8,
+      2793.8,
+      2793.8,
+      2793.8,
+      2793.8,
+      2793.8,
+      2793.8
+    ],
+    "sibling_mean_pct": 3.39
+  }
+}
